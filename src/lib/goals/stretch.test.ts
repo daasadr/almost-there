@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catchUpDates, stretchRanges } from "./stretch";
+import { catchUpSlots, stretchRanges } from "./stretch";
 import { addDays, parseIsoDate, toIsoDate } from "@/lib/plan/calendar";
 
 /**
@@ -138,36 +138,47 @@ describe("stretchRanges", () => {
   });
 });
 
-describe("catchUpDates", () => {
-  it("vrací propadlou práci po jednom na den", () => {
-    const dates = catchUpDates({ count: 3, from: parseIsoDate("2026-12-01") });
-
-    expect(dates.map(toIsoDate)).toEqual([
-      "2026-12-01",
-      "2026-12-02",
-      "2026-12-03",
-    ]);
-  });
-
-  it("přeskočí dny odpočinku", () => {
-    // Odpočinek je v plánu položka, ne zbytek. Den, na kterém má stát
-    // „dnes nic", není místo pro nedodělek z minula.
-    const dates = catchUpDates({
-      count: 3,
-      from: parseIsoDate("2026-12-01"),
-      restDates: new Set(["2026-12-02", "2026-12-03"]),
+describe("catchUpSlots", () => {
+  it("odehraje nestihnuté dny v pořadí hned od zítřka", () => {
+    /*
+     * Dagmařin příklad: je čtvrtek, od pondělí nic. Pondělí se má
+     * odehrát v pátek, úterý v sobotu, středa v neděli — a zbytek
+     * plánu se o tři dny posune. Ne že by se tři dny práce rozsypaly
+     * mezi dny, které už svoje úkoly mají.
+     */
+    const slots = catchUpSlots({
+      missedDates: [
+        parseIsoDate("2026-11-23"),
+        parseIsoDate("2026-11-24"),
+        parseIsoDate("2026-11-25"),
+      ],
+      from: parseIsoDate("2026-11-27"),
     });
 
-    expect(dates.map(toIsoDate)).toEqual([
-      "2026-12-01",
-      "2026-12-04",
-      "2026-12-05",
-    ]);
+    expect(slots.map((slot) => [toIsoDate(slot.was), toIsoDate(slot.now)])).toEqual(
+      [
+        ["2026-11-23", "2026-11-27"],
+        ["2026-11-24", "2026-11-28"],
+        ["2026-11-25", "2026-11-29"],
+      ],
+    );
   });
 
-  it("na nulovém počtu nevrací nic", () => {
-    expect(catchUpDates({ count: 0, from: parseIsoDate("2026-12-01") })).toEqual(
-      [],
-    );
+  it("počet dvojic říká, o kolik se posouvá zbytek", () => {
+    const slots = catchUpSlots({
+      missedDates: [parseIsoDate("2026-11-23"), parseIsoDate("2026-11-25")],
+      from: parseIsoDate("2026-11-27"),
+    });
+
+    // Dva nestihnuté dny znamenají posun o dva dny, i když mezi nimi
+    // v kalendáři byla mezera — nedohání se prázdno, dohání se práce.
+    expect(slots).toHaveLength(2);
+    expect(toIsoDate(slots[1].now)).toBe("2026-11-28");
+  });
+
+  it("bez nestihnutých dnů nevrací nic", () => {
+    expect(
+      catchUpSlots({ missedDates: [], from: parseIsoDate("2026-12-01") }),
+    ).toEqual([]);
   });
 });

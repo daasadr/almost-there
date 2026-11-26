@@ -72,3 +72,30 @@ odškrtávat.
 - **Text u tlačítka se musel změnit** — sliboval, že se plán přepíše na
   klidnější rozvržení. Teď říká, že plán zůstane a jen dostane víc času.
   Změna je ve všech třech jazycích a **čeká na schválení**.
+
+## Odchylka od návrhu
+
+**26. 11. 2026 — dohánění posune celou řadu, nerozsype úkoly.**
+
+Návrh počítal s tím, že se propadlé úkoly vrátí po jednom na den vedle
+práce, která na ty dny už byla naplánovaná. Dagmar to popsala jinak a
+líp: *„pokud je dnes čtvrtek a já od pondělka nemám splněno, aby se
+pondělní úkol dal na zítřek a vše ostatní za to a vše adekvátně
+posunuto, ale zachována struktura a podoba."*
+
+Je to i poctivější. Jeden úkol navíc každý den je druhý plán přes ten
+skutečný; posun je jeden plán, jen o tři dny opožděný — a přesně tak to
+taky je.
+
+Posouvá se tedy celý zbytek od zítřka (dny, týdny, období, vlastní
+odklady, nedosažené milníky, termín) a nestihnuté **denní bloky** se
+přesunou na uvolněná místa. Celé dny, ne jednotlivé úkoly: den, který
+se nestihl, se odehraje jindy celý i s tím, co v něm bylo napsané.
+Když z něj něco hotového je, jde to s ním — zůstane to odškrtnuté.
+
+Období, kterým zítřek jen prochází, se neposouvá, ale prodlouží, aby
+svoje posunuté dny pořád obsahovalo.
+
+Termín se u dohánění posune přesně o počet nestihnutých dnů, ne podle
+tempa. Kdo dohání, potřebuje právě ten čas, který mu vypadl. Odhad
+z tempa platí dál pro druhou volbu, kde se propadlá práce nechává být.

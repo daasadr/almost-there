@@ -58,9 +58,19 @@ zůstaly nesplněné. Bez volby se NESMÍ dít ani jedno.
 #### Scenario: Uživatel chce propadlé dodělat
 
 - **WHEN** zvolí, že je chce dodělat
-- **THEN** se nesplněné úkoly z minulosti přesunou na nejbližší dny
-- **AND** rozloží se po jednom na den, od nejstaršího
-- **AND** odpočinek ani odložené úkoly se nevracejí
+- **THEN** se nestihnuté dny odehrají od zítřka, od nejstaršího
+- **AND** zbytek plánu se posune o jejich počet dozadu
+- **AND** pořadí i podoba dnů zůstanou
+- **AND** termín se posune o tentýž počet dnů
+- **AND** odpočinek ani vlastní odklady uživatele se nevracejí
+
+#### Scenario: Čtvrtek, nesplněno od pondělí
+
+- **WHEN** se ve čtvrtek dohánějí tři nestihnuté dny
+- **THEN** se pondělní den odehraje v pátek, úterní v sobotu a
+  středeční v neděli
+- **AND** to, co bylo na pátek, připadne na pondělí
+- **AND** dnešek zůstane, jak je
 
 #### Scenario: Uživatel chce jet dál
 

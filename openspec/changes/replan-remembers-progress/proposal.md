@@ -55,3 +55,27 @@ pak nikdo nechce vracet.
   položky nehrnou dopředu; tohle je o opačné chybě.
 - **Měnit chování při pádu serveru uprostřed přeplánování.** Transakce
   drží a stav zůstal nedotčený — to funguje správně.
+
+## Dodatek, 26. 11. 2026 — prodloužení a navazující cíl
+
+Úkol `at-x3g`. Táž vada na dvou dalších místech, kde se na ni přišlo až
+při používání.
+
+**Prodloužení cíle** šlo stejnou cestou jako reakce na skluz, takže
+model dostal větu „the deadline is unchanged, they want to catch up" —
+přesný opak toho, co se dělo — a procento splnění jako u někoho, kdo
+nestíhá. Nic mu neřeklo, že má jít výš, a závěrečná zkouška se měla
+výslovně **zachovat**, přestože ta stará je splněná. Výsledkem byl
+podobný plán ještě jednou.
+
+Prodloužení má nově vlastní rámec: dosažené je podlaha, ne materiál;
+neopakuje se nic, co původní cíl pokryl; první nové období musí žádat
+víc než poslední staré; a zkouška se zvedá na něco, co člověk dnes
+neumí.
+
+**Navazující cíl** (`continuesFromId`) byl jen záznam pro historii —
+plán se jím neřídil a spoléhalo se na text, co si uživatel přenesl do
+výchozího bodu. Ten se ale dá přepsat i smazat, a pak nový cíl začínal
+od začátku oboru, ve kterém má člověk hotovou zkoušku. Nově se
+předchůdce načte a do zadání jde, čím se prokázal a jaké milníky cestou
+padly.

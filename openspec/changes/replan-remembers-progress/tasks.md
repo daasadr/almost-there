@@ -45,3 +45,15 @@
 
 - [x] `npm run check` prochází.
 - [x] Odchylky od návrhu zapsané v `design.md`.
+
+## 7. Prodloužení a navazující cíl (`at-x3g`)
+
+- [x] `ReplanContext.extension`: prodloužení má vlastní rámec místo vět
+      o dohánění skluzu, a termín se u něj hlásí jako změněný.
+- [x] Závěrečná zkouška se u prodloužení zvedá, jinde zůstává.
+- [x] Přání uživatele se u prodloužení čte jako téma nové části, ne
+      jako „chci to jinak".
+- [x] `ContinuationContext`: navazující cíl dostane do zadání, čím se
+      předchůdce prokázal a jaké milníky padly.
+- [x] `planner.ts` předchůdce načítá (ověřeně vlastního).
+- [x] Ověření: testy nad zadáním pro prodloužení i navázání.

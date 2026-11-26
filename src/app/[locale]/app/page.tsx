@@ -510,6 +510,8 @@ async function Today({
                 missedDays={goal.missedDays}
                 completionRate={goal.completionRate}
                 unfinishedPast={goal.unfinishedPast}
+                debtDays={goal.debtDays}
+                catchUpDate={toIsoDate(goal.catchUpDate)}
                 targetDate={toIsoDate(goal.targetDate)}
                 suggestedDate={toIsoDate(goal.suggestedDate)}
                 catchUpFailed={goal.catchUpFailed}

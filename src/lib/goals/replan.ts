@@ -7,7 +7,7 @@ import { assertWithinBudget, recordUsage } from "@/lib/ai/usage";
 import { addDays, parseIsoDate, toIsoDate, todayIso } from "@/lib/plan/calendar";
 import { estimateNewTarget, getPaceStatus } from "./pace";
 import { syncMilestones } from "./milestones";
-import { catchUpDates, stretchRanges } from "./stretch";
+import { catchUpSlots, stretchRanges } from "./stretch";
 import {
   acquireReplanLock,
   ReplanInProgressError,
@@ -247,15 +247,33 @@ export async function replanGoal({
      * nepřijde. Tam se obsah opravdu dopsat musí.
      */
     if (mode === "moveDeadline") {
-      const stretched = await stretchRemainingPlan({
-        goalId,
-        today,
-        oldTarget: goal.targetDate,
-        newTarget: newTargetDate,
-      });
+      /*
+       * Dvě odpovědi na skluz a každá posouvá termín jinak.
+       *
+       * Kdo chce propadlé dny dodělat, potřebuje přesně tolik času
+       * navíc, kolik jich bylo — plán se celý posune a termín s ním.
+       * Kdo je nechává být, potřebuje víc času na zbytek, protože mu
+       * to jde pomaleji, než plán čekal; tam se zbytek roztáhne podle
+       * tempa.
+       *
+       * Dohánění se zkouší první: když se dohnat nedá co, zbývá
+       * roztažení.
+       */
+      const slidTarget = catchUpMissed
+        ? await slideForCatchUp({ goalId, today, oldTarget: goal.targetDate })
+        : null;
 
-      if (stretched) {
-        if (catchUpMissed) await carryMissedForward(goalId, today);
+      const stretched =
+        slidTarget === null &&
+        (await stretchRemainingPlan({
+          goalId,
+          today,
+          oldTarget: goal.targetDate,
+          newTarget: newTargetDate,
+        }));
+
+      if (slidTarget || stretched) {
+        const settledTarget = slidTarget ?? newTargetDate;
 
         await db.replanEvent.create({
           data: {
@@ -265,16 +283,16 @@ export async function replanGoal({
             // z pozastavení, viz `pause.ts`.
             scope: "SCHEDULE_ONLY",
             oldTargetDate: goal.targetDate,
-            newTargetDate,
+            newTargetDate: settledTarget,
             completionRate,
           },
         });
 
-        // Milníky roztažených období už mají nová data; tohle dopíše
-        // jen ty, které by snad chyběly.
+        // Milníky posunutých i roztažených období už mají nová data;
+        // tohle dopíše jen ty, které by snad chyběly.
         await syncMilestones(goalId);
 
-        return { newTargetDate };
+        return { newTargetDate: settledTarget };
       }
     }
 
@@ -385,7 +403,12 @@ export async function replanGoal({
         upcomingMilestones: upcomingBlocks.map((block) => block.summary),
         completionRate,
         missedDays,
-        deadlineMoved: mode === "moveDeadline",
+        // Prodloužení není skluz. Má vlastní pravidla a bez tohohle
+        // dostával model větu o dohánění zameškaného — tedy opak toho,
+        // co se dělo.
+        extension: mode === "extend",
+        // U prodloužení se termín taky mění, jen si ho zadal uživatel sám.
+        deadlineMoved: mode === "moveDeadline" || mode === "extend",
         blockers,
         steer,
       },
@@ -506,11 +529,6 @@ export async function replanGoal({
       });
     });
 
-    // Volba uživatele platí i tady. Propadlé úkoly visí na blocích
-    // z minulosti, které přepis nemaže, takže se jim dá dát nový den
-    // stejně jako po roztažení.
-    if (catchUpMissed) await carryMissedForward(goalId, today);
-
     // Nová období, nové milníky. Dosažené zůstávají — jsou to zážitky,
     // ne položky rozvrhu.
     await syncMilestones(goalId);
@@ -614,68 +632,145 @@ async function stretchRemainingPlan({
 }
 
 /**
- * Vrácení propadlé práce na nejbližší dny.
+ * Dohnat, co se nestihlo: celá řada se posune.
  *
- * Jen na výslovné přání uživatele. Po jednom úkolu na den, od nejstaršího
- * — dvě dodělávky denně by vedle skutečného plánu postavily druhý a
- * nejspíš by se nestihlo ani jedno.
+ * Je čtvrtek a od pondělí nic. Pondělí se má odehrát v pátek, úterý
+ * v sobotu, středa v neděli — a všechno ostatní se o ty tři dny posune
+ * dozadu. Pořadí i podoba dnů zůstanou; posune se čas, ne obsah.
  *
- * Mění se jen den, na který úkol patří, ne jeho obsah. Zaplatit zkoušku
- * pořád musíš, jen ne tehdy; je to tentýž úkol v jiný den — stejně jako
- * u ručního odložení.
+ * Rozsypat ty tři dny po jednom úkolu mezi dny, které už svou práci
+ * mají, by znamenalo dva plány přes sebe. Tohle je jediný plán, jen
+ * o tři dny opožděný — a přesně tak to taky je.
+ *
+ * ── Co se posouvá ───────────────────────────────────────────────────
+ *
+ * Všechno od zítřka: dny, týdny, období, vlastní odklady uživatele,
+ * nedosažené milníky a termín cíle. Dnešek zůstává — ten už člověk
+ * zčásti prožil a jeho plán zná.
+ *
+ * Období, kterým zítřek jen prochází, se neposouvá, ale prodlouží,
+ * aby svoje posunuté dny pořád obsahovalo. Bez toho by dny vyčuhovaly
+ * z týdne, do kterého patří.
+ *
+ * ── Celé dny, ne jednotlivé úkoly ───────────────────────────────────
+ *
+ * Přesouvá se denní blok, ne jeho obsah. Den, který se nestihl, se
+ * odehraje jindy celý i s tím, co v něm bylo napsané. Když z něj něco
+ * hotového je, jde to s ním — odškrtnuté to zůstane a na zítřek se
+ * nikdo nedívá jako na práci navíc.
+ *
+ * Vrátí nový termín, nebo `null`, když dohánět není co.
  */
-async function carryMissedForward(goalId: string, today: Date): Promise<number> {
-  const missed = await db.task.findMany({
-    where: {
-      goalId,
-      status: "PENDING",
-      // Odpočinek se nedohání a odložené „nevím kdy" si uživatel
-      // odložil sám — do těch se nesahá.
-      type: { not: "REST" },
-      OR: [
-        { deferredTo: { lt: today } },
-        {
-          deferredTo: null,
-          timeBlock: { level: "DAY", startDate: { lt: today } },
-        },
-      ],
-    },
-    orderBy: [{ timeBlock: { startDate: "asc" } }, { position: "asc" }],
-    select: { id: true },
-  });
-
-  if (missed.length === 0) return 0;
-
-  // Dny, na kterých už odpočinek stojí v plánu. Rozepsaný bývá jen
-  // nejbližší týden, takže jich je pár — ale právě na ty by dodělávka
-  // dopadla nejhůř.
-  const restDays = await db.timeBlock.findMany({
+async function slideForCatchUp({
+  goalId,
+  today,
+  oldTarget,
+}: {
+  goalId: string;
+  today: Date;
+  oldTarget: Date;
+}): Promise<Date | null> {
+  // Dny, ve kterých zůstala práce. Odpočinek se nedohání a odložené
+  // „nevím kdy" si uživatel odložil sám — do těch se nesahá.
+  const missed = await db.timeBlock.findMany({
     where: {
       goalId,
       level: "DAY",
-      startDate: { gte: today },
-      tasks: { some: { type: "REST" } },
+      startDate: { lt: today },
+      tasks: {
+        some: { status: "PENDING", type: { not: "REST" }, deferredTo: null },
+      },
     },
-    select: { startDate: true },
+    orderBy: { startDate: "asc" },
+    select: { id: true, startDate: true },
   });
 
-  const dates = catchUpDates({
-    count: missed.length,
-    // Od zítřka: dnešek už člověk zčásti prožil a jeho plán zná.
-    from: addDays(today, 1),
-    restDates: new Set(restDays.map((block) => toIsoDate(block.startDate))),
+  if (missed.length === 0) return null;
+
+  const tomorrow = addDays(today, 1);
+  const slots = catchUpSlots({
+    missedDates: missed.map((block) => block.startDate),
+    from: tomorrow,
+  });
+  const shift = slots.length;
+  const newTarget = addDays(oldTarget, shift);
+
+  // Do kterého týdne přesunuté dny spadnou. Počítá se před posunem
+  // a s posunem se dopočítá — jinak by den visel pod týdnem, který
+  // mezitím odjel jinam.
+  const weeks = await db.timeBlock.findMany({
+    where: { goalId, level: "WEEK" },
+    select: { id: true, startDate: true, endDate: true },
   });
 
-  await db.$transaction(
-    missed.map((task, index) =>
-      db.task.update({
-        where: { id: task.id },
-        data: { deferredTo: dates[index] },
+  const parentFor = (date: Date): string | undefined =>
+    weeks.find((week) => {
+      // Týdny od zítřka se posouvají, takže se porovnává s jejich
+      // budoucí polohou.
+      const moved = week.startDate >= tomorrow;
+      const start = moved ? addDays(week.startDate, shift) : week.startDate;
+      const end =
+        moved || week.endDate >= tomorrow
+          ? addDays(week.endDate, shift)
+          : week.endDate;
+      return date >= start && date <= end;
+    })?.id;
+
+  await db.$transaction([
+    // Posun všeho od zítřka. Dělá se v databázi: roční cíl má stovky
+    // denních bloků a tahat je přes aplikaci by byly stovky dotazů.
+    db.$executeRaw`
+      UPDATE "TimeBlock"
+      SET "startDate" = "startDate" + (${shift}::int * INTERVAL '1 day'),
+          "endDate"   = "endDate"   + (${shift}::int * INTERVAL '1 day')
+      WHERE "goalId" = ${goalId} AND "startDate" >= ${tomorrow}
+    `,
+
+    // Období, kterým zítřek prochází, se neposouvá, ale prodlouží —
+    // jeho vlastní dny odjely o `shift` dopředu a musí se do něj pořád
+    // vejít i s dodělávkou, která přišla na jejich místo.
+    db.$executeRaw`
+      UPDATE "TimeBlock"
+      SET "endDate" = "endDate" + (${shift}::int * INTERVAL '1 day')
+      WHERE "goalId" = ${goalId}
+        AND "startDate" < ${tomorrow}
+        AND "endDate" >= ${tomorrow}
+    `,
+
+    db.$executeRaw`
+      UPDATE "Task"
+      SET "deferredTo" = "deferredTo" + (${shift}::int * INTERVAL '1 day')
+      WHERE "goalId" = ${goalId} AND "deferredTo" >= ${tomorrow}
+    `,
+
+    // Dosažené milníky zůstávají. Datum, kdy se něco povedlo, se
+    // posouvat nedá.
+    db.$executeRaw`
+      UPDATE "Milestone"
+      SET "targetDate" = "targetDate" + (${shift}::int * INTERVAL '1 day')
+      WHERE "goalId" = ${goalId}
+        AND "achievedAt" IS NULL
+        AND "targetDate" >= ${tomorrow}
+    `,
+
+    // A teď nestihnuté dny na uvolněná místa, od nejstaršího.
+    ...slots.map((slot, index) =>
+      db.timeBlock.update({
+        where: { id: missed[index].id },
+        data: {
+          startDate: slot.now,
+          endDate: slot.now,
+          ...(parentFor(slot.now)
+            ? { parentBlockId: parentFor(slot.now) }
+            : {}),
+        },
       }),
     ),
-  );
 
-  return missed.length;
+    db.goal.update({ where: { id: goalId }, data: { targetDate: newTarget } }),
+  ]);
+
+  return newTarget;
 }
 
 /** Uživatel nabídku odmítl. Zapíšeme to, ať se neptáme hned zítra znovu. */

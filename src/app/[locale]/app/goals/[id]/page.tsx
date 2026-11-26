@@ -266,6 +266,8 @@ export default async function GoalPage({
             missedDays={pace.missedDays}
             completionRate={pace.completionRate}
             unfinishedPast={pace.unfinishedPast}
+            debtDays={pace.debtDays}
+            catchUpDate={toIsoDate(pace.catchUpDate)}
             targetDate={toIsoDate(pace.targetDate)}
             suggestedDate={toIsoDate(pace.suggestedDate)}
             catchUpFailed={pace.catchUpFailed}

@@ -125,6 +125,15 @@ export type PaceStatus = {
    * něco jiného než „3".
    */
   unfinishedPast: number;
+  /**
+   * V kolika dnech ta práce zůstala.
+   *
+   * O tolik se při dohánění posune zbytek plánu i termín — tři
+   * nestihnuté dny znamenají tři dny zpoždění, ne víc a ne míň.
+   */
+  debtDays: number;
+  /** Termín po dohnání propadlých dnů, tedy původní plus `debtDays`. */
+  catchUpDate: Date;
   /** Má se uživateli nabídnout přeplánování? */
   behind: boolean;
   /**
@@ -295,25 +304,37 @@ export async function getPaceStatus(
 
   // Úspěšnost se počítá z celé historie cíle, ne jen z okna — pár
   // špatných dnů po dobrém měsíci nemá znamenat, že se termín zdvojnásobí.
-  const [doneCount, dueCount, unfinishedPast] = await Promise.all([
+  const [doneCount, dueCount, unfinishedPast, debtDays] = await Promise.all([
     db.task.count({ where: { goalId, status: "DONE" } }),
     db.task.count({
       where: { goalId, timeBlock: { level: "DAY", startDate: { lt: today } } },
     }),
-    // Totéž, co by se vrátilo na nejbližší dny, kdyby si o to uživatel
-    // řekl — odpočinek a vlastní odklady „nevím kdy" se nepočítají.
+    /*
+     * Přesně to, co by se dohánělo, kdyby si o to uživatel řekl.
+     *
+     * Odpočinek se nedohání a úkolu, který si uživatel sám odložil,
+     * se nesahá — ten má svoje datum. Podmínka je schválně stejná jako
+     * v `slideForCatchUp`: nabídka musí slibovat totéž, co se pak
+     * stane.
+     */
     db.task.count({
       where: {
         goalId,
         status: "PENDING",
         type: { not: "REST" },
-        OR: [
-          { deferredTo: { lt: today } },
-          {
-            deferredTo: null,
-            timeBlock: { level: "DAY", startDate: { lt: today } },
-          },
-        ],
+        deferredTo: null,
+        timeBlock: { level: "DAY", startDate: { lt: today } },
+      },
+    }),
+    // A kolik je to dnů — o tolik se posune zbytek plánu i termín.
+    db.timeBlock.count({
+      where: {
+        goalId,
+        level: "DAY",
+        startDate: { lt: today },
+        tasks: {
+          some: { status: "PENDING", type: { not: "REST" }, deferredTo: null },
+        },
       },
     }),
   ]);
@@ -355,6 +376,8 @@ export async function getPaceStatus(
     missedDays,
     completionRate,
     unfinishedPast,
+    debtDays,
+    catchUpDate: new Date(goal.targetDate.getTime() + debtDays * 86_400_000),
     /**
      * Nabídka se ukáže jen tomu, kdo skluz *teď* má. Ne tomu, kdo ho
      * měl před deseti dny a od té doby se trefuje do všeho — ten by

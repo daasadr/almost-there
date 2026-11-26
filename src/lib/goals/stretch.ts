@@ -1,4 +1,4 @@
-import { addDays, toIsoDate } from "@/lib/plan/calendar";
+import { addDays } from "@/lib/plan/calendar";
 import type { DateRange } from "@/lib/plan/calendar";
 
 /**
@@ -85,36 +85,26 @@ export function stretchRanges({
 }
 
 /**
- * Na které dny se vrátí propadlá práce.
+ * Kam se přesunou dny, které se nestihly.
  *
- * Po jednom na den, od zítřka. Dvě dodělávky denně by z dohánění
- * udělaly druhý plán vedle toho skutečného a pravděpodobně by se
- * nestihlo ani jedno; jeden úkol navíc se dá vždycky někam vmáčknout.
+ * Dohánění není přisypávání. Když je ve čtvrtek nesplněné pondělí,
+ * úterý a středa, má se pondělí odehrát v pátek, úterý v sobotu, středa
+ * v neděli — a celý zbytek plánu se o ty tři dny posune. Pořadí
+ * i podoba dnů zůstanou, jen se posunou; to je ten rozdíl proti
+ * rozesetí jednotlivých úkolů mezi dny, které už svou práci mají.
  *
- * Dny s odpočinkem se přeskakují. Odpočinek je v plánu položka, ne
- * zbytek — a den, na kterém má stát „dnes nic", není místo, kam
- * propašovat nedodělek z minula.
+ * Vrací dvojice „původní den → nový den" v pořadí od nejstaršího
+ * nestihnutého. Počet dvojic je zároveň to, o kolik se posouvá zbytek
+ * plánu i termín.
  */
-export function catchUpDates({
-  count,
+export function catchUpSlots({
+  missedDates,
   from,
-  restDates = new Set<string>(),
 }: {
-  count: number;
-  /** První den, na který se smí vrátit. */
+  /** Dny s nedodělanou prací, od nejstaršího. */
+  missedDates: Date[];
+  /** První volný den — tedy zítřek. */
   from: Date;
-  /** Dny odpočinku jako ISO data — ty se přeskakují. */
-  restDates?: Set<string>;
-}): Date[] {
-  const dates: Date[] = [];
-
-  // Strop proti nekonečnu, kdyby přišel nesmyslně velký počet nebo
-  // samé odpočinkové dny. Rok dohánění stejně nikdo nedodělá.
-  for (let offset = 0; dates.length < count && offset < 400; offset += 1) {
-    const day = addDays(from, offset);
-    if (restDates.has(toIsoDate(day))) continue;
-    dates.push(day);
-  }
-
-  return dates;
+}): { was: Date; now: Date }[] {
+  return missedDates.map((was, index) => ({ was, now: addDays(from, index) }));
 }

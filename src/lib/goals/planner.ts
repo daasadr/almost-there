@@ -168,10 +168,11 @@ export async function createGoalWithPlan({
   /**
    * Na který dotažený cíl tenhle navazuje.
    *
-   * Jen záznam — plán se tím neřídí, ten vychází z výchozího bodu, kam
-   * se text předchozího cíle přenesl. Užitek je v tom, že jde později
-   * ukázat, co z čeho vzešlo, a že se dá poznat řada etap jednoho
-   * dlouhého snažení.
+   * Řídí se tím i plán, ne jen historie. Předchozí cíl se načte a jde
+   * do zadání pro model: co se jím umí, čím se prokázal a jaké milníky
+   * cestou padly. Dřív to byl pouhý záznam a spoléhalo se na text, co
+   * si uživatel přenesl do výchozího bodu — jenže ten se dá přepsat
+   * i smazat a navazující cíl pak začínal od začátku oboru.
    */
   continuesFromId?: string;
   description?: string;
@@ -216,6 +217,34 @@ export async function createGoalWithPlan({
 
   const today = todayIso(user.timezone);
 
+  /*
+   * Co po sobě nechal cíl, na který tenhle navazuje.
+   *
+   * Dlouho byla vazba jen záznam pro historii a plán se jí neřídil —
+   * spoléhalo se na to, že si uživatel přenese text do výchozího bodu.
+   * Ten se ale dá přepsat i smazat, a pak navazující cíl začínal od
+   * nuly v oboru, ve kterém má člověk hotovou zkoušku.
+   */
+  const predecessor = continuesFromId
+    ? await db.goal.findFirst({
+        where: { id: continuesFromId, userId },
+        select: {
+          title: true,
+          restatement: true,
+          finalChallenge: true,
+          completionNote: true,
+          milestones: {
+            where: { achievedAt: { not: null } },
+            orderBy: { targetDate: "asc" },
+            select: {
+              title: true,
+              timeBlock: { select: { summary: true } },
+            },
+          },
+        },
+      })
+    : null;
+
   const decomposed = await decomposeGoal({
     goal: title,
     // Odborný pokyn ze šablony. Tohle je to, proč šablona existuje:
@@ -236,6 +265,17 @@ export async function createGoalWithPlan({
       title: goal.title,
       targetDate: toIsoDate(goal.targetDate),
     })),
+    continuation: predecessor
+      ? {
+          title: predecessor.title,
+          restatement: predecessor.restatement,
+          finalChallenge: predecessor.finalChallenge,
+          completionNote: predecessor.completionNote,
+          achieved: predecessor.milestones.map(
+            (milestone) => milestone.timeBlock?.summary ?? milestone.title,
+          ),
+        }
+      : undefined,
   }).catch(async (error) => {
     await accountFailure(userId, "DECOMPOSE_GOAL", `cíl „${title}“`, error);
     throw error;

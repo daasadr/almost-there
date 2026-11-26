@@ -158,6 +158,87 @@ describe("zadání při přeplánování", () => {
   });
 });
 
+/**
+ * Zadání při prodloužení cíle.
+ *
+ * Prodloužení a skluz jsou dva opačné důvody psát plán znovu a dlouho
+ * se nerozlišovaly: prodloužení dostávalo větu o nezměněném termínu
+ * a o dohánění zameškaného. Model pak psal plán pro zaostávajícího
+ * začátečníka člověku, který cíl právě dotáhl.
+ */
+describe("zadání při prodloužení cíle", () => {
+  const EXTENSION: ReplanContext = { ...REPLAN, extension: true };
+
+  it("řekne, že člověk cíle dosáhl a jde dál", () => {
+    const text = prompt({ replan: EXTENSION });
+
+    expect(text).toContain("EXTENSION");
+    expect(text).toContain("They are not behind");
+  });
+
+  it("netvrdí, že se dohání skluz ani že termín zůstává", () => {
+    const text = prompt({ replan: EXTENSION });
+
+    expect(text).not.toContain("They want to catch up");
+    expect(text).not.toContain("The deadline is unchanged");
+    // Procento splnění u dotaženého cíle neříká nic a svádí k tomu,
+    // naplánovat chybějící zbytek znovu.
+    expect(text).not.toContain("Completion so far");
+  });
+
+  it("žádá těžší pokračování, ne opakování", () => {
+    const text = prompt({ replan: EXTENSION });
+
+    expect(text).toContain("Do not cover ground the original goal already covered");
+    expect(text).toContain("has to ask more of them");
+  });
+
+  it("zvedne závěrečnou zkoušku místo zachování té staré", () => {
+    const text = prompt({ replan: EXTENSION });
+
+    expect(text).toContain("Raise the final challenge");
+    expect(text).not.toContain("The final challenge stays the same thing");
+  });
+
+  it("u obyčejného přeplánování zkoušku naopak nechává být", () => {
+    const text = prompt({ replan: REPLAN });
+
+    expect(text).toContain("The final challenge stays the same thing");
+    expect(text).not.toContain("Raise the final challenge");
+  });
+});
+
+/**
+ * Zadání u cíle, který navazuje na dotažený.
+ *
+ * Vazba na předchozí cíl bývala jen záznam pro historii a plán se jí
+ * neřídil. Spoléhalo se na text, co si uživatel přenesl do výchozího
+ * bodu — jenže ten se dá přepsat i smazat.
+ */
+describe("zadání u navazujícího cíle", () => {
+  const CONTINUATION = {
+    title: "Kurz skicování",
+    restatement: "Umět nakreslit, co vidíš, tužkou a z ruky.",
+    finalChallenge: "Nakreslit portrét z živého modelu za hodinu.",
+    completionNote: "Portréty zvládnuté, krajina zatím ne.",
+    achieved: ["Zvládnutá perspektiva na jednoduchých scénách"],
+  };
+
+  it("řekne, co má člověk za sebou, a odkud má plán začít", () => {
+    const text = prompt({ continuation: CONTINUATION });
+
+    expect(text).toContain("follows one the person has already finished");
+    expect(text).toContain("Kurz skicování");
+    expect(text).toContain("Nakreslit portrét z živého modelu za hodinu.");
+    expect(text).toContain("Zvládnutá perspektiva na jednoduchých scénách");
+    expect(text).toContain("Begin where that ended");
+  });
+
+  it("u cíle bez předchůdce mlčí", () => {
+    expect(prompt()).not.toContain("follows one the person has already finished");
+  });
+});
+
 describe("zadání pro týdny a dny", () => {
   const goal = {
     title: "Od vibecodingu ke skutečnému programování",

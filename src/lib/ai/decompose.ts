@@ -89,11 +89,55 @@ export type DecomposeInput = {
   otherActiveGoals?: { title: string; targetDate: string }[];
   /** Dnešek v pásmu uživatele. V demu se nezadává a bere se UTC. */
   today?: string;
+  /**
+   * Na jaký dotažený cíl tenhle navazuje.
+   *
+   * Dlouho to byl jen záznam pro historii: plán se tím neřídil a
+   * vycházel z výchozího bodu, kam se text předchozího cíle přenesl —
+   * jenže ten se dá přepsat, zkrátit nebo smazat a pak nebylo z čeho
+   * poznat, že člověk právě něco dotáhl. Navazující cíl pak začínal od
+   * nuly v oboru, ve kterém už něco umí.
+   */
+  continuation?: ContinuationContext;
   /** Když se plán dělá znovu kvůli skluzu — co se dosud stalo. */
   replan?: ReplanContext;
 };
 
+/**
+ * Co po sobě nechal cíl, na který tenhle navazuje.
+ *
+ * Rozdíl proti prodloužení: tam je to tentýž cíl, kterému se posunul
+ * konec. Tady je to cíl nový — jiný směr, jiná zkouška — ale člověk
+ * k němu nepřichází s prázdnýma rukama a plán s tím musí počítat.
+ */
+export type ContinuationContext = {
+  /** Název dotaženého cíle. */
+  title: string;
+  /** Jak byl tehdy pochopený. */
+  restatement?: string | null;
+  /** Čím se prokázal — to člověk prokazatelně umí. */
+  finalChallenge?: string | null;
+  /** Co se o dotažení napsalo. */
+  completionNote?: string | null;
+  /** Milníky, které na té cestě padly. */
+  achieved: string[];
+};
+
 export type ReplanContext = {
+  /**
+   * Prodloužení cíle, ne reakce na skluz.
+   *
+   * Dva úplně jiné důvody psát plán znovu a dlouho se nerozlišovaly.
+   * Prodloužení dostávalo větu „termín se nemění, uživatel chce dohnat
+   * skluz" — přesný opak toho, co se dělo — a k tomu procento splnění
+   * jako u někoho, kdo nestíhá. Model pak psal plán pro zaostávajícího
+   * začátečníka člověku, který právě cíl dotáhl a chce jít dál.
+   *
+   * Prodloužení má vlastní pravidla: nic z původního cíle se neopakuje
+   * a nová část na něm staví — těžší, hlouběji, za náročnějších
+   * podmínek. Zkouška se zvyšuje, protože ta stará je splněná.
+   */
+  extension?: boolean;
   /**
    * Odkdy se na cíli pracuje (ISO datum založení).
    *
@@ -182,7 +226,7 @@ How to build the plan:
 - Start a skill plan where the person actually stands, not at the beginning of the subject. Someone who has been building real things for a year does not need a period on the basics; they need the parts they have been getting away with skipping. Their own description of where they start is what tells you this — take it literally.
 - If several goals are active at once, spread their heavy periods apart. Two goals must not both demand a peak effort at the same time.
 
-When you are told this is a replan of a goal already under way, you are continuing something, not starting it. The person has weeks or months of work behind them and you will be shown what they have finished. None of it may appear in the new plan as something to do again. Plan the road ahead from where they stand today — and where the expert guidance or their own description of their starting point describes a beginning they are already past, skip that beginning.
+When you are told this is a replan or an extension of a goal already under way, or that it follows a goal the person finished, you are continuing something, not starting it. The person has weeks or months of work behind them and you will be shown what they have finished. None of it may appear in the new plan as something to do again. Plan the road ahead from where they stand today — and where the expert guidance or their own description of their starting point describes a beginning they are already past, skip that beginning.
 
 Be honest about the deadline. If the goal genuinely does not fit the time available at the stated capacity, say so in the feasibility rating and note — a plan that quietly pretends is worse than no plan. Still produce the best possible breakdown either way.
 
@@ -298,6 +342,10 @@ export function buildUserPrompt(
     );
   }
 
+  if (input.continuation) {
+    lines.push("", buildContinuationBlock(input.continuation), "");
+  }
+
   if (input.dailyCapacityMinutes) {
     lines.push(
       `Time available per day: about ${input.dailyCapacityMinutes} minutes`,
@@ -348,6 +396,50 @@ export function buildUserPrompt(
 }
 
 /**
+ * Co umí člověk, který přichází z dotaženého cíle.
+ *
+ * Bez tohohle bloku se navazující cíl plánoval, jako by ten předchozí
+ * nebyl — a první období vycházelo jako základy oboru, ve kterém má
+ * člověk půl roku práce a hotovou zkoušku za sebou.
+ */
+function buildContinuationBlock(previous: ContinuationContext): string {
+  const lines = [
+    "This goal follows one the person has already finished. They do not arrive empty-handed and the plan must start from what that left them with.",
+    "",
+    `The goal they completed: ${previous.title}`,
+  ];
+
+  if (previous.restatement) {
+    lines.push(`How it was understood at the time: ${previous.restatement}`);
+  }
+
+  if (previous.finalChallenge) {
+    lines.push(
+      `What they did to prove it was reached — take this as something they can now do: ${previous.finalChallenge}`,
+    );
+  }
+
+  if (previous.completionNote) {
+    lines.push(`Written down when they finished: ${previous.completionNote}`);
+  }
+
+  if (previous.achieved.length) {
+    lines.push(
+      "",
+      "Milestones they reached on the way there:",
+      ...previous.achieved.map((milestone) => `  - ${milestone}`),
+    );
+  }
+
+  lines.push(
+    "",
+    "Begin where that ended. The first period of this plan starts at the level they finished on, not at the beginning of the subject — no foundations they already laid, no gentler version of what they can already do. If this new goal needs something genuinely different from the old one, plan that; but anything the two have in common is behind them.",
+  );
+
+  return lines.join("\n");
+}
+
+/**
  * Kontext pro opakovaný rozpad po skluzu.
  *
  * Dvě pravidla proti sobě a obě musí platit najednou:
@@ -367,28 +459,43 @@ export function buildUserPrompt(
 function buildReplanBlock(replan: ReplanContext): string {
   const percent = Math.round(replan.completionRate * 100);
 
-  const lines = [
-    "This is a REPLAN of a goal already in progress, not a new goal.",
-    replan.startedOn
-      ? "The person has been working on it since " + replan.startedOn + "."
-      : "The person has been working on it for a while already.",
-    "",
-    "The hard rule: do not plan anything they have already done. Finished work must",
-    "not come back as a task. Nothing makes a person give up on a plan faster than",
-    "being told to set up again what they built months ago — it tells them the plan",
-    "has not been paying attention. Start from where they actually stand today.",
-    "",
-    `Completion so far: ${percent}% of the work that was already due got done. That is a measure of their pace, not of how far along the goal they are.`,
-    `Days missed in the last two weeks: ${replan.missedDays}.`,
-    replan.deadlineMoved
-      ? "The deadline has been moved to the date given above, at the person's request. Plan to the new date at a pace they can actually keep — the old one was not it."
-      : "The deadline is unchanged, at the person's request. They want to catch up. Say plainly in the feasibility note if that no longer fits, and plan the most honest version of it either way.",
-  ];
+  const lines = replan.extension
+    ? [
+        "This is an EXTENSION of a goal the person has reached. They are not behind and they are not starting anything: they got there, and now they want to go further.",
+        replan.startedOn
+          ? "They have been at this since " + replan.startedOn + "."
+          : "They have been at this for a long time already.",
+        "",
+        "Everything the original plan covered is behind them and they can do it. The new stretch begins at that level and goes past it: harder material, deeper work, more demanding conditions, a bigger or more public version of the same thing.",
+        "",
+        "Three things must not happen. Do not cover ground the original goal already covered. Do not open with a gentler version of what they can already do, however sensible a warm-up feels. Do not plan revision of their existing skill — repeating what someone already does well teaches them nothing and tells them you were not listening.",
+        "",
+        "The first new period has to ask more of them than the last period of the original plan did. The work runs forward from the deadline given above, in the same way as any plan, but its floor is their current level, not the subject's beginning.",
+      ]
+    : [
+        "This is a REPLAN of a goal already in progress, not a new goal.",
+        replan.startedOn
+          ? "The person has been working on it since " + replan.startedOn + "."
+          : "The person has been working on it for a while already.",
+        "",
+        "The hard rule: do not plan anything they have already done. Finished work must",
+        "not come back as a task. Nothing makes a person give up on a plan faster than",
+        "being told to set up again what they built months ago — it tells them the plan",
+        "has not been paying attention. Start from where they actually stand today.",
+        "",
+        `Completion so far: ${percent}% of the work that was already due got done. That is a measure of their pace, not of how far along the goal they are.`,
+        `Days missed in the last two weeks: ${replan.missedDays}.`,
+        replan.deadlineMoved
+          ? "The deadline has been moved to the date given above, at the person's request. Plan to the new date at a pace they can actually keep — the old one was not it."
+          : "The deadline is unchanged, at the person's request. They want to catch up. Say plainly in the feasibility note if that no longer fits, and plan the most honest version of it either way.",
+      ];
 
   if (replan.pastMilestones.length) {
     lines.push(
       "",
-      "What the earlier plan asked for in the periods that have already passed. This is what was planned, not what happened — what actually got done is listed after it:",
+      replan.extension
+        ? "What the original plan took them through. All of it is behind them. This is the floor the extension starts from — never material to plan again:"
+        : "What the earlier plan asked for in the periods that have already passed. This is what was planned, not what happened — what actually got done is listed after it:",
       ...replan.pastMilestones.map((milestone) => `  - ${milestone}`),
     );
   }
@@ -430,21 +537,40 @@ function buildReplanBlock(replan: ReplanContext): string {
   if (replan.steer?.trim()) {
     lines.push(
       "",
-      "The person has asked for the plan to go differently from here. In their own words:",
+      replan.extension
+        ? "What they want out of the extension, in their own words:"
+        : "The person has asked for the plan to go differently from here. In their own words:",
       `  ${replan.steer.trim()}`,
       "",
-      "Take this seriously — it is the shape of the path they will actually walk, and a plan they do not want is a plan they will not follow. Rework the route so it fits what they describe.",
-      "What must not change is the goal itself and what genuinely has to happen to reach it. If what they ask for makes the goal unreachable by the deadline, plan the closest thing that still works and say so plainly in the feasibility note. Do not quietly drop the parts that are necessary just because they were not asked for.",
+      ...(replan.extension
+        ? [
+            "This is the subject of the new stretch — build the whole thing around it, pitched above what they can already do. Where they are vague, read it as the direction they want to go deeper in, not as a request to go over it again.",
+            "If what they describe is smaller than the time they have given it, do not pad it out with revision. Take it further instead: the harder version, the real conditions, the thing other people would notice.",
+          ]
+        : [
+            "Take this seriously — it is the shape of the path they will actually walk, and a plan they do not want is a plan they will not follow. Rework the route so it fits what they describe.",
+            "What must not change is the goal itself and what genuinely has to happen to reach it. If what they ask for makes the goal unreachable by the deadline, plan the closest thing that still works and say so plainly in the feasibility note. Do not quietly drop the parts that are necessary just because they were not asked for.",
+          ]),
     );
   }
 
   lines.push(
     "",
-    "Do not carry unfinished tasks over one by one. Work out what is still missing from those earlier milestones and fold it into the new plan where it still matters; drop what has been overtaken by events. A plan that stacks yesterday's leftovers onto today gets abandoned within a week.",
     "Where the expert guidance or their starting point describes a beginning this person is already past, skip that beginning. Those were written for someone setting out; this one is on the way.",
     "Do not reproach the person anywhere in the plan. They know. Write it as if starting from where they are today.",
-    "The final challenge stays the same thing unless the goal itself changed. It is what this person set out to be able to do, and they have been aiming at it for weeks; quietly swapping it for something easier takes that away, and swapping it for something else entirely means they no longer know what they are working towards. Reword it to fit the new timing where you must, but keep what it asks of them.",
   );
+
+  lines.push(
+    replan.extension
+      ? "Raise the final challenge. The old one is done — it no longer proves anything, and leaving it in place says the extension was not worth setting. Keep its spirit and its subject, but make the new one something they could not do today and will be able to do by the new date. Same three rules as ever: unaided, under real conditions, in one go."
+      : "The final challenge stays the same thing unless the goal itself changed. It is what this person set out to be able to do, and they have been aiming at it for weeks; quietly swapping it for something easier takes that away, and swapping it for something else entirely means they no longer know what they are working towards. Reword it to fit the new timing where you must, but keep what it asks of them.",
+  );
+
+  if (!replan.extension) {
+    lines.push(
+      "Do not carry unfinished tasks over one by one. Work out what is still missing from those earlier milestones and fold it into the new plan where it still matters; drop what has been overtaken by events. A plan that stacks yesterday's leftovers onto today gets abandoned within a week.",
+    );
+  }
 
   return lines.join("\n");
 }

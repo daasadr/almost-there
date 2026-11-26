@@ -52,6 +52,8 @@ export function PaceCheck({
   missedDays,
   completionRate,
   unfinishedPast,
+  debtDays,
+  catchUpDate,
   targetDate,
   suggestedDate,
   catchUpFailed = false,
@@ -64,6 +66,10 @@ export function PaceCheck({
   completionRate: number;
   /** Kolik úkolů z minulých dnů zůstalo nesplněných. */
   unfinishedPast: number;
+  /** V kolika dnech ta práce zůstala — o tolik se plán posune. */
+  debtDays: number;
+  /** Termín po dohnání propadlých dnů. */
+  catchUpDate: string;
   targetDate: string;
   suggestedDate: string;
   /** Dohánění už jednou slíbil a nevyšlo. Podruhé se nenabízí. */
@@ -168,7 +174,7 @@ export function PaceCheck({
             {t("carryTitle")}
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-paper-dim)]">
-            {t("carryBody", { count: unfinishedPast })}
+            {t("carryBody", { count: unfinishedPast, days: debtDays })}
           </p>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -181,7 +187,7 @@ export function PaceCheck({
                 {t("carryYes")}
               </span>
               <span className="mt-1 block text-sm leading-relaxed text-[var(--color-paper-dim)]">
-                {t("carryYesBody")}
+                {t("carryYesBody", { date: asDate(catchUpDate) })}
               </span>
             </button>
 
@@ -194,7 +200,7 @@ export function PaceCheck({
                 {t("carryNo")}
               </span>
               <span className="mt-1 block text-sm leading-relaxed text-[var(--color-paper-dim)]">
-                {t("carryNoBody")}
+                {t("carryNoBody", { date: asDate(suggestedDate) })}
               </span>
             </button>
           </div>
