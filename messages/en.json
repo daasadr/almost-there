@@ -1530,5 +1530,158 @@
     "convertCta": "Turn into a goal",
     "converting": "Converting…",
     "convertDone": "Open the goal in the app"
+  },
+  "labyrinth": {
+    "meta": {
+      "title": "The Labyrinth — find your goal",
+      "description": "Not sure what to aim for? The Labyrinth does not ask you directly. You walk a few stations and come out with a goal you can start on."
+    },
+    "intro": {
+      "eyebrow": "The Labyrinth",
+      "title": "Not sure what to aim for?",
+      "lead": "The hardest part of any plan is the first sentence. The Labyrinth will not ask what you want — nobody can answer that off the top of their head. It asks about things you know, and builds the goal from those.",
+      "note": "A labyrinth is not a maze. It is one path, and you can leave it with a goal at any point.",
+      "time": "A few minutes. Free, no account needed.",
+      "start": "Enter the labyrinth",
+      "resume": "Carry on where you stopped",
+      "restart": "Start again"
+    },
+    "nav": {
+      "step": "Station {index} of {total}",
+      "back": "Back",
+      "skip": "Skip",
+      "next": "Next",
+      "exit": "I know it now, I have my goal"
+    },
+    "exit": {
+      "title": "What is the goal?",
+      "lead": "Write it the way you have it in your head. You can change it later.",
+      "placeholder": "For example: swim a kilometre of front crawl",
+      "weeks": "How long do you want for it?",
+      "weeksUnit": "{weeks, plural, one {# week} other {# weeks}}",
+      "submit": "Take it and plan it",
+      "cancel": "Not yet, I will carry on"
+    },
+    "crossroads": {
+      "title": "What kind of goal are you after?",
+      "lead": "Pick the sentence you recognise yourself in. The rest of the questions follow from it — and you can change it any time.",
+      "dontKnow": "I do not know what I am after",
+      "change": "Change what I am after"
+    },
+    "unsure": {
+      "title": "Then let us ask differently",
+      "lead": "Three pairs. Not about goals — about right now.",
+      "result": "This is what comes out:",
+      "accept": "That fits, carry on",
+      "pickOther": "I will choose myself"
+    },
+    "cards": {
+      "title": "A year from now…",
+      "lead": "Go through them and say whether you want it. Do not think too long — first reactions work better here than deliberation.",
+      "yes": "I want that",
+      "no": "Not this",
+      "counter": "{done} of {total}",
+      "done": "Done, {count} picked",
+      "empty": "You picked nothing — that is an answer too."
+    },
+    "graveyard": {
+      "title": "What did you start and never finish?",
+      "lead": "This is the most valuable station of all. What pulled you once most likely still pulls — it just did not work out. And what did not work out is exactly what a plan helps with.",
+      "what": "What it was",
+      "whatPlaceholder": "For example: a drawing course",
+      "killedBy": "What stopped it",
+      "killedByPlaceholder": "Time, money, boredom, harder than expected…",
+      "add": "Add another",
+      "none": "I have nothing like that"
+    },
+    "envy": {
+      "title": "Who are you envious of?",
+      "lead": "Envy is information, not a flaw. It points straight at what you want and will not admit out loud — that is why we ask. Nobody else sees this.",
+      "who": "Of whom (you do not have to be specific)",
+      "whoPlaceholder": "A friend, someone from work, someone online…",
+      "what": "And of what exactly",
+      "whatPlaceholder": "What they have or do that keeps you awake",
+      "skip": "I will leave this one"
+    },
+    "hours": {
+      "title": "You have 300 spare hours",
+      "lead": "For the whole of next year, so just under an hour a day. Split them — all of them. To add somewhere you have to take from elsewhere, and that is what reveals the order.",
+      "left": "Left to split: {hours} h",
+      "over": "That is {hours} h more than you have.",
+      "done": "Split"
+    },
+    "goodDay": {
+      "title": "A day you slept well after",
+      "lead": "Think of one specific day in the past year that you went to bed content after. What happened that day? A few sentences is enough.",
+      "placeholder": "What happened that day, and what made it"
+    },
+    "question": {
+      "title": "One more question",
+      "lead": "This one is only for you — it comes out of what you have written so far.",
+      "thinking": "Looking for the right question…",
+      "placeholder": "Answer however you like. One sentence is fine.",
+      "retry": "Try again"
+    },
+    "candidates": {
+      "title": "Three goals that come out of this",
+      "lead": "None of them is the answer. They are three proposals, and your reaction to them is what shows the direction.",
+      "thinking": "Building goals out of it…",
+      "why": "This came out of:",
+      "asks": "It will ask",
+      "gives": "You get",
+      "weeks": "{weeks, plural, one {# week} other {# weeks}}",
+      "choose": "I will take this one",
+      "none": "None of them fits",
+      "retry": "Try again"
+    },
+    "refine": {
+      "title": "Warmer, or colder?",
+      "lead": "Say for each whether it heads the right way. The sentence about what bothers you helps most — that is what shows what you are really after.",
+      "warmer": "Warmer",
+      "colder": "Colder",
+      "no": "Not this",
+      "note": "What does not fit",
+      "notePlaceholder": "One sentence is enough",
+      "submit": "Try again with this",
+      "skip": "Leave it"
+    },
+    "centre": {
+      "title": "The centre of the labyrinth",
+      "lead": "You walked the whole thing and no goal fell out. Nothing is wrong — not everything can be worked out in front of a screen. These three things do work here, and an app cannot do them.",
+      "talkTitle": "Ask someone who knows you",
+      "talkBody": "Not “what should I do” but “what would you try in my place?”. People around us see things we cannot see about ourselves — and asking them is the last thing that occurs to anyone.",
+      "walkTitle": "Go for a walk without your phone",
+      "walkBody": "An hour on foot somewhere with nothing to look at. The thought that will not come out in front of a screen comes out here — and the duller the walk, the better.",
+      "sleepTitle": "Give it to your brain before sleep",
+      "sleepBody": "Just before you fall asleep, ask it out loud: “find me a goal worth having”. It sounds silly and it works; the answer often arrives in a dream or as the first thought on waking. Keep something to write on within reach.",
+      "summaryTitle": "What the labyrinth knows about you",
+      "startOver": "Walk the labyrinth again",
+      "comeBack": "Your walk stays saved. Come back when something occurs to you."
+    },
+    "summary": {
+      "cards": "From the cards, you wanted:",
+      "graveyard": "Unfinished:",
+      "envy": "You envy:",
+      "hours": "Most hours would go to:",
+      "goodDay": "A good day looked like this:",
+      "mode": "You are after:",
+      "empty": "There is nothing here to go on yet."
+    },
+    "limit": {
+      "title": "This part is used up for now",
+      "body": "The goal proposals are written by a model and that costs money, so there is a cap. The rest of the labyrinth works on, and you can still leave it with a goal of your own.",
+      "resets": "Next search with help: {date}",
+      "continueWithout": "Walk the labyrinth without the help"
+    },
+    "privacy": {
+      "note": "What you write here is used only to find this one goal. Without an account it stays in your browser and is not sent anywhere; signed in, it is stored encrypted and can be deleted.",
+      "delete": "Delete this walk",
+      "deleted": "Deleted."
+    },
+    "errors": {
+      "generic": "That did not work. Please try again.",
+      "tooFast": "Wait a moment and try again.",
+      "needsSomething": "Fill in at least one station first — a goal cannot be built out of nothing."
+    }
   }
 }

@@ -52,6 +52,7 @@ const CLIENT_NAMESPACES = [
   "visionboard",
   "feedback",
   "pdfPlans",
+  "labyrinth",
 ] as const;
 
 function clientMessages(messages: Record<string, unknown>) {

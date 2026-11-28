@@ -12,6 +12,8 @@ import { isStoreApp } from "@/lib/store-app";
 import { templateById } from "@/content/templates";
 import { importanceFromWeight } from "@/lib/goals/planner";
 import { toIsoDate } from "@/lib/plan/calendar";
+import { loadWalk } from "@/lib/labyrinth/server";
+import { prefillFromWalk } from "@/lib/labyrinth/handoff";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -29,10 +31,15 @@ export default async function NewGoalPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ from?: string; template?: string; redo?: string }>;
+  searchParams: Promise<{
+    from?: string;
+    template?: string;
+    redo?: string;
+    labyrinth?: string;
+  }>;
 }) {
   const { locale } = await params;
-  const { from, template: templateId, redo } = await searchParams;
+  const { from, template: templateId, redo, labyrinth } = await searchParams;
   const session = await auth();
   if (!session?.user) redirect(`/${locale}/login`);
 
@@ -163,6 +170,20 @@ export default async function NewGoalPage({
       : undefined;
   const templateText = template?.text[locale as Locale];
 
+  /**
+   * Přišel ten cíl z labyrintu?
+   *
+   * Z adresy jde jen `id` průchodu, ne text — cíle v adrese by skončily
+   * v historii prohlížeče a v logu nginxu. Cizí průchod se nenačte,
+   * `userId` je v podmínce.
+   */
+  const walk =
+    labyrinth && labyrinth !== "browser"
+      ? await loadWalk(session.user.id)
+      : null;
+  const fromLabyrinth =
+    walk && walk.id === labyrinth ? prefillFromWalk(walk.walk) : null;
+
   const prefill = source
     ? {
         title: source.title,
@@ -192,7 +213,9 @@ export default async function NewGoalPage({
           planning={profile}
           usedColors={usedColors}
           prefill={
-            previous
+            fromLabyrinth
+              ? fromLabyrinth
+              : previous
               ? {
                   title: previous.title,
                   description: previous.description ?? undefined,

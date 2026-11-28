@@ -80,3 +80,31 @@ export async function requireSubscriber(): Promise<GuardResult> {
 
   return { ok: true, user };
 }
+
+/**
+ * Kdo volá, pokud je přihlášený — a nic, pokud není.
+ *
+ * Pro části, které mají fungovat i bez účtu. `requireSubscriber` se
+ * tu použít nedá: ten odmítne každého nepřihlášeného, a labyrint je
+ * zdarma právě pro ně. Platnost tokenu se kontroluje stejně, takže
+ * ukradené přihlášení nepřežije změnu hesla ani tady.
+ */
+export async function optionalUser(): Promise<Subscriber | null> {
+  const session = await auth();
+  if (!session?.user?.id) return null;
+
+  const user = await db.user.findUnique({
+    where: { id: session.user.id },
+    select: {
+      id: true,
+      timezone: true,
+      locale: true,
+      sessionsValidFrom: true,
+    },
+  });
+
+  if (!user) return null;
+  if (!isTokenValid(session.user.issuedAt, user.sessionsValidFrom)) return null;
+
+  return { id: user.id, timezone: user.timezone, locale: user.locale };
+}

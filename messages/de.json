@@ -1530,5 +1530,158 @@
     "convertCta": "In ein Ziel umwandeln",
     "converting": "Wird umgewandelt…",
     "convertDone": "Das Ziel in der App öffnen"
+  },
+  "labyrinth": {
+    "meta": {
+      "title": "Das Labyrinth — finde dein Ziel",
+      "description": "Du weißt nicht, welches Ziel du dir setzen sollst? Das Labyrinth fragt dich nicht direkt. Du gehst ein paar Stationen und kommst mit einem Ziel heraus, mit dem du anfangen kannst."
+    },
+    "intro": {
+      "eyebrow": "Das Labyrinth",
+      "title": "Du weißt nicht, welches Ziel du dir setzen sollst?",
+      "lead": "Das Schwerste an jedem Plan ist der erste Satz. Das Labyrinth fragt dich nicht, was du willst — das kann niemand aus dem Stand beantworten. Es fragt nach Dingen, die du weißt, und baut das Ziel daraus.",
+      "note": "Ein Labyrinth ist kein Irrgarten. Es ist ein Weg, und du kannst ihn an jeder Stelle mit einem Ziel verlassen.",
+      "time": "Ein paar Minuten. Kostenlos, ohne Konto.",
+      "start": "Ins Labyrinth gehen",
+      "resume": "Dort weitermachen, wo du aufgehört hast",
+      "restart": "Neu anfangen"
+    },
+    "nav": {
+      "step": "Station {index} von {total}",
+      "back": "Zurück",
+      "skip": "Überspringen",
+      "next": "Weiter",
+      "exit": "Ich weiß es jetzt, ich habe mein Ziel"
+    },
+    "exit": {
+      "title": "Wie lautet das Ziel?",
+      "lead": "Schreib es so, wie du es im Kopf hast. Ändern kannst du es später.",
+      "placeholder": "Zum Beispiel: einen Kilometer Kraul schwimmen",
+      "weeks": "Wie lange willst du dafür?",
+      "weeksUnit": "{weeks, plural, one {# Woche} other {# Wochen}}",
+      "submit": "Nehmen und planen",
+      "cancel": "Noch nicht, ich gehe weiter"
+    },
+    "crossroads": {
+      "title": "Was für ein Ziel suchst du?",
+      "lead": "Wähle den Satz, in dem du dich wiedererkennst. Danach fragen wir anders weiter — ändern kannst du es jederzeit.",
+      "dontKnow": "Ich weiß nicht, was ich suche",
+      "change": "Ändern, was ich suche"
+    },
+    "unsure": {
+      "title": "Dann fragen wir anders",
+      "lead": "Drei Paare. Nicht nach Zielen — nach dem Jetzt.",
+      "result": "Das kommt dabei heraus:",
+      "accept": "Passt, weiter",
+      "pickOther": "Ich wähle selbst"
+    },
+    "cards": {
+      "title": "In einem Jahr…",
+      "lead": "Geh sie durch und sag bei jeder, ob du das willst. Denk nicht lange nach — der erste Impuls taugt hier mehr als Abwägen.",
+      "yes": "Das will ich",
+      "no": "Das nicht",
+      "counter": "{done} von {total}",
+      "done": "Fertig, {count} ausgewählt",
+      "empty": "Du hast nichts gewählt — auch das ist eine Antwort."
+    },
+    "graveyard": {
+      "title": "Was hast du angefangen und nie beendet?",
+      "lead": "Das ist die wertvollste Station von allen. Was dich einmal gezogen hat, zieht höchstwahrscheinlich immer noch — es hat damals nur nicht geklappt. Und genau dabei hilft ein Plan.",
+      "what": "Was es war",
+      "whatPlaceholder": "Zum Beispiel: ein Zeichenkurs",
+      "killedBy": "Was es gestoppt hat",
+      "killedByPlaceholder": "Zeit, Geld, Langeweile, schwerer als gedacht…",
+      "add": "Noch eins hinzufügen",
+      "none": "So etwas habe ich nicht"
+    },
+    "envy": {
+      "title": "Wen beneidest du?",
+      "lead": "Neid ist eine Information, kein Makel. Er zeigt genau auf das, was du willst und dir nicht laut eingestehst — deshalb fragen wir. Es sieht niemand sonst.",
+      "who": "Wen (du musst nicht konkret werden)",
+      "whoPlaceholder": "Eine Freundin, jemand aus der Arbeit, jemand im Netz…",
+      "what": "Und was genau",
+      "whatPlaceholder": "Was diese Person hat oder tut, das dich nicht schlafen lässt",
+      "skip": "Das lasse ich aus"
+    },
+    "hours": {
+      "title": "Du hast 300 Stunden übrig",
+      "lead": "Für das ganze nächste Jahr, also knapp eine Stunde pro Tag. Teile sie auf — alle. Um irgendwo zuzulegen, musst du woanders wegnehmen, und genau das zeigt die Reihenfolge.",
+      "left": "Noch zu verteilen: {hours} h",
+      "over": "Das sind {hours} h mehr, als du hast.",
+      "done": "Verteilt"
+    },
+    "goodDay": {
+      "title": "Ein Tag, nach dem du gut geschlafen hast",
+      "lead": "Denk an einen bestimmten Tag im letzten Jahr, nach dem du zufrieden ins Bett gegangen bist. Was ist an dem Tag passiert? Ein paar Sätze genügen.",
+      "placeholder": "Was an dem Tag passiert ist und woran es lag"
+    },
+    "question": {
+      "title": "Eine Frage noch",
+      "lead": "Diese gilt nur dir — sie kommt aus dem, was du bisher geschrieben hast.",
+      "thinking": "Suche die richtige Frage…",
+      "placeholder": "Antworte, wie du magst. Ein Satz reicht.",
+      "retry": "Noch einmal versuchen"
+    },
+    "candidates": {
+      "title": "Drei Ziele, die sich daraus ergeben",
+      "lead": "Keines davon ist die Antwort. Es sind drei Vorschläge, und deine Reaktion darauf zeigt die Richtung.",
+      "thinking": "Baue daraus Ziele…",
+      "why": "Das kam heraus aus:",
+      "asks": "Es verlangt",
+      "gives": "Es bleibt",
+      "weeks": "{weeks, plural, one {# Woche} other {# Wochen}}",
+      "choose": "Das nehme ich",
+      "none": "Keines passt",
+      "retry": "Noch einmal versuchen"
+    },
+    "refine": {
+      "title": "Wärmer oder kälter?",
+      "lead": "Sag bei jedem, ob die Richtung stimmt. Am meisten hilft der Satz darüber, was dich daran stört — daran zeigt sich, was du wirklich suchst.",
+      "warmer": "Wärmer",
+      "colder": "Kälter",
+      "no": "Das nicht",
+      "note": "Was nicht passt",
+      "notePlaceholder": "Ein Satz genügt",
+      "submit": "Damit noch einmal versuchen",
+      "skip": "Sein lassen"
+    },
+    "centre": {
+      "title": "Die Mitte des Labyrinths",
+      "lead": "Du hast alles durchlaufen, und es ist kein Ziel herausgefallen. Das ist in Ordnung — nicht alles lässt sich vor einem Bildschirm herausfinden. Diese drei Dinge helfen hier wirklich, und eine App kann sie nicht.",
+      "talkTitle": "Frag jemanden, der dich kennt",
+      "talkBody": "Nicht „was soll ich tun“, sondern „was würdest du an meiner Stelle versuchen?“. Die Menschen um uns sehen Dinge, die wir an uns nicht sehen — und sie zu fragen fällt einem zuletzt ein.",
+      "walkTitle": "Geh ohne Handy spazieren",
+      "walkBody": "Eine Stunde zu Fuß dort, wo es nichts zu schauen gibt. Der Gedanke, der vor dem Bildschirm nicht kommen will, kommt hier — und je langweiliger der Weg, desto besser.",
+      "sleepTitle": "Gib es deinem Gehirn vor dem Einschlafen",
+      "sleepBody": "Kurz bevor du einschläfst, stell die Frage laut: „finde mir ein Ziel, das etwas taugt“. Es klingt albern und es wirkt; die Antwort kommt oft im Traum oder als erster Gedanke beim Aufwachen. Halte etwas zum Aufschreiben bereit.",
+      "summaryTitle": "Was das Labyrinth über dich weiß",
+      "startOver": "Das Labyrinth noch einmal gehen",
+      "comeBack": "Dein Weg bleibt gespeichert. Komm wieder, wenn dir etwas einfällt."
+    },
+    "summary": {
+      "cards": "Aus den Karten wolltest du:",
+      "graveyard": "Unvollendet:",
+      "envy": "Du beneidest:",
+      "hours": "Die meisten Stunden gingen an:",
+      "goodDay": "Ein guter Tag sah so aus:",
+      "mode": "Du suchst:",
+      "empty": "Hier ist noch nichts, woran man anknüpfen könnte."
+    },
+    "limit": {
+      "title": "Dieser Teil ist vorerst aufgebraucht",
+      "body": "Die Zielvorschläge schreibt ein Modell, und das kostet Geld, deshalb gibt es eine Obergrenze. Der Rest des Labyrinths läuft weiter, und du kannst es mit einem eigenen Ziel verlassen.",
+      "resets": "Nächste Suche mit Hilfe: {date}",
+      "continueWithout": "Das Labyrinth ohne Hilfe gehen"
+    },
+    "privacy": {
+      "note": "Was du hier schreibst, dient nur der Suche nach diesem einen Ziel. Ohne Konto bleibt es in deinem Browser und wird nirgendwohin gesendet; angemeldet wird es verschlüsselt gespeichert und lässt sich löschen.",
+      "delete": "Diesen Weg löschen",
+      "deleted": "Gelöscht."
+    },
+    "errors": {
+      "generic": "Das hat nicht geklappt. Bitte versuch es noch einmal.",
+      "tooFast": "Warte einen Moment und versuch es noch einmal.",
+      "needsSomething": "Füll zuerst mindestens eine Station aus — aus nichts lässt sich kein Ziel bauen."
+    }
   }
 }

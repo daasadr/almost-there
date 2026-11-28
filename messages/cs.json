@@ -1530,5 +1530,158 @@
     "convertCta": "Převést na cíl",
     "converting": "Převádím…",
     "convertDone": "Otevřít cíl v aplikaci"
+  },
+  "labyrinth": {
+    "meta": {
+      "title": "Labyrint — najdi svůj cíl",
+      "description": "Nevíš, co si dát za cíl? Labyrint se tě na to nezeptá přímo. Projdeš pár zastavení a na konci máš cíl, se kterým se dá začít."
+    },
+    "intro": {
+      "eyebrow": "Labyrint",
+      "title": "Nevíš, co si dát za cíl?",
+      "lead": "Nejtěžší na každém plánu je ta první věta. Labyrint se tě nezeptá, co chceš — na to nikdo neumí odpovědět z hlavy. Zeptá se na věci, které víš, a cíl z nich složí.",
+      "note": "V labyrintu se nebloudí. Je to jedna cesta a odejít z ní s cílem jde na kterémkoliv místě.",
+      "time": "Pár minut. Zdarma, bez účtu.",
+      "start": "Vejít do labyrintu",
+      "resume": "Pokračovat tam, kde jsi skončil",
+      "restart": "Začít znovu"
+    },
+    "nav": {
+      "step": "{index}. zastavení z {total}",
+      "back": "Zpět",
+      "skip": "Přeskočit",
+      "next": "Dál",
+      "exit": "Už to vím, mám svůj cíl"
+    },
+    "exit": {
+      "title": "Jaký je ten cíl?",
+      "lead": "Napiš ho tak, jak ho máš v hlavě. Upravit se dá potom.",
+      "placeholder": "Třeba: naučit se plavat kraul na kilometr",
+      "weeks": "Za jak dlouho to chceš mít?",
+      "weeksUnit": "{weeks, plural, one {# týden} few {# týdny} other {# týdnů}}",
+      "submit": "Vzít si ho a naplánovat",
+      "cancel": "Ještě ne, jdu dál"
+    },
+    "crossroads": {
+      "title": "Jaký cíl hledáš?",
+      "lead": "Vyber větu, ve které se poznáš. Podle ní se dál ptáme jinak — a změnit ji jde kdykoliv.",
+      "dontKnow": "Nevím, co hledám",
+      "change": "Změnit, co hledám"
+    },
+    "unsure": {
+      "title": "Tak se zeptáme jinak",
+      "lead": "Tři dvojice. Neptáme se na cíle, ptáme se na teď.",
+      "result": "Vychází z toho tohle:",
+      "accept": "Sedí, jdeme dál",
+      "pickOther": "Vybrat si sám"
+    },
+    "cards": {
+      "title": "Za rok…",
+      "lead": "Projdi je a u každé řekni, jestli to chceš. Nepřemýšlej dlouho — první pocit je na tohle lepší než rozvaha.",
+      "yes": "To chci",
+      "no": "Tohle ne",
+      "counter": "{done} z {total}",
+      "done": "Hotovo, vybráno {count}",
+      "empty": "Nic sis nevybral — to je taky odpověď."
+    },
+    "graveyard": {
+      "title": "Co jsi začal a nedodělal?",
+      "lead": "Tohle je ze všech zastavení nejcennější. Co tě kdysi táhlo, táhne nejspíš pořád — jen to tehdy nevyšlo. A to, co nevyšlo, je přesně to, s čím plán pomůže.",
+      "what": "Co to bylo",
+      "whatPlaceholder": "Třeba: kurz kreslení",
+      "killedBy": "Co to zastavilo",
+      "killedByPlaceholder": "Čas, peníze, nuda, těžší než čekáš…",
+      "add": "Přidat další",
+      "none": "Nic takového nemám"
+    },
+    "envy": {
+      "title": "Komu něco závidíš?",
+      "lead": "Závist je informace, ne vada. Ukazuje přesně na to, co chceš a nahlas si to nepřiznáváš — proto se ptáme. Nikomu se to neukáže.",
+      "who": "Komu (nemusíš být konkrétní)",
+      "whoPlaceholder": "Kamarádce, známému z práce, někomu na internetu…",
+      "what": "A co přesně",
+      "whatPlaceholder": "Co ten člověk má nebo dělá, že ti to nedá spát",
+      "skip": "Tohle vynechám"
+    },
+    "hours": {
+      "title": "Máš 300 hodin navíc",
+      "lead": "Na celý příští rok, tedy necelou hodinu denně. Rozděl je. Všechny — na to, aby se někde přidalo, se musí jinde ubrat, a právě tím se ukáže pořadí.",
+      "left": "Zbývá rozdělit: {hours} h",
+      "over": "Je to o {hours} h víc, než máš.",
+      "done": "Rozděleno"
+    },
+    "goodDay": {
+      "title": "Den, po kterém se dobře spalo",
+      "lead": "Vzpomeň si na jeden konkrétní den za poslední rok, po kterém se ti šlo spát spokojeně. Co se ten den dělo? Stačí pár vět.",
+      "placeholder": "Co se ten den stalo a čím to bylo"
+    },
+    "question": {
+      "title": "Jedna otázka navíc",
+      "lead": "Tahle je jen pro tebe — vychází z toho, co jsi zatím napsal.",
+      "thinking": "Hledám tu správnou otázku…",
+      "placeholder": "Odpověz, jak chceš. Klidně jednou větou.",
+      "retry": "Zkusit znovu"
+    },
+    "candidates": {
+      "title": "Tři cíle, které z toho vycházejí",
+      "lead": "Žádný z nich není odpověď. Jsou to tři návrhy, na kterých se pozná, kterým směrem se ti chce.",
+      "thinking": "Skládám z toho cíle…",
+      "why": "Vyšlo to z toho, že:",
+      "asks": "Bude to chtít",
+      "gives": "Zbude z toho",
+      "weeks": "{weeks, plural, one {# týden} few {# týdny} other {# týdnů}}",
+      "choose": "Tenhle si beru",
+      "none": "Ani jeden nesedí",
+      "retry": "Zkusit znovu"
+    },
+    "refine": {
+      "title": "Tepleji, nebo chladněji?",
+      "lead": "U každého řekni, jestli jde správným směrem. Nejvíc pomůže ta věta o tom, co ti na něm vadí — podle ní se pozná, co hledáš doopravdy.",
+      "warmer": "Tepleji",
+      "colder": "Chladněji",
+      "no": "Tohle ne",
+      "note": "Co na tom nesedí",
+      "notePlaceholder": "Jedna věta stačí",
+      "submit": "Zkusit to znovu s tímhle",
+      "skip": "Nechat být"
+    },
+    "centre": {
+      "title": "Střed labyrintu",
+      "lead": "Prošel jsi to celé a cíl z toho nevypadl. Nic se nestalo — ne všechno se dá vymyslet u obrazovky. Tohle jsou tři věci, které v tomhle fungují a aplikace je neumí.",
+      "talkTitle": "Zeptej se někoho, kdo tě zná",
+      "talkBody": "Ne „co bych měl dělat“, ale „co bys na mém místě zkusil ty?“. Lidé kolem nás vidí věci, které o sobě nevíme — a ptát se jich přijde na mysl až jako poslední.",
+      "walkTitle": "Jdi se projít bez telefonu",
+      "walkBody": "Hodina chůze někde, kde není co sledovat. Myšlenka, která se nechce ukázat před obrazovkou, se ukáže tady — a čím je ta procházka nudnější, tím líp.",
+      "sleepTitle": "Zadej to mozku před spaním",
+      "sleepBody": "Než usneš, polož si tu otázku nahlas: „vymysli mi smysluplný cíl“. Zní to jako nesmysl a funguje to; odpověď často přijde ve snu nebo jako první myšlenka po probuzení. Měj po ruce, kam si ji zapsat.",
+      "summaryTitle": "Co o sobě z labyrintu víš",
+      "startOver": "Projít labyrint znovu",
+      "comeBack": "Průchod zůstane uložený. Vrať se, až tě něco napadne."
+    },
+    "summary": {
+      "cards": "Z karet tě zaujalo:",
+      "graveyard": "Nedodělané:",
+      "envy": "Závidíš:",
+      "hours": "Nejvíc hodin bys dal na:",
+      "goodDay": "Dobrý den vypadal takhle:",
+      "mode": "Hledáš:",
+      "empty": "Zatím tu není nic, z čeho by se dalo vycházet."
+    },
+    "limit": {
+      "title": "Tahle část je pro teď vyčerpaná",
+      "body": "Návrhy cílů píše model a ten stojí peníze, takže je na ně strop. Zbytek labyrintu funguje dál a cíl si z něj můžeš odnést vlastní.",
+      "resets": "Další hledání s nápovědou: {date}",
+      "continueWithout": "Projít labyrint bez nápovědy"
+    },
+    "privacy": {
+      "note": "Co sem napíšeš, slouží jen k hledání tohohle cíle. Bez přihlášení to zůstane ve tvém prohlížeči a nikam se neodesílá; přihlášenému se to uloží zašifrované a dá se to smazat.",
+      "delete": "Smazat tenhle průchod",
+      "deleted": "Smazáno."
+    },
+    "errors": {
+      "generic": "Nepovedlo se to. Zkus to prosím znovu.",
+      "tooFast": "Chvilku počkej a zkus to znovu.",
+      "needsSomething": "Nejdřív vyplň aspoň jedno zastavení — z ničeho se cíl složit nedá."
+    }
   }
 }

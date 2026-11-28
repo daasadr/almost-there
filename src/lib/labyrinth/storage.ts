@@ -24,6 +24,25 @@ export function readBrowserWalk(): Walk {
   return parseWalk(readStored(STORAGE_KEY));
 }
 
+/**
+ * Uložený průchod tak, jak leží — jako text, nebo `null`.
+ *
+ * Pro `useSyncExternalStore`: ten porovnává snímky, a kdyby se vracel
+ * rozparsovaný objekt, byl by pokaždé jiný a React by se točil dokola.
+ * Řetězec se porovná hodnotou.
+ */
+export function readBrowserWalkRaw(): string | null {
+  return readStored(STORAGE_KEY);
+}
+
+/**
+ * Průchod v prohlížeči se sám od sebe nemění, takže není na co se
+ * přihlašovat. `useSyncExternalStore` přesto odběr vyžaduje.
+ */
+export function subscribeBrowserWalk(): () => void {
+  return () => {};
+}
+
 /** Je v prohlížeči rozdělaný průchod? */
 export function hasBrowserWalk(): boolean {
   return readStored(STORAGE_KEY) !== null;
