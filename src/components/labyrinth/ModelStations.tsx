@@ -86,6 +86,7 @@ function CandidateCard({
   children?: React.ReactNode;
 }) {
   const t = useTranslations("labyrinth.candidates");
+  const tPlan = useTranslations("plan.detail");
 
   return (
     <article className="card p-5 sm:p-6">
@@ -121,6 +122,17 @@ function CandidateCard({
           <dd className="text-[var(--color-paper-dim)]">{candidate.gives}</dd>
         </div>
       </dl>
+
+      {/*
+        U zdraví, jídla, pohybu a duševního stavu musí být vidět, že to
+        psal model. Tady, u návrhu — ne až v plánu: rozhodnutí padne
+        v téhle chvíli a upozornění po něm je jen alibi.
+      */}
+      {candidate.sensitive && (
+        <p className="mt-4 rounded-xl border border-edge-faint bg-surface p-3 text-xs leading-relaxed text-[var(--color-paper-faint)]">
+          {tPlan("aiDisclaimer")}
+        </p>
+      )}
 
       {children}
     </article>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   answer,
+  backToCrossroads,
   canAskModel,
   collected,
   currentStation,
@@ -162,5 +163,27 @@ describe("odchod s cílem", () => {
     expect(() =>
       leaveWith(onCrossroads(), { title: "Uklidit sklep", source: "own", weeks: 2 }),
     ).toThrow();
+  });
+});
+
+describe("změna režimu", () => {
+  it("vrátí průchod na rozcestí a zahodí starou volbu", () => {
+    /*
+     * Režim mění zbytek cesty, takže se mění i to, na co se bude ptát.
+     * Kdo se vrací, aby si vybral jinak, nemá se čeho držet — stará
+     * volba by jen svítila jako vybraná.
+     */
+    const walk = backToCrossroads(afterCrossroads());
+
+    expect(modeOf(walk)).toBeNull();
+    expect(currentStation(walk)).toBe("crossroads");
+  });
+
+  it("odpovědi z ostatních zastavení nechá být", () => {
+    const walk = backToCrossroads(
+      answer(afterCrossroads(), "good-day", { text: "Den u moře." }),
+    );
+
+    expect(walk.answers["good-day"]?.text).toBe("Den u moře.");
   });
 });

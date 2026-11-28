@@ -64,7 +64,7 @@ Every candidate must:
 
 Keep "asks" honest: what this will cost them in time, effort or comfort. A candidate whose cost is hidden gets chosen and abandoned.
 
-Where a candidate touches health, food, exercise or mental state, keep it ordinary and modest, and do not give medical or dietary instructions.`;
+Where a candidate touches health, food, exercise or mental state, keep it ordinary and modest, do not give medical or dietary instructions, and set its "sensitive" flag. The flag puts a warning in front of the person that the plan is written by a model and not by a professional; leaving it off where it belongs is the one mistake here that could do harm.`;
 
 const REFINE_SYSTEM = `${CANDIDATES_SYSTEM}
 
@@ -124,8 +124,13 @@ const CANDIDATES_JSON_SCHEMA = {
             type: "integer",
             description: "Between 6 and 104.",
           },
+          sensitive: {
+            type: "boolean",
+            description:
+              "True when the goal touches health, food, exercise or mental state.",
+          },
         },
-        required: ["id", "title", "why", "asks", "gives", "weeks"],
+        required: ["id", "title", "why", "asks", "gives", "weeks", "sensitive"],
         additionalProperties: false,
       },
     },
@@ -153,7 +158,8 @@ export type Evidence = {
   extra?: { question: string; answer: string };
 };
 
-function evidenceLines(evidence: Evidence): string[] {
+/** Exportované kvůli testům: zadání se jinak nedá přečíst. */
+export function evidenceLines(evidence: Evidence): string[] {
   const lines: string[] = [];
 
   if (evidence.mode) {

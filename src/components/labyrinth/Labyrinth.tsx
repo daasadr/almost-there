@@ -23,6 +23,7 @@ import {
 } from "@/lib/labyrinth/storage";
 import {
   answer,
+  backToCrossroads,
   currentStation,
   emptyWalk,
   leaveWith,
@@ -151,6 +152,21 @@ export function Labyrinth({
 
   const station = currentStation(walk);
   const step = stepOf(walk, station);
+
+  /*
+   * Rozdělení hodin se nedá odeslat, dokud součet nesedí.
+   *
+   * Nedostatek je celý smysl toho zastavení: kdyby se dalo přejít
+   * s polovinou rozdaných hodin, zůstalo by u „všeho trochu“ a pořadí
+   * by z toho nevyšlo. Kdo se slideru ani nedotkl, zastavení prostě
+   * přeskakuje — to je něco jiného než nedodělat ho.
+   */
+  const hoursUsed = (walk.answers.hours?.split ?? []).reduce(
+    (sum, item) => sum + item.hours,
+    0,
+  );
+  const blocked =
+    station === "hours" && hoursUsed > 0 && hoursUsed !== content.totalHours;
 
   /** Zavolá model pro zastavení, které ho potřebuje. */
   const callModel = useCallback(
@@ -334,6 +350,24 @@ export function Labyrinth({
         <p className="mt-8 max-w-prose text-sm leading-relaxed text-[var(--color-paper-faint)]">
           {t("privacy.note")}
         </p>
+
+        {/* Smazat jde jen to, co leží na serveru. Co je v prohlížeči,
+            smaže „začít znovu“ — a hlavně to tam nikdo jiný nemá. */}
+        {signedIn && walkId && (
+          <button
+            type="button"
+            onClick={() => {
+              void fetch(`/api/labyrinth?walkId=${walkId}`, { method: "DELETE" });
+              clearBrowserWalk();
+              setEdited(emptyWalk());
+              setWalkId(null);
+              asked.current.clear();
+            }}
+            className="mt-3 text-sm text-[var(--color-paper-faint)] underline-offset-4 hover:text-[var(--color-paper-dim)] hover:underline"
+          >
+            {t("privacy.delete")}
+          </button>
+        )}
       </div>
     );
   }
@@ -344,6 +378,15 @@ export function Labyrinth({
         <p className="text-sm text-[var(--color-paper-faint)]">
           {t("nav.step", { index: step.index, total: step.total })}
         </p>
+        {modeOf(walk) && station !== "crossroads" && station !== "centre" && (
+          <button
+            type="button"
+            onClick={() => go(backToCrossroads(walk))}
+            className="text-sm text-[var(--color-paper-faint)] underline-offset-4 hover:text-[var(--color-paper-dim)] hover:underline"
+          >
+            {t("crossroads.change")}
+          </button>
+        )}
         {station !== "centre" && (
           <button
             type="button"
@@ -435,10 +478,15 @@ export function Labyrinth({
         <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-edge-faint pt-5">
           <button
             type="button"
+            disabled={blocked}
             onClick={() => go(skip(walk, station))}
-            className="rounded-full border border-edge px-5 py-2.5 text-sm text-[var(--color-paper-dim)] transition hover:border-edge-hover"
+            className="rounded-full border border-edge px-5 py-2.5 text-sm text-[var(--color-paper-dim)] transition hover:border-edge-hover disabled:opacity-40"
           >
-            {STATIONS[station].skippable ? t("nav.skip") : t("nav.next")}
+            {station === "hours" && hoursUsed > 0
+              ? t("hours.done")
+              : STATIONS[station].skippable
+                ? t("nav.skip")
+                : t("nav.next")}
           </button>
         </div>
       )}

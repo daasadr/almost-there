@@ -40,6 +40,14 @@ export const candidateSchema = z.object({
   /** Co z toho bude. */
   gives: z.string().min(1).max(600),
   weeks: z.number().int().min(6).max(104),
+  /**
+   * Dotýká se cíl zdraví, jídla, pohybu nebo duševního stavu?
+   *
+   * Hlásí to model, ne hledání klíčových slov. Seznam slov ve třech
+   * jazycích by polovinu případů minul a druhou půlku označil
+   * omylem — a tohle je přesně ta věc, která se nesmí minout.
+   */
+  sensitive: z.boolean().optional(),
 });
 
 export type Candidate = z.infer<typeof candidateSchema>;
@@ -242,6 +250,24 @@ export function collected(walk: Walk): StationId[] {
  */
 export function canAskModel(walk: Walk): boolean {
   return collected(walk).some((station) => station !== "crossroads");
+}
+
+/**
+ * Zpátky na rozcestí.
+ *
+ * Zvolený režim mění zbytek cesty, takže se mění i to, co se bude
+ * ptát. Odpověď z rozcestí se proto zahodí celá — kdo se vrací, aby
+ * si vybral jinak, nemá se čeho držet.
+ */
+export function backToCrossroads(walk: Walk): Walk {
+  const answers = { ...walk.answers };
+  delete answers.crossroads;
+
+  return {
+    ...walk,
+    answers,
+    skipped: walk.skipped.filter((station) => station !== "crossroads"),
+  };
 }
 
 /** Odchod s cílem. Dá se z kteréhokoliv zastavení. */
