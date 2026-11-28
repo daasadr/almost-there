@@ -50,6 +50,9 @@ const ENCRYPTED_FIELDS = new Set([
   // Hotový plán koupený v PDF. Je to obsah cíle jako každý jiný,
   // jen uložený v jednom kuse.
   "planJson",
+  // Odpovědi z labyrintu. Co komu člověk závidí a co nedodělal je
+  // citlivější než samotný cíl, který z toho vzejde.
+  "answersJson",
   "note",
   "alt",
 ]);
@@ -68,8 +71,13 @@ const WRITE_OPERATIONS = new Set([
   "upsert",
 ]);
 
-/** Zašifruje hodnoty citlivých polí kdekoliv v zapisovaném podstromu. */
-function encryptWritePayload(value: unknown): unknown {
+/**
+ * Zašifruje hodnoty citlivých polí kdekoliv v zapisovaném podstromu.
+ *
+ * Exportované kvůli testům: jinak se dá ověřit jedině proti databázi
+ * a zapomenuté pole se pozná až z výpisu tabulky.
+ */
+export function encryptWritePayload(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(encryptWritePayload);
 
   if (value === null || typeof value !== "object") return value;

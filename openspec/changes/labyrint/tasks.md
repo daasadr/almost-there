@@ -5,19 +5,19 @@ Epic v Beads: `at-ls2`. Skupiny odpovídají dětským úkolům
 
 ## 1. Kostra průchodu
 
-- [ ] 1.1 Model průchodu v Prismě (vlastník nebo anonym, režim, stav,
+- [x] 1.1 Model průchodu v Prismě (vlastník nebo anonym, režim, stav,
       sloupec s odpověďmi) a migrace; ověření: migrace projde a `npm run build`
       s `prisma generate` doběhne.
-- [ ] 1.2 Sloupec s odpověďmi mezi šifrovaná pole v
+- [x] 1.2 Sloupec s odpověďmi mezi šifrovaná pole v
       `lib/crypto/prisma-extension.ts`; ověření: test uloží průchod
       a v surovém dotazu do databáze není čitelný text.
-- [ ] 1.3 Zastavení a pořadí pro jednotlivé režimy jako data
+- [x] 1.3 Zastavení a pořadí pro jednotlivé režimy jako data
       v `src/content/labyrinth/`; ověření: test projde všechny režimy
       a hlásí neznámé zastavení i režim bez pořadí.
-- [ ] 1.4 Běh průchodu — které zastavení je na řadě, zápis odpovědi,
+- [x] 1.4 Běh průchodu — které zastavení je na řadě, zápis odpovědi,
       přeskočení, návrat na hotové; ověření: testy nad čistou funkcí bez
       databáze.
-- [ ] 1.5 Uložení: databáze pro přihlášené, prohlížeč pro nepřihlášené,
+- [x] 1.5 Uložení: databáze pro přihlášené, prohlížeč pro nepřihlášené,
       přenos průchodu při přihlášení; ověření: test přenosu a ruční
       zkouška, že se po obnovení stránky pokračuje tam, kde se skončilo.
 

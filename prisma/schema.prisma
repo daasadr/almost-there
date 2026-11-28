@@ -194,6 +194,7 @@ model User {
   visionBoardCodes   VisionBoardActivationCode[]
   feedback           Feedback[]
   pdfPlans           PdfPlan[]
+  labyrinthWalks     LabyrinthWalk[]
 
   @@index([subscriptionStatus])
   @@index([invitedById])
@@ -659,6 +660,12 @@ enum AiOperation {
   /// plán ho ukrajovat nesmí. Opačně taky ne — kdo si koupí PDF a nemá
   /// předplatné, žádný limit nemá.
   PDF_PLAN
+  /// Zastavení labyrintu, která volají model.
+  ///
+  /// Jedna hodnota pro všechna tři; která to byla, stojí ve štítku
+  /// záznamu. Strop na labyrint se nepočítá odsud, ale z průchodů —
+  /// tyhle záznamy slouží k ceně, ne k omezení.
+  LABYRINTH
 }
 
 /// Jeden záznam na volání AI. Součet za kalendářní měsíc slouží
@@ -1005,4 +1012,53 @@ enum PdfPlanStatus {
   READY
   /// Generování se nepovedlo ani po opakování. Patří sem zásah rukou.
   FAILED
+}
+
+/// Průchod labyrintem — hledání cíle pro toho, kdo ho neumí pojmenovat.
+///
+/// Jeden řádek na jedno hledání. Nepřihlášenému se nezakládá vůbec:
+/// jeho průchod žije v prohlížeči, protože zakládat lidem záznam
+/// s tím, co komu závidí a co nedodělali, jen proto, že se přišli
+/// podívat, je přes čáru.
+model LabyrinthWalk {
+  id     String  @id @default(cuid())
+  userId String?
+
+  /// Režim hledání — jaký cíl člověk hledá. Určuje pořadí zastavení.
+  /// Prázdné, dokud si nevybral.
+  mode String?
+
+  /// Zastavení, u kterého se naposledy stálo. Podle něj se pokračuje
+  /// po návratu.
+  stationId String?
+
+  /// Odpovědi ze všech zastavení v jednom kuse.
+  ///
+  /// Text, ne Json, ze stejného důvodu jako u `planJson`: šifruje se
+  /// podle názvu pole a sloupec typu Json by rozšíření neprošlo. Nikdy
+  /// se do odpovědí nedotazujeme — čtou se vždycky všechny najednou
+  /// a jdou rovnou do zadání pro model.
+  answersJson String?
+
+  /// Kdy průchod poprvé sáhl na model.
+  ///
+  /// Podle téhle značky se počítá strop: omezuje se počet průchodů
+  /// s modelem za měsíc, ne počet volání. Člověk má vědět, kolik
+  /// hledání mu zbývá; kolik volání za tím stojí, není jeho starost.
+  aiUsedAt DateTime?
+
+  /// Cíl, který z průchodu vzešel. Prázdné, dokud si žádný nevybral.
+  goalId String?
+
+  /// Kdy člověk z labyrintu odešel s cílem nebo došel do středu.
+  finishedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  /// Pro výpis rozdělaných průchodů i pro počítání stropu za měsíc.
+  @@index([userId, updatedAt])
+  @@index([userId, aiUsedAt])
 }
