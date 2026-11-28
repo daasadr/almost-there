@@ -188,3 +188,45 @@ jiného na ní nestojí.
   z psaní obsahu.
 - **Přesné jméno v UI.** Pracovně „Labyrint odhalení tvého cíle",
   v rozhraní nejspíš kratší.
+
+## Review bezpečnosti
+
+Provedeno 28. 11. 2026, úkoly `at-ls2.4` a `at-ls2.6`.
+
+**Vlastnictví je v podmínce dotazu, ne v kontrole po načtení.** Čtení,
+zápis i smazání průchodu mají `userId` přímo ve `where`, takže cizí
+průchod se nenačte ani tomu, kdo zná jeho `id`. Předvyplnění formuláře
+načte průchod uživatele a teprve pak porovná `id` z adresy — cizí
+identifikátor prostě nesedí a nic se nepředvyplní.
+
+**Průchod chodí od klienta a je to tak správně.** U nepřihlášeného je
+jeho prohlížeč jediné místo, kde průchod existuje; posílat se tedy
+musí. Vyplývá z toho, že si v něm jde vymyslet cokoliv — a proto:
+
+- Karty se překládají přes seznam, takže vymyšlené `id` propadne samo.
+- Neznámá oblast se zahodí. Bez toho by se vymyšlený text dostal do
+  zadání pro model a platily by se za něj tokeny. Opraveno v rámci
+  review.
+- Velikost zadání je shora omezená schématem (délky textů, počty
+  položek), takže se nedá nafouknout do nekonečna.
+
+**Vsunuté pokyny do promptu jsou vlastní text vlastního hledání.**
+Závist, nedodělané věci, odpověď na otázku — to všechno píše uživatel
+a jde to do jeho vlastního zadání. Kdo si tam napíše pokyn pro model,
+pokazí si svoje návrhy. Je to stejná úvaha jako u `deferReason`
+v přeplánování.
+
+**Logy a účtování neobsahují obsah.** Hlásí se, které zastavení
+selhalo, a účtuje se počet tokenů se štítkem „labyrint — <fáze>".
+Žádná odpověď uživatele nikam neodchází.
+
+### Přijatá rizika
+
+- **Strop pro nepřihlášené je slabý.** Počítá se podle otisku adresy
+  v paměti procesu, takže ho restart vynuluje a rotace adres obejde.
+  Tvrdší zeď (účet, captcha) by zahnala přesně ty lidi, kvůli kterým
+  labyrint vznikl. Strop v korunách nad celým provozem platí dál.
+- **Ukládání průchodu nemá vlastní strop.** Přihlášený může psát do
+  databáze tak rychle, jak stíhá klikat; klient zápisy zdržuje, ale
+  nic to nevynucuje. Je to jeden řádek na účet, takže se tím nedá
+  narůst.

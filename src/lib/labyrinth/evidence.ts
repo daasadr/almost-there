@@ -47,8 +47,18 @@ export function buildEvidence({
           what: walk.answers.envy.what.trim(),
         }
       : undefined,
+    /*
+     * Neznámá oblast se zahodí, nepropíše se dál.
+     *
+     * Průchod chodí od klienta — u nepřihlášeného je jeho prohlížeč
+     * jediné místo, kde existuje — takže si v něm jde vymyslet cokoliv.
+     * Karty se překládají přes seznam a vymyšlené id tím propadne samo;
+     * u oblastí by se bez tohohle vymyšlený text dostal rovnou do
+     * zadání pro model. Je to text toho člověka v jeho vlastním
+     * hledání, takže nic cizího neohrozí, ale platí se za něj tokeny.
+     */
     hours: (walk.answers.hours?.split ?? [])
-      .filter((item) => item.hours > 0)
+      .filter((item) => item.hours > 0 && areaTitle.has(item.area))
       .sort((a, b) => b.hours - a.hours)
       .map((item) => ({
         area: areaTitle.get(item.area) ?? item.area,

@@ -328,6 +328,7 @@ export const privacyByLocale: Record<Locale, LegalDocument> = {
           "Obrázky, které nahraješ k cíli: ukládají se na našem serveru mimo databázi. Při nahrání je překódujeme, čímž se odstraní metadata fotografie včetně údajů o poloze. Obrázky se nepředávají poskytovateli AI ani nikomu jinému a zobrazují se jen tobě po přihlášení. Se smazáním cíle nebo účtu se smažou i soubory.",
           "Platební údaje: stav a typ předplatného a identifikátor u platební brány. Čísla platebních karet neuchováváme ani k nim nemáme přístup.",
           "Technické údaje: údaje nezbytné pro provoz a bezpečnost, například otisk IP adresy pro ochranu proti zneužití. IP adresu v čitelné podobě neukládáme.",
+          "Odpovědi z labyrintu, pokud ho projdeš: vybrané karty, nedodělané věci, rozdělení času a to, co napíšeš vlastními slovy. Bez přihlášení zůstávají jen ve tvém prohlížeči a na server se neodesílají. Přihlášenému se ukládají u účtu zašifrované, dají se kdykoliv smazat a slouží jen k hledání toho jednoho cíle; u zastavení, která píše model, se předají poskytovateli AI stejně jako znění cílů.",
         ],
       },
       {
@@ -406,6 +407,7 @@ export const privacyByLocale: Record<Locale, LegalDocument> = {
           "Images you upload to a goal: stored on our server outside the database. We re-encode them on upload, which strips photo metadata including location data. Images are never sent to the AI provider or anyone else, and are shown only to you once signed in. Deleting the goal or your account deletes the files as well.",
           "Payment data: subscription status and type, and an identifier at the payment provider. We do not store or have access to card numbers.",
           "Technical data: what is necessary for operation and security, for example a hash of your IP address for abuse protection. We do not store IP addresses in readable form.",
+          "Answers from the Labyrinth, if you walk it: the cards you picked, the things left unfinished, how you would split your time and whatever you write in your own words. Without an account they stay in your browser and are not sent to the server. Signed in, they are stored with your account in encrypted form, can be deleted at any time, and serve only to find that one goal; at the stations written by a model they are passed to the AI provider, like the wording of goals.",
         ],
       },
       {
@@ -484,6 +486,7 @@ export const privacyByLocale: Record<Locale, LegalDocument> = {
           "Bilder, die du zu einem Ziel hochlädst: gespeichert auf unserem Server außerhalb der Datenbank. Beim Hochladen kodieren wir sie neu, wodurch Foto-Metadaten einschließlich Standortdaten entfernt werden. Die Bilder gehen weder an den KI-Anbieter noch an sonst jemanden und werden nur dir nach der Anmeldung angezeigt. Mit dem Ziel oder dem Konto werden auch die Dateien gelöscht.",
           "Zahlungsdaten: Status und Art des Abonnements sowie eine Kennung beim Zahlungsdienstleister. Kartennummern speichern wir nicht und haben keinen Zugriff darauf.",
           "Technische Daten: was für Betrieb und Sicherheit nötig ist, etwa ein Hash deiner IP-Adresse zum Missbrauchsschutz. IP-Adressen speichern wir nicht im Klartext.",
+          "Antworten aus dem Labyrinth, wenn du es durchläufst: die gewählten Karten, das Unvollendete, die Aufteilung deiner Zeit und alles, was du in eigenen Worten schreibst. Ohne Konto bleiben sie in deinem Browser und werden nicht an den Server gesendet. Angemeldet werden sie verschlüsselt beim Konto gespeichert, lassen sich jederzeit löschen und dienen nur der Suche nach diesem einen Ziel; bei den Stationen, die ein Modell schreibt, werden sie wie der Wortlaut von Zielen an den KI-Anbieter übergeben.",
         ],
       },
       {

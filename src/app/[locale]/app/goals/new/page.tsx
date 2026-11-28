@@ -13,7 +13,7 @@ import { templateById } from "@/content/templates";
 import { importanceFromWeight } from "@/lib/goals/planner";
 import { toIsoDate } from "@/lib/plan/calendar";
 import { loadWalk } from "@/lib/labyrinth/server";
-import { prefillFromWalk } from "@/lib/labyrinth/handoff";
+import { matchTemplate, prefillFromWalk } from "@/lib/labyrinth/handoff";
 import type { Locale } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -163,13 +163,6 @@ export default async function NewGoalPage({
       })
     : null;
 
-  const template = templateId
-    ? templateById(templateId)
-    : previous?.templateId
-      ? templateById(previous.templateId)
-      : undefined;
-  const templateText = template?.text[locale as Locale];
-
   /**
    * Přišel ten cíl z labyrintu?
    *
@@ -183,6 +176,28 @@ export default async function NewGoalPage({
       : null;
   const fromLabyrinth =
     walk && walk.id === labyrinth ? prefillFromWalk(walk.walk) : null;
+
+  /*
+   * Šablona u cíle z labyrintu se dohledává podle názvu.
+   *
+   * Nese odborný pokyn pro model, takže když sedí, je to ten nejlepší
+   * vstup, jaký plán může dostat. Když nesedí, je horší než žádná —
+   * plán by se řídil pokynem o jiném oboru. Hledání je proto
+   * opatrné a pochybnost znamená nic (viz `matchTemplate`).
+   */
+  const labyrinthTemplateId = fromLabyrinth
+    ? matchTemplate(fromLabyrinth.title, locale as Locale)
+    : undefined;
+
+  const template = templateId
+    ? templateById(templateId)
+    : previous?.templateId
+      ? templateById(previous.templateId)
+      : labyrinthTemplateId
+        ? templateById(labyrinthTemplateId)
+        : undefined;
+  const templateText = template?.text[locale as Locale];
+
 
   const prefill = source
     ? {

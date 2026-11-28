@@ -114,6 +114,7 @@ export function GoalForm({
   const tSettings = useTranslations("plan.settings");
   const router = useRouter();
   const locale = useLocale();
+  const tLabyrinth = useTranslations("labyrinth.prompt");
 
   // Ke konceptu se připisuje, komu patří — na sdíleném zařízení se cizí
   // rozepsaný cíl ukázat nesmí. Viz lib/goal-draft.ts.
@@ -409,6 +410,28 @@ export function GoalForm({
         >
           {t("nameHint")}
         </p>
+
+        {/*
+          Odkaz do labyrintu stojí přesně tady a jen dokud je políčko
+          prázdné.
+
+          Tohle je ten okamžik, kdy se lidi zasekávají: kurzor bliká
+          v prázdném poli a nic nepřichází. Nabídka o obrazovku dřív
+          by se přečetla jako reklama, o obrazovku později už nikoho
+          nezastihne. A jakmile se začne psát, zmizí — kdo ví, co chce,
+          nemá co hledat.
+        */}
+        {title.trim().length === 0 && (
+          <p className="mt-2 text-xs text-[var(--color-paper-faint)]">
+            {tLabyrinth("question")}{" "}
+            <Link
+              href={`/${locale}/labyrinth`}
+              className="text-[var(--color-lime-soft)] underline-offset-4 hover:underline"
+            >
+              {tLabyrinth("link")}
+            </Link>
+          </p>
+        )}
       </div>
 
       {/* Tohle je pole, ze kterého vzniká dobrý plán. Je proto hned za

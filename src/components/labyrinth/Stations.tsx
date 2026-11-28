@@ -202,7 +202,7 @@ export function Cards({
               vypadá jako nová karta, ne jako změna textu. */}
           <div
             key={current.id}
-            className="journey-scene card flex min-h-[9rem] items-center p-6 text-lg leading-relaxed sm:p-8 sm:text-xl"
+            className="card flex min-h-[7rem] items-center p-6 text-lg leading-relaxed sm:p-8 sm:text-xl"
           >
             {current.text}
           </div>

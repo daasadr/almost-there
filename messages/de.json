@@ -1673,6 +1673,11 @@
       "resets": "Nächste Suche mit Hilfe: {date}",
       "continueWithout": "Das Labyrinth ohne Hilfe gehen"
     },
+    "prompt": {
+      "question": "Du weißt nicht, was hier hingehört?",
+      "link": "Durch das Labyrinth gehen",
+      "browsing": "Nicht einmal der Bereich ist klar? Das Labyrinth fragt nicht, was du willst — es fragt nach Dingen, die du weißt."
+    },
     "privacy": {
       "note": "Was du hier schreibst, dient nur der Suche nach diesem einen Ziel. Ohne Konto bleibt es in deinem Browser und wird nirgendwohin gesendet; angemeldet wird es verschlüsselt gespeichert und lässt sich löschen.",
       "delete": "Diesen Weg löschen",

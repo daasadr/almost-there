@@ -67,7 +67,7 @@ Epic v Beads: `at-ls2`. Skupiny odpovídají dětským úkolům
 - [x] 4.6 API tří zastavení s modelem včetně stropu pokusů (účet i IP)
       a minima podkladů před prvním voláním; ověření: testy stropu
       a odmítnutí prázdného zadání.
-- [ ] 4.7 Review bezpečnosti zastavení s modelem — cizí průchod, vstupy
+- [x] 4.7 Review bezpečnosti zastavení s modelem — cizí průchod, vstupy
       od uživatele v promptu, logování, strop; nálezy opravit, přijatá
       rizika zapsat do `design.md`.
 
@@ -87,30 +87,30 @@ Epic v Beads: `at-ls2`. Skupiny odpovídají dětským úkolům
       serveru; ověření: test, že se v adrese neobjeví text cíle.
 - [x] 6.2 Nepřihlášený: po přihlášení se předvyplní z průchodu uloženého
       v prohlížeči; ověření: ruční zkouška celé cesty bez účtu.
-- [ ] 6.3 Dohledání šablony podle podkladů; ověření: test, že se
+- [x] 6.3 Dohledání šablony podle podkladů; ověření: test, že se
       nenabídne šablona, která s cílem nesouvisí.
-- [ ] 6.4 Review bezpečnosti předání — vlastnictví průchodu, cizí
+- [x] 6.4 Review bezpečnosti předání — vlastnictví průchodu, cizí
       identifikátor, co se dostane do formuláře.
 
 ## 7. Soukromí, upozornění, jazyk
 
-- [ ] 7.1 Smazání průchodu i s odpověďmi; ověření: test, že po smazání
+- [x] 7.1 Smazání průchodu i s odpověďmi; ověření: test, že po smazání
       nezůstane žádná odpověď a cíl z něj vzniklý zůstává.
-- [ ] 7.2 Odstavec do zásad soukromí o tom, co labyrint ukládá a jak se
+- [x] 7.2 Odstavec do zásad soukromí o tom, co labyrint ukládá a jak se
       to maže; ověření: test porovná text zásad se seznamem toho, co se
       opravdu ukládá.
 - [x] 7.3 Upozornění u návrhů, které se dotýkají zdraví, jídla, pohybu
       nebo duševního stavu; ověření: test nad návrhem z téhle oblasti.
-- [ ] 7.4 Test nad českými texty labyrintu, který hlásí rodové tvary
+- [x] 7.4 Test nad českými texty labyrintu, který hlásí rodové tvary
       (`-l jsem/jsi`, `sám`, `sama`); ověření: test chytí podstrčenou
       větu v mužském rodě.
 
 ## 8. Uzavření
 
-- [ ] 8.1 Projít celý labyrint na desktopu i na telefonu a vyfotit
+- [x] 8.1 Projít celý labyrint na desktopu i na telefonu a vyfotit
       zastavení (Playwright); ověření: žádné vodorovné přetečení na
       390 px a všechna zastavení čitelná.
-- [ ] 8.2 Projít labyrint s vyčerpaným stropem od začátku do konce;
+- [x] 8.2 Projít labyrint s vyčerpaným stropem od začátku do konce;
       ověření: dá se dojít až k vlastnímu cíli bez jediného volání
       modelu.
-- [ ] 8.3 `npm run check` i `npm run build` procházejí.
+- [x] 8.3 `npm run check` i `npm run build` procházejí.

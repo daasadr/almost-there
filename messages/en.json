@@ -1673,6 +1673,11 @@
       "resets": "Next search with help: {date}",
       "continueWithout": "Walk the labyrinth without the help"
     },
+    "prompt": {
+      "question": "Not sure what to put here?",
+      "link": "Walk the labyrinth",
+      "browsing": "Not even sure of the area? The Labyrinth will not ask what you want — it asks about things you know."
+    },
     "privacy": {
       "note": "What you write here is used only to find this one goal. Without an account it stays in your browser and is not sent anywhere; signed in, it is stored encrypted and can be deleted.",
       "delete": "Delete this walk",

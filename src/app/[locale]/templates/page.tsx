@@ -49,6 +49,10 @@ export default async function TemplatesPage({
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: "templates" });
+  const tLabyrinth = await getTranslations({
+    locale,
+    namespace: "labyrinth.prompt",
+  });
 
   return (
     <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
@@ -101,6 +105,21 @@ export default async function TemplatesPage({
           className="text-[var(--color-lime-soft)] underline-offset-4 hover:underline"
         >
           {t("ownGoalCta")}
+        </Link>
+      </p>
+
+      {/* A kdo neví ani oblast, je na tom hůř než ten, kdo nenašel
+          šablonu — prohlížení katalogu mu nepomůže, protože neví, co
+          v něm hledat. Odkaz je proto až tady, za vlastním cílem:
+          nejdřív se nabízí snazší cesta, tahle je pro případ, že
+          selhaly obě. */}
+      <p className="mt-6 text-base leading-relaxed text-[var(--color-paper-dim)]">
+        {tLabyrinth("browsing")}{" "}
+        <Link
+          href={`/${locale}/labyrinth`}
+          className="text-[var(--color-lime-soft)] underline-offset-4 hover:underline"
+        >
+          {tLabyrinth("link")}
         </Link>
       </p>
     </section>

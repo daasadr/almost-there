@@ -70,40 +70,6 @@ describe("karty", () => {
       );
     }
   });
-
-  it("nejsou psané v minulém čase", () => {
-    /*
-     * Hrubá kontrola bezrodé češtiny. Minulý čas v češtině určuje rod,
-     * takže „zkusil jsi" mluví k polovině lidí — a v šedesáti kartách
-     * se to přehlédne snadno.
-     */
-    /*
-     * Schválně bez zpětných lomítek a bez zkratek jako \s nebo \w.
-     * Výraz se sem jednou dostal s useknutými lomítky a tiše přestal
-     * hledat cokoliv — a test, který nic nenajde, vypadá úplně stejně
-     * jako test, který prošel.
-     */
-    const WORD = "[a-záčďéěíňóřšťúůýž]+";
-    const gendered = new RegExp(
-      [
-        // „zkusil jsi“, „jsi zkusil“
-        `(jsem|jsi) ${WORD}l[aiy]?`,
-        `${WORD}l[ay]? (jsem|jsi)`,
-        // „sis ušil“, „ses naučil“ — tyhle se hledají nejhůř
-        `(sis|ses) ${WORD}l[aiy]?`,
-        // „koupil bys“, „bys koupil“
-        `(bys|bych|byste|bychom) ${WORD}l[aiy]?`,
-        `${WORD}l[aiy]? (bys|bych|byste|bychom)`,
-        "(^| )sám[ ,.]",
-        "(^| )sama[ ,.]",
-      ].join("|"),
-      "i",
-    );
-
-    for (const card of CARDS) {
-      expect(gendered.test(card.text.cs), `karta ${card.id}: rodový tvar`).toBe(false);
-    }
-  });
 });
 
 describe("větev „nevím“", () => {

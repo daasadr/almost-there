@@ -1543,7 +1543,7 @@
       "note": "V labyrintu se nebloudí. Je to jedna cesta a odejít z ní s cílem jde na kterémkoliv místě.",
       "time": "Pár minut. Zdarma, bez účtu.",
       "start": "Vejít do labyrintu",
-      "resume": "Pokračovat tam, kde jsi skončil",
+      "resume": "Pokračovat v rozdělaném hledání",
       "restart": "Začít znovu"
     },
     "nav": {
@@ -1582,10 +1582,10 @@
       "no": "Tohle ne",
       "counter": "{done} z {total}",
       "done": "Hotovo, vybráno {count}",
-      "empty": "Nic sis nevybral — to je taky odpověď."
+      "empty": "Žádná karta nezabrala — to je taky odpověď."
     },
     "graveyard": {
-      "title": "Co jsi začal a nedodělal?",
+      "title": "Co zůstalo nedodělané?",
       "lead": "Tohle je ze všech zastavení nejcennější. Co tě kdysi táhlo, táhne nejspíš pořád — jen to tehdy nevyšlo. A to, co nevyšlo, je přesně to, s čím plán pomůže.",
       "what": "Co to bylo",
       "whatPlaceholder": "Třeba: kurz kreslení",
@@ -1617,7 +1617,7 @@
     },
     "question": {
       "title": "Jedna otázka navíc",
-      "lead": "Tahle je jen pro tebe — vychází z toho, co jsi zatím napsal.",
+      "lead": "Tahle je jen pro tebe — vychází z toho, co tu zatím je.",
       "thinking": "Hledám tu správnou otázku…",
       "placeholder": "Odpověz, jak chceš. Klidně jednou větou.",
       "retry": "Zkusit znovu"
@@ -1647,9 +1647,9 @@
     },
     "centre": {
       "title": "Střed labyrintu",
-      "lead": "Prošel jsi to celé a cíl z toho nevypadl. Nic se nestalo — ne všechno se dá vymyslet u obrazovky. Tohle jsou tři věci, které v tomhle fungují a aplikace je neumí.",
+      "lead": "Celá cesta je za tebou a cíl z ní nevypadl. Nic se nestalo — ne všechno se dá vymyslet u obrazovky. Tohle jsou tři věci, které v tomhle fungují a aplikace je neumí.",
       "talkTitle": "Zeptej se někoho, kdo tě zná",
-      "talkBody": "Ne „co bych měl dělat“, ale „co bys na mém místě zkusil ty?“. Lidé kolem nás vidí věci, které o sobě nevíme — a ptát se jich přijde na mysl až jako poslední.",
+      "talkBody": "Neptej se na radu. Ptej se, co by na tvém místě zkusil někdo jako ten člověk. Lidé kolem nás vidí věci, které o sobě nevíme — a ptát se jich přijde na mysl až jako poslední.",
       "walkTitle": "Jdi se projít bez telefonu",
       "walkBody": "Hodina chůze někde, kde není co sledovat. Myšlenka, která se nechce ukázat před obrazovkou, se ukáže tady — a čím je ta procházka nudnější, tím líp.",
       "sleepTitle": "Zadej to mozku před spaním",
@@ -1662,8 +1662,8 @@
       "cards": "Z karet tě zaujalo:",
       "graveyard": "Nedodělané:",
       "envy": "Závidíš:",
-      "hours": "Nejvíc hodin bys dal na:",
-      "goodDay": "Dobrý den vypadal takhle:",
+      "hours": "Nejvíc hodin míří na:",
+      "goodDay": "Dobrý den vypadá takhle:",
       "mode": "Hledáš:",
       "empty": "Zatím tu není nic, z čeho by se dalo vycházet."
     },
@@ -1672,6 +1672,11 @@
       "body": "Návrhy cílů píše model a ten stojí peníze, takže je na ně strop. Zbytek labyrintu funguje dál a cíl si z něj můžeš odnést vlastní.",
       "resets": "Další hledání s nápovědou: {date}",
       "continueWithout": "Projít labyrint bez nápovědy"
+    },
+    "prompt": {
+      "question": "Nevíš, co sem napsat?",
+      "link": "Projít labyrint",
+      "browsing": "Nevíš ani oblast? Labyrint se tě nezeptá, co chceš — zeptá se na věci, které víš."
     },
     "privacy": {
       "note": "Co sem napíšeš, slouží jen k hledání tohohle cíle. Bez přihlášení to zůstane ve tvém prohlížeči a nikam se neodesílá; přihlášenému se to uloží zašifrované a dá se to smazat.",

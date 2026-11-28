@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
 import type { Plan } from "@/lib/ai/schemas";
@@ -32,6 +33,7 @@ type State =
 export function DemoExperience() {
   const t = useTranslations("demo");
   const locale = useLocale() as Locale;
+  const tLabyrinth = useTranslations("labyrinth.prompt");
 
   const [goal, setGoal] = useState("");
   const [targetDate, setTargetDate] = useState(() => defaultTargetDate());
@@ -142,6 +144,22 @@ export function DemoExperience() {
         <p className="mt-2 text-xs text-[var(--color-paper-faint)]">
           {t("form.goalHint")}
         </p>
+
+        {/* Totéž, co ve formuláři cíle: nabídka labyrintu jen dokud
+            je políčko prázdné. Tady je to ještě důležitější — kdo
+            přijde na web a nemá co napsat do dema, odejde a už se
+            nevrátí. */}
+        {goal.trim().length === 0 && (
+          <p className="mt-2 text-xs text-[var(--color-paper-faint)]">
+            {tLabyrinth("question")}{" "}
+            <Link
+              href={`/${locale}/labyrinth`}
+              className="text-[var(--color-lime-soft)] underline-offset-4 hover:underline"
+            >
+              {tLabyrinth("link")}
+            </Link>
+          </p>
+        )}
       </div>
 
       <div className="mt-6">
