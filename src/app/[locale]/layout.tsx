@@ -175,7 +175,7 @@ export default async function LocaleLayout({
         />
         <link
           rel="preload"
-          href="/fonts/bricolage-latin.woff2"
+          href="/fonts/titan-one-latin.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

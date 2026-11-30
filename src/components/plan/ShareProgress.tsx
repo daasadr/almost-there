@@ -163,7 +163,13 @@ async function drawCard({
 
   // Hlavní údaj. Velké číslo nese sdělení i v náhledu velikosti nehtu.
   ctx.fillStyle = "#f2f7f4";
-  ctx.font = "700 92px 'Bricolage Grotesque', system-ui, sans-serif";
+  // Titan One je široké a „28 von 30 Tagen ganz" by se do karty
+  // nevešlo. Delší text se radši zmenší, než aby utekl za okraj obrázku.
+  const maxWidth = SIZE - PADDING * 2;
+  let statSize = 92;
+  do {
+    ctx.font = `400 ${statSize}px 'Titan One', system-ui, sans-serif`;
+  } while (ctx.measureText(stat).width > maxWidth && (statSize -= 4) > 48);
   ctx.fillText(stat, PADDING, 440);
 
   drawStrip(ctx, days, PADDING, 560, SIZE - PADDING * 2, 220);

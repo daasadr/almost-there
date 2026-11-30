@@ -91,7 +91,7 @@
   --text-lg: 1.1875rem; /* 19 px */
   --text-lg--line-height: 1.75rem;
 
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Titan One", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
 
   /*
@@ -195,12 +195,23 @@
 }
 
 @layer components {
-  /* Nadpisy: velké, těsné, s jemným optickým odsazením */
+  /*
+   * Nadpisy. Titan One má jediný, už tak hodně tučný řez, takže
+   * `font-weight: 400` není zeslabení, ale jeho skutečná tloušťka.
+   * Cokoli vyššího by prohlížeč dopočítal ztučněním a tvary by se slily;
+   * `font-synthesis` to pojistí i tam, kde nadpisu tučnost vnutí
+   * výchozí styl `h1`.
+   *
+   * `overflow-wrap` je pojistka pro názvy cílů, které píše uživatel.
+   * Jedno dlouhé slovo by jinak rozšířilo stránku do strany.
+   */
   .display {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.02;
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+    overflow-wrap: break-word;
   }
 
   /* Text vyplněný přechodem — pro akcentovanou část nadpisu */
