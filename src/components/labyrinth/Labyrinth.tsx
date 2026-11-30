@@ -287,12 +287,12 @@ export function Labyrinth({
   if (phase === "intro") {
     return (
       <div>
-        <p className="eyebrow">
-          <span className="metal-bead inline-block h-2.5 w-2.5" />
-          {t("intro.eyebrow")}
-        </p>
-        <h1 className="display type-section mt-4">{t("intro.title")}</h1>
-        <p className="type-lead measure mt-5 text-[var(--color-paper-dim)]">
+        {/* Nadpis říká, co tu člověk udělá; „Labyrint" je jen jméno
+            cesty. Obráceně by první, co uvidí, bylo slovo, které mu
+            samo o sobě nic neřekne. */}
+        <h1 className="display type-section">{t("intro.title")}</h1>
+        <p className="display text-gradient mt-2 text-2xl">{t("intro.subtitle")}</p>
+        <p className="type-lead measure mt-6 text-[var(--color-paper-dim)]">
           {t("intro.lead")}
         </p>
         <p className="measure mt-4 text-base leading-relaxed text-[var(--color-paper-dim)]">

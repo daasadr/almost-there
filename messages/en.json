@@ -1533,13 +1533,13 @@
   },
   "labyrinth": {
     "meta": {
-      "title": "The Labyrinth — find your goal",
+      "title": "Find your goal — The Labyrinth",
       "description": "Not sure what to aim for? The Labyrinth does not ask you directly. You walk a few stations and come out with a goal you can start on."
     },
     "intro": {
-      "eyebrow": "The Labyrinth",
-      "title": "Not sure what to aim for?",
-      "lead": "The hardest part of any plan is the first sentence. The Labyrinth will not ask what you want — nobody can answer that off the top of their head. It asks about things you know, and builds the goal from those.",
+      "title": "Find your goal",
+      "subtitle": "The Labyrinth",
+      "lead": "Not sure what to aim for? The hardest part of any plan is the first sentence. The Labyrinth will not ask what you want — nobody can answer that off the top of their head. It asks about things you know, and builds the goal from those.",
       "note": "A labyrinth is not a maze. It is one path, and you can leave it with a goal at any point.",
       "time": "A few minutes. Free, no account needed.",
       "start": "Enter the labyrinth",

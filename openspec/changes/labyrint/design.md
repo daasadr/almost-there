@@ -179,15 +179,22 @@ Změna je přírůstková: nic stávajícího nemění chování.
 Návrat zpět: odebrat odkazy na labyrint. Tabulka může zůstat, nic
 jiného na ní nestojí.
 
-## Open Questions
+## Rozhodnuté otázky
 
-- **Kolik pokusů s modelem na měsíc.** Návrh: jeden průchod s modelem
-  pro nepřihlášené, tři za měsíc pro účty. Čísla jdou změnit bez zásahu
-  do specifikace i do rozdělení práce.
-- **Velikost balíčku karet** na režim. Odhad čtyřicet až šedesát; vyjde
-  z psaní obsahu.
-- **Přesné jméno v UI.** Pracovně „Labyrint odhalení tvého cíle",
-  v rozhraní nejspíš kratší.
+Původně otevřené, rozhodnuto 30. 11. 2026.
+
+- **Strop pokusů s modelem:** tři průchody měsíčně pro účty, jeden denně
+  pro nepřihlášené (`lib/labyrinth/limit.ts`). Návrh zněl „jeden pro
+  nepřihlášené" bez okna. Den je proto, že u nepřihlášeného není kde
+  držet měsíční počet — otisk adresy v paměti přežije jen do restartu,
+  takže měsíc by byl slib, který se nedá dodržet.
+- **Velikost balíčku karet:** zhruba dvacet na režim, nejméně patnáct;
+  dolní mez hlídá test. Odhad čtyřicet až šedesát se ukázal jako moc:
+  karty se rozhodují po jedné a padesát unaví dřív, než zastavení něco
+  rozdělí. Režim „zkusit nanečisto" měl jedenáct, dopsány čtyři.
+  Upravit podle toho, jak se bude labyrint procházet.
+- **Jméno v UI:** nadpis „Najdi svůj cíl", pod ním podtitul „Labyrint".
+  Nadpis říká, co tu člověk udělá; samotné slovo labyrint nic neřekne.
 
 ## Review bezpečnosti
 

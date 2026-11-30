@@ -30,8 +30,8 @@ import type { Locale } from "@/i18n/routing";
  * ladem. Rozdělené balíčky by znamenaly tytéž věty třikrát a při
  * ladění by se rozešly.
  *
- * Obrázky tu schválně nejsou. Padesát karet krát osm režimů je čtyři
- * sta obrázků, které by se musely sladit do jednoho stylu — a věta
+ * Obrázky tu schválně nejsou. Dvacet karet krát osm režimů je sto
+ * šedesát obrázků, které by se musely sladit do jednoho stylu — a věta
  * udělá tutéž práci hned.
  */
 
@@ -433,6 +433,42 @@ export const CARDS: Card[] = [
       cs: "Víš, jestli tě nástroj baví po tom, co přejde první nadšení.",
       en: "You know whether the instrument holds you after the first excitement wears off.",
       de: "Du weißt, ob dich das Instrument hält, wenn die erste Begeisterung weg ist.",
+    },
+  },
+  {
+    id: "try-climbing",
+    modes: ["try-out", "limits"],
+    text: {
+      cs: "Víš, jestli tě baví lézt po skále, nebo tě láká jen ten výhled nahoře.",
+      en: "You know whether you enjoy climbing the rock, or only the view from the top.",
+      de: "Du weißt, ob dir das Klettern am Fels Spaß macht oder nur die Aussicht oben.",
+    },
+  },
+  {
+    id: "try-choir",
+    modes: ["try-out", "for-fun"],
+    text: {
+      cs: "Víš, jestli tě baví zpívat ve sboru, a ne jen ve sprše.",
+      en: "You know whether you enjoy singing in a choir, not just in the shower.",
+      de: "Du weißt, ob dir das Singen im Chor gefällt und nicht nur unter der Dusche.",
+    },
+  },
+  {
+    id: "try-animal-care",
+    modes: ["try-out", "experience"],
+    text: {
+      cs: "Víš, jestli tě baví starat se o zvíře, i když je venku zima a tma.",
+      en: "You know whether you enjoy looking after an animal, even when it is cold and dark outside.",
+      de: "Du weißt, ob du dich gern um ein Tier kümmerst, auch wenn es draußen kalt und dunkel ist.",
+    },
+  },
+  {
+    id: "try-dream-job",
+    modes: ["try-out", "putting-off"],
+    text: {
+      cs: "Víš, jak vypadá obyčejný den v práci, o které zatím jen sníš.",
+      en: "You know what an ordinary day looks like in the job you only dream about so far.",
+      de: "Du weißt, wie ein gewöhnlicher Tag in dem Beruf aussieht, von dem du bisher nur träumst.",
     },
   },
 

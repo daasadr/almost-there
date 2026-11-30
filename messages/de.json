@@ -1533,13 +1533,13 @@
   },
   "labyrinth": {
     "meta": {
-      "title": "Das Labyrinth — finde dein Ziel",
+      "title": "Finde dein Ziel — Das Labyrinth",
       "description": "Du weißt nicht, welches Ziel du dir setzen sollst? Das Labyrinth fragt dich nicht direkt. Du gehst ein paar Stationen und kommst mit einem Ziel heraus, mit dem du anfangen kannst."
     },
     "intro": {
-      "eyebrow": "Das Labyrinth",
-      "title": "Du weißt nicht, welches Ziel du dir setzen sollst?",
-      "lead": "Das Schwerste an jedem Plan ist der erste Satz. Das Labyrinth fragt dich nicht, was du willst — das kann niemand aus dem Stand beantworten. Es fragt nach Dingen, die du weißt, und baut das Ziel daraus.",
+      "title": "Finde dein Ziel",
+      "subtitle": "Das Labyrinth",
+      "lead": "Du weißt nicht, welches Ziel du dir setzen sollst? Das Schwerste an jedem Plan ist der erste Satz. Das Labyrinth fragt dich nicht, was du willst — das kann niemand aus dem Stand beantworten. Es fragt nach Dingen, die du weißt, und baut das Ziel daraus.",
       "note": "Ein Labyrinth ist kein Irrgarten. Es ist ein Weg, und du kannst ihn an jeder Stelle mit einem Ziel verlassen.",
       "time": "Ein paar Minuten. Kostenlos, ohne Konto.",
       "start": "Ins Labyrinth gehen",

@@ -1533,13 +1533,13 @@
   },
   "labyrinth": {
     "meta": {
-      "title": "Labyrint — najdi svůj cíl",
+      "title": "Najdi svůj cíl — Labyrint",
       "description": "Nevíš, co si dát za cíl? Labyrint se tě na to nezeptá přímo. Projdeš pár zastavení a na konci máš cíl, se kterým se dá začít."
     },
     "intro": {
-      "eyebrow": "Labyrint",
-      "title": "Nevíš, co si dát za cíl?",
-      "lead": "Nejtěžší na každém plánu je ta první věta. Labyrint se tě nezeptá, co chceš — na to nikdo neumí odpovědět z hlavy. Zeptá se na věci, které víš, a cíl z nich složí.",
+      "title": "Najdi svůj cíl",
+      "subtitle": "Labyrint",
+      "lead": "Nevíš, co si dát za cíl? Nejtěžší na každém plánu je ta první věta. Labyrint se tě nezeptá, co chceš — na to nikdo neumí odpovědět z hlavy. Zeptá se na věci, které víš, a cíl z nich složí.",
       "note": "V labyrintu se nebloudí. Je to jedna cesta a odejít z ní s cílem jde na kterémkoliv místě.",
       "time": "Pár minut. Zdarma, bez účtu.",
       "start": "Vejít do labyrintu",

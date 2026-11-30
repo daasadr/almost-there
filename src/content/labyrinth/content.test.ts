@@ -62,11 +62,13 @@ describe("karty", () => {
   });
 
   it("každý režim má na čem stavět", () => {
-    // Balíček o pěti kartách nic nerozdělí. Deset je minimum, pod
-    // kterým se ze zastavení stane formalita.
+    // Balíček o pěti kartách nic nerozdělí a pod patnáct se ze
+    // zastavení stane formalita. Shora to drží zdravý rozum, ne test:
+    // kolem dvaceti karet se dá projít za dvě minuty, padesát už
+    // unaví dřív, než labyrint dojde k něčemu zajímavému.
     for (const mode of MODE_IDS) {
       expect(deckFor(mode).length, `režim ${mode} má málo karet`).toBeGreaterThanOrEqual(
-        10,
+        15,
       );
     }
   });
