@@ -45,6 +45,38 @@ export async function loadWalk(userId: string): Promise<StoredWalk | null> {
 }
 
 /**
+ * Konkrétní průchod uživatele.
+ *
+ * Formulář cíle si průchod hledá podle `id` z adresy, ne jako „ten
+ * poslední“. Poslední nemusí být ten, ze kterého člověk odešel: stačí
+ * jedno zpožděné uložení, které založí nový záznam, a formulář by se
+ * otevřel prázdný. Vlastnictví je v podmínce.
+ */
+export async function loadWalkById(
+  userId: string,
+  walkId: string,
+): Promise<StoredWalk | null> {
+  const row = await db.labyrinthWalk.findFirst({
+    where: { id: walkId, userId },
+    select: {
+      id: true,
+      answersJson: true,
+      aiUsedAt: true,
+      finishedAt: true,
+    },
+  });
+
+  if (!row) return null;
+
+  return {
+    id: row.id,
+    walk: parseWalk(row.answersJson),
+    aiUsedAt: row.aiUsedAt,
+    finishedAt: row.finishedAt,
+  };
+}
+
+/**
  * Uloží průchod. Založí ho, když ještě žádný není.
  *
  * Režim se ukládá i zvlášť, mimo šifrovaný text: je to náš vlastní

@@ -91,6 +91,7 @@ function Hero() {
       <TreeBackground />
 
       <div className="relative mx-auto max-w-6xl px-5 pb-28 pt-20 sm:px-8 sm:pb-36 sm:pt-28">
+        <div className="lg:grid lg:grid-cols-[minmax(0,42rem)_minmax(0,22rem)] lg:items-center lg:justify-between lg:gap-12">
         <div className="max-w-2xl">
           {/* Kovový korálek. První prvek stránky a jediná věc nad
               nadpisem — na jednom hmotném bodě se dá poznat materiál
@@ -138,6 +139,31 @@ function Hero() {
           <p className="mt-5 text-sm text-[var(--color-paper-faint)]">
             {t("ctaNote")}
           </p>
+        </div>
+
+          {/*
+            Labyrint hned pod hlavní nabídkou, ne až dole mezi funkcemi.
+
+            Celá aplikace stojí na tom, že člověk cíl má. Kdo přijde
+            a žádný nemá, odejde právě tady — po přečtení nadpisu, který
+            mluví o cíli, jako by byl samozřejmost. Tohle je jediné místo,
+            kde ho ještě jde zastihnout.
+
+            Na širokém displeji stojí vpravo vedle nadpisu, kde je místo
+            volné — pod tlačítky by vyšel až pod okraj obrazovky.
+          */}
+          <Link
+            href="/labyrinth"
+            className="card card-hover mt-10 block max-w-xl p-5 sm:p-6 lg:mt-0"
+          >
+            <p className="display text-xl">{t("labyrinthTitle")}</p>
+            <p className="mt-2 text-base leading-relaxed text-[var(--color-paper-dim)]">
+              {t("labyrinthBody")}
+            </p>
+            <p className="mt-3 text-sm font-semibold text-[var(--color-lime-soft)]">
+              {t("labyrinthLink")} →
+            </p>
+          </Link>
         </div>
 
         <p className="mt-20 max-w-md border-l border-edge pl-4 text-sm text-[var(--color-paper-faint)] sm:mt-28">

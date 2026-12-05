@@ -271,7 +271,20 @@ export function Labyrinth({
       source: chosen.candidateId ? "candidate" : "own",
       weeks: chosen.weeks,
     });
-    update(next);
+    setEdited(next);
+    writeBrowserWalk(next);
+
+    /*
+     * Zpožděné uložení se tu ruší a průchod se uloží jen jednou, hned.
+     * Dřív běželo obojí: výslovné uložení vrátilo `id`, formulář se
+     * otevřel, a o chvíli později doběhlo zpožděné uložení ještě bez
+     * `id` a založilo druhý záznam. Formulář pak hledal jiný průchod,
+     * než ze kterého člověk odešel, a otevřel se prázdný.
+     */
+    if (saveTimer.current) {
+      clearTimeout(saveTimer.current);
+      saveTimer.current = null;
+    }
 
     if (!signedIn) {
       router.push(

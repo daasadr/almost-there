@@ -46,6 +46,15 @@ export type GoalDraft = {
    * uložil jen napůl.
    */
   templateId?: string;
+  /**
+   * Ze kterého průchodu labyrintem cíl přišel.
+   *
+   * Podle toho se pozná, jestli koncept patří k cíli z labyrintu, se
+   * kterým člověk právě přichází, nebo je to starší rozepsaný cíl.
+   * Ten starší by jinak cíl z labyrintu přebil a formulář by ukázal
+   * něco úplně jiného, než si člověk před chvílí vybral.
+   */
+  labyrinthId?: string;
   targetDate: string;
   importance: number;
   color: string;
@@ -101,6 +110,23 @@ export function loadGoalDraft(userId: string): GoalDraft | null {
     clearGoalDraft();
     return null;
   }
+}
+
+/**
+ * Koncept, který se má obnovit, když formulář dostal i předvyplnění.
+ *
+ * Jinde má koncept přednost, ale s cílem z labyrintu člověk přichází
+ * hned po kliknutí „tenhle si beru“ — starší rozepsaný cíl by výběr
+ * přebil a vypadalo by to, že se ztratil. Koncept téhož průchodu se
+ * obnoví: to je jen návrat k rozepsanému cíli z labyrintu.
+ */
+export function draftToRestore(
+  stored: GoalDraft | null,
+  labyrinthId: string | undefined,
+): GoalDraft | null {
+  if (!stored) return null;
+  if (labyrinthId && stored.labyrinthId !== labyrinthId) return null;
+  return stored;
 }
 
 /** Má uživatel rozepsaný cíl, který stojí za připomenutí? */

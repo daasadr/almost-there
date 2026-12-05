@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   clearGoalDraft,
+  draftToRestore,
   hasGoalDraft,
   loadGoalDraft,
   saveGoalDraft,
@@ -119,5 +120,31 @@ describe("clearGoalDraft", () => {
     saveGoalDraft("user-a", draft);
     clearGoalDraft();
     expect(loadGoalDraft("user-a")).toBeNull();
+  });
+});
+
+describe("cíl z labyrintu a starší koncept", () => {
+  const older: GoalDraft = {
+    title: "Rozepsaný cíl z minula",
+    description: "",
+    startingPoint: "",
+    targetDate: "2027-06-01",
+    importance: 3,
+    color: "lime",
+  };
+
+  it("cíl z labyrintu přebije starší koncept", () => {
+    // Formulář se jinak otevřel se starým konceptem nebo prázdný
+    // a vypadalo to, že se vybraný cíl ztratil.
+    expect(draftToRestore(older, "walk-1")).toBeNull();
+  });
+
+  it("koncept téhož průchodu se obnoví", () => {
+    const same = { ...older, labyrinthId: "walk-1" };
+    expect(draftToRestore(same, "walk-1")).toEqual(same);
+  });
+
+  it("bez labyrintu má koncept přednost jako dřív", () => {
+    expect(draftToRestore(older, undefined)).toEqual(older);
   });
 });

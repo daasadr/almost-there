@@ -13,7 +13,7 @@ import { isStoreApp } from "@/lib/store-app";
 import { templateById } from "@/content/templates";
 import { importanceFromWeight } from "@/lib/goals/planner";
 import { toIsoDate } from "@/lib/plan/calendar";
-import { loadWalk } from "@/lib/labyrinth/server";
+import { loadWalkById } from "@/lib/labyrinth/server";
 import { matchTemplate, prefillFromWalk } from "@/lib/labyrinth/handoff";
 import type { Locale } from "@/i18n/routing";
 
@@ -176,11 +176,13 @@ export default async function NewGoalPage({
    * `userId` je v podmínce.
    */
   const walk =
-    labyrinth && labyrinth !== "browser"
-      ? await loadWalk(session.user.id)
+    labyrinth && labyrinth !== "browser" && labyrinth.length <= 40
+      ? await loadWalkById(session.user.id, labyrinth)
       : null;
-  const fromLabyrinth =
-    walk && walk.id === labyrinth ? prefillFromWalk(walk.walk) : null;
+  const fromLabyrinthFields = walk ? prefillFromWalk(walk.walk) : null;
+  const fromLabyrinth = fromLabyrinthFields
+    ? { ...fromLabyrinthFields, labyrinthId: walk!.id }
+    : null;
 
   /*
    * Šablona u cíle z labyrintu se dohledává podle názvu.

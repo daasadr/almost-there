@@ -6,7 +6,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { GenerationProgress } from "@/components/demo/GenerationProgress";
 import { planErrorKey } from "@/lib/plan/errors";
 import { useSession } from "next-auth/react";
-import { clearGoalDraft, loadGoalDraft, saveGoalDraft } from "@/lib/goal-draft";
+import {
+  clearGoalDraft,
+  draftToRestore,
+  loadGoalDraft,
+  saveGoalDraft,
+} from "@/lib/goal-draft";
 import { goalColors, goalHex, type GoalColor } from "@/lib/plan/colors";
 import Link from "next/link";
 import {
@@ -87,6 +92,8 @@ export function GoalForm({
     color?: string;
     /** Na který dotažený cíl tenhle navazuje. */
     continuesFromId?: string;
+    /** Průchod labyrintem, ze kterého cíl přišel. */
+    labyrinthId?: string;
   };
   /**
    * Cíl, který se tímhle plánuje znovu.
@@ -189,7 +196,8 @@ export function GoalForm({
     // ověřit, komu patří.
     if (!userId) return;
 
-    const draft = loadGoalDraft(userId);
+    // Cíl z labyrintu přebíjí starší koncept, viz `draftToRestore`.
+    const draft = draftToRestore(loadGoalDraft(userId), prefill?.labyrinthId);
 
     if (!draft && prefill) {
       if (prefill.title) setTitle(prefill.title);
@@ -251,11 +259,13 @@ export function GoalForm({
       startingPoint,
       answers,
       templateId: template?.id,
+      labyrinthId: prefill?.labyrinthId,
       targetDate,
       importance,
       color,
     });
   }, [
+    prefill?.labyrinthId,
     userId,
     title,
     description,
