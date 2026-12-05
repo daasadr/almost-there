@@ -88,11 +88,13 @@ export function Unsure({
   pairs,
   modes,
   onDerived,
+  onAccept,
   onPickSelf,
 }: {
   pairs: LabyrinthContent["pairs"];
   modes: LocalMode[];
   onDerived: (choices: string[]) => ModeId;
+  onAccept: (mode: ModeId) => void;
   onPickSelf: () => void;
 }) {
   const t = useTranslations("labyrinth.unsure");
@@ -147,8 +149,15 @@ export function Unsure({
           </p>
           <button
             type="button"
+            onClick={() => onAccept(derivedMode.id)}
+            className="btn-primary mt-4 rounded-full px-5 py-2.5 text-sm font-semibold"
+          >
+            {t("accept")}
+          </button>
+          <button
+            type="button"
             onClick={onPickSelf}
-            className="mt-4 text-sm text-[var(--color-paper-faint)] underline-offset-4 hover:text-[var(--color-paper-dim)] hover:underline"
+            className="mt-4 ml-4 text-sm text-[var(--color-paper-faint)] underline-offset-4 hover:text-[var(--color-paper-dim)] hover:underline"
           >
             {t("pickOther")}
           </button>
@@ -244,12 +253,24 @@ export function Graveyard({
   onChange: (value: AnswerFor<"graveyard">) => void;
 }) {
   const t = useTranslations("labyrinth.graveyard");
-  const items = value.items.length > 0 ? value.items : [{ what: "", killedBy: "" }];
 
-  const update = (index: number, patch: Partial<(typeof items)[number]>) => {
-    const next = items.map((item, i) => (i === index ? { ...item, ...patch } : item));
+  /*
+   * Řádky se drží tady, ne jen v odpovědi. Do odpovědi smí jen řádek
+   * s vyplněným „co“ — prázdný nový řádek nebo rozepsané „co to
+   * zastavilo“ bez „co“ by jinak při prvním znaku zmizely.
+   */
+  type Item = { what: string; killedBy?: string };
+  const [items, setItems] = useState<Item[]>(() =>
+    value.items.length > 0 ? value.items : [{ what: "", killedBy: "" }],
+  );
+
+  const change = (next: Item[]) => {
+    setItems(next);
     onChange({ items: next.filter((item) => item.what.trim().length > 0) });
   };
+
+  const update = (index: number, patch: Partial<Item>) =>
+    change(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
 
   return (
     <div>
@@ -290,7 +311,7 @@ export function Graveyard({
       {items.length < 12 && items[items.length - 1].what.trim().length > 0 && (
         <button
           type="button"
-          onClick={() => onChange({ items: [...value.items, { what: "", killedBy: "" }] })}
+          onClick={() => setItems([...items, { what: "", killedBy: "" }])}
           className="mt-4 text-sm text-[var(--color-paper-faint)] underline-offset-4 hover:text-[var(--color-paper-dim)] hover:underline"
         >
           {t("add")}
@@ -310,6 +331,14 @@ export function Envy({
 }) {
   const t = useTranslations("labyrinth.envy");
 
+  // Odpověď existuje jen s vyplněným „co“. Kdo začne políčkem „komu“,
+  // nesmí o něj přijít, než dopíše druhé.
+  const [draft, setDraft] = useState(value);
+  const change = (next: AnswerFor<"envy">) => {
+    setDraft(next);
+    onChange(next);
+  };
+
   return (
     <div>
       <h2 className="display text-2xl sm:text-3xl">{t("title")}</h2>
@@ -322,21 +351,21 @@ export function Envy({
           {t("who")}
           <input
             type="text"
-            value={value.who ?? ""}
+            value={draft.who ?? ""}
             maxLength={200}
             placeholder={t("whoPlaceholder")}
-            onChange={(event) => onChange({ ...value, who: event.target.value })}
+            onChange={(event) => change({ ...draft, who: event.target.value })}
             className="mt-1 w-full rounded-xl border border-edge bg-transparent px-3 py-2 text-base text-[var(--color-paper)]"
           />
         </label>
         <label className="block text-sm text-[var(--color-paper-faint)]">
           {t("what")}
           <textarea
-            value={value.what}
+            value={draft.what}
             maxLength={800}
             rows={4}
             placeholder={t("whatPlaceholder")}
-            onChange={(event) => onChange({ ...value, what: event.target.value })}
+            onChange={(event) => change({ ...draft, what: event.target.value })}
             className="mt-1 w-full rounded-xl border border-edge bg-transparent px-3 py-2 text-base leading-relaxed text-[var(--color-paper)]"
           />
         </label>

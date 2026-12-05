@@ -58,7 +58,11 @@ export function clearBrowserWalk(): void {
 
 /** Nese průchod aspoň jednu odpověď? */
 export function hasAnything(walk: Walk): boolean {
-  return Object.keys(walk.answers).length > 0 || walk.skipped.length > 0;
+  return (
+    Object.keys(walk.answers).length > 0 ||
+    walk.skipped.length > 0 ||
+    walk.passed.length > 0
+  );
 }
 
 /**

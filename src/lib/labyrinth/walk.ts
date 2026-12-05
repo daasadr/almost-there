@@ -87,7 +87,9 @@ export const ANSWER_SCHEMAS = {
   "good-day": z.object({ text: z.string().min(1).max(1500) }),
   question: z.object({
     question: z.string().min(1).max(600),
-    answer: z.string().min(1).max(1500),
+    // Prázdná odpověď je platná: otázka od modelu se uloží dřív, než na
+    // ni člověk začne psát, a s povinným textem by uložení spadlo.
+    answer: z.string().max(1500),
   }),
   candidates: z.object({ offered: z.array(candidateSchema).max(3) }),
   refine: z.object({
@@ -125,6 +127,14 @@ export const walkSchema = z.object({
   answers: answersSchema.default({}),
   /** Zastavení, která člověk vědomě minul. */
   skipped: z.array(z.enum(STATION_IDS)).max(STATION_IDS.length).default([]),
+  /**
+   * Zastavení, ze kterých člověk odešel tlačítkem „Dál“.
+   *
+   * Odpověď sama zastavení neuzavírá. Dřív ano — a první klik na kartu
+   * nebo první posun slideru hodin člověka přehodil na další zastavení,
+   * než stihl dodělat zbytek.
+   */
+  passed: z.array(z.enum(STATION_IDS)).max(STATION_IDS.length).default([]),
   /** Cíl, se kterým z labyrintu odešel — vlastní nebo vybraný návrh. */
   chosen: z
     .object({
@@ -139,7 +149,7 @@ export const walkSchema = z.object({
 export type Walk = z.infer<typeof walkSchema>;
 
 export function emptyWalk(): Walk {
-  return { answers: {}, skipped: [] };
+  return { answers: {}, skipped: [], passed: [] };
 }
 
 /**
@@ -154,11 +164,31 @@ export function parseWalk(stored: string | null | undefined): Walk {
   if (!stored) return emptyWalk();
 
   try {
-    const parsed = walkSchema.safeParse(JSON.parse(stored));
+    const raw: unknown = JSON.parse(stored);
+    const parsed = walkSchema.safeParse(withPassed(raw));
     return parsed.success ? parsed.data : emptyWalk();
   } catch {
     return emptyWalk();
   }
+}
+
+/**
+ * Průchod uložený dřív, než existovalo `passed`.
+ *
+ * Tehdy byla hotová každá zastavení s odpovědí. Bez doplnění by se
+ * rozdělaný průchod vrátil na rozcestí a člověk by musel všechno
+ * odklikat znovu.
+ */
+function withPassed(raw: unknown): unknown {
+  if (typeof raw !== "object" || raw === null || "passed" in raw) return raw;
+  const answers = (raw as { answers?: unknown }).answers;
+  if (typeof answers !== "object" || answers === null) return raw;
+  return {
+    ...raw,
+    passed: Object.keys(answers).filter((key): key is StationId =>
+      (STATION_IDS as readonly string[]).includes(key),
+    ),
+  };
 }
 
 export function serializeWalk(walk: Walk): string {
@@ -175,11 +205,9 @@ export function pathOf(walk: Walk): StationId[] {
   return pathFor(modeOf(walk));
 }
 
-/** Má zastavení za sebou — buď odpovědělo, nebo ho vědomě minulo. */
+/** Má zastavení za sebou — odešel z něj dál, nebo ho vědomě minul. */
 export function isDone(walk: Walk, station: StationId): boolean {
-  return (
-    walk.answers[station] !== undefined || walk.skipped.includes(station)
-  );
+  return walk.passed.includes(station) || walk.skipped.includes(station);
 }
 
 /**
@@ -226,13 +254,72 @@ export function answer<S extends StationId>(
   };
 }
 
+/**
+ * Smaže odpověď zastavení, na kterém se stojí.
+ *
+ * Kdo vymaže text, který napsal, nemá v podkladech zůstat ta stará verze.
+ */
+export function clearAnswer(walk: Walk, station: StationId): Walk {
+  if (walk.answers[station] === undefined) return walk;
+  const answers = { ...walk.answers };
+  delete answers[station];
+  return { ...walk, answers };
+}
+
 export function skip(walk: Walk, station: StationId): Walk {
   if (walk.skipped.includes(station)) return walk;
 
   const answers = { ...walk.answers };
   delete answers[station];
 
-  return { ...walk, answers, skipped: [...walk.skipped, station] };
+  return {
+    ...walk,
+    answers,
+    skipped: [...walk.skipped, station],
+    passed: walk.passed.filter((passed) => passed !== station),
+  };
+}
+
+/**
+ * Tlačítko „Dál“.
+ *
+ * S odpovědí zastavení uzavře, bez ní ho přeskočí — prázdné
+ * zastavení, ze kterého člověk odešel, je přeskočené, ať se tlačítko
+ * jmenuje jakkoliv.
+ */
+export function next(walk: Walk, station: StationId): Walk {
+  if (walk.answers[station] === undefined) return skip(walk, station);
+  if (walk.passed.includes(station)) return walk;
+  return {
+    ...walk,
+    passed: [...walk.passed, station],
+    skipped: walk.skipped.filter((skipped) => skipped !== station),
+  };
+}
+
+/**
+ * O zastavení zpátky.
+ *
+ * Odpovědi zůstanou — vrací se, aby je viděl nebo opravil, ne aby
+ * o ně přišel. Znovu otevřené je předchozí zastavení i všechno za ním,
+ * takže „Dál“ pak vede zase po jednom, ne skokem na konec.
+ */
+export function back(walk: Walk): Walk {
+  const path = pathOf(walk);
+  const index = path.indexOf(currentStation(walk));
+  if (index <= 0) return walk;
+
+  const reopened = new Set(path.slice(index - 1));
+  return {
+    ...walk,
+    passed: walk.passed.filter((station) => !reopened.has(station)),
+    skipped: walk.skipped.filter((station) => !reopened.has(station)),
+  };
+}
+
+/** Dá se jít zpátky? Z rozcestí není kam. */
+export function canGoBack(walk: Walk): boolean {
+  return pathOf(walk).indexOf(currentStation(walk)) > 0;
 }
 
 /** Zastavení, která něco přinesla do podkladů. */
@@ -267,6 +354,7 @@ export function backToCrossroads(walk: Walk): Walk {
     ...walk,
     answers,
     skipped: walk.skipped.filter((station) => station !== "crossroads"),
+    passed: walk.passed.filter((station) => station !== "crossroads"),
   };
 }
 

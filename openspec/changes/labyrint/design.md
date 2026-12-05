@@ -58,6 +58,17 @@ prostě nic nepřidá, dvakrát vyplněné svůj kousek přepíše.
 Je to zároveň důvod, proč se dá odejít z kteréhokoliv místa — podklady
 nemusí být úplné, aby se z nich dalo něco vyčíst.
 
+**Odchylka 5. 12. 2026 — kde se stojí, určuje „Dál“, ne odpověď.**
+Původně bylo zastavení hotové, jakmile mělo odpověď. Při prvním
+průchodu naostro se ukázalo, že první klik na kartu, první posun
+slideru hodin nebo první písmeno textu člověka přehodí na další
+zastavení, než stihne dodělat zbytek — a cesta zpátky nebyla. Průchod
+má proto pole `passed`: zastavení se uzavře až tlačítkem „Dál“
+(bez odpovědi to je přeskočení) a „Zpět“ znovu otevře předchozí
+zastavení i všechno za ním, odpovědi nechá. Rozcestí jde dál hned po
+volbě, protože je to jediná volba. Průchody uložené před změnou si
+`passed` doplní z odpovědí, aby se nevrátily na začátek.
+
 ### Jedno šifrované pole místo tabulky odpovědí
 
 Průchod je jeden řádek a odpovědi v něm jeden sloupec JSON. Šifrování

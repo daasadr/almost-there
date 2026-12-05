@@ -23,11 +23,15 @@ import {
 } from "@/lib/labyrinth/storage";
 import {
   answer,
+  back,
   backToCrossroads,
+  canGoBack,
+  clearAnswer,
   currentStation,
   emptyWalk,
   leaveWith,
   modeOf,
+  next,
   parseWalk,
   skip,
   stepOf,
@@ -152,6 +156,16 @@ export function Labyrinth({
 
   const station = currentStation(walk);
   const step = stepOf(walk, station);
+
+  // Nové zastavení začíná nahoře. Bez toho by se po „Dál“ z dlouhého
+  // zastavení na telefonu objevil konec toho dalšího.
+  const top = useRef<HTMLDivElement>(null);
+  const shownStation = useRef(station);
+  useEffect(() => {
+    if (shownStation.current === station) return;
+    shownStation.current = station;
+    top.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [station]);
 
   /*
    * Rozdělení hodin se nedá odeslat, dokud součet nesedí.
@@ -373,7 +387,7 @@ export function Labyrinth({
   }
 
   return (
-    <div>
+    <div ref={top} className="scroll-mt-24">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <p className="text-sm text-[var(--color-paper-faint)]">
           {t("nav.step", { index: step.index, total: step.total })}
@@ -474,22 +488,36 @@ export function Labyrinth({
         />
       </div>
 
-      {station !== "centre" && (
-        <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-edge-faint pt-5">
+      <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-edge-faint pt-5">
+        {canGoBack(walk) && (
           <button
             type="button"
-            disabled={blocked}
-            onClick={() => go(skip(walk, station))}
-            className="rounded-full border border-edge px-5 py-2.5 text-sm text-[var(--color-paper-dim)] transition hover:border-edge-hover disabled:opacity-40"
+            onClick={() => go(back(walk))}
+            className="rounded-full border border-edge px-5 py-2.5 text-sm text-[var(--color-paper-dim)] transition hover:border-edge-hover"
+          >
+            ← {t("nav.back")}
+          </button>
+        )}
+        {station !== "centre" && (
+          <button
+            type="button"
+            disabled={blocked || (station === "crossroads" && !modeOf(walk))}
+            onClick={() => go(next(walk, station))}
+            className={`rounded-full px-5 py-2.5 text-sm transition disabled:opacity-40 ${
+              walk.answers[station] !== undefined
+                ? "btn-primary font-semibold"
+                : "border border-edge text-[var(--color-paper-dim)] hover:border-edge-hover"
+            }`}
           >
             {station === "hours" && hoursUsed > 0
               ? t("hours.done")
-              : STATIONS[station].skippable
+              : walk.answers[station] === undefined && STATIONS[station].skippable
                 ? t("nav.skip")
-                : t("nav.next")}
+                : t("nav.next")}{" "}
+            →
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
       {exiting && (
         <ExitWithGoal
@@ -534,14 +562,19 @@ function Station({
           pairs={content.pairs}
           modes={content.modes}
           onDerived={(choices) => deriveMode(choices)}
+          onAccept={(picked: ModeId) => {
+            onUnsure(false);
+            onChange(next(answer(walk, "crossroads", { mode: picked }), "crossroads"));
+          }}
           onPickSelf={() => onUnsure(false)}
         />
       ) : (
         <Crossroads
           modes={content.modes}
           chosen={mode}
+          // Rozcestí je jedna volba, takže vybráním se rovnou jde dál.
           onPick={(picked: ModeId) =>
-            onChange(answer(walk, "crossroads", { mode: picked }))
+            onChange(next(answer(walk, "crossroads", { mode: picked }), "crossroads"))
           }
           onUnsure={() => onUnsure(true)}
         />
@@ -569,7 +602,9 @@ function Station({
         <Envy
           value={walk.answers.envy ?? { what: "" }}
           onChange={(value) =>
-            onChange(value.what.trim() ? answer(walk, "envy", value) : walk)
+            onChange(
+              value.what.trim() ? answer(walk, "envy", value) : clearAnswer(walk, "envy"),
+            )
           }
         />
       );
@@ -589,7 +624,11 @@ function Station({
         <GoodDay
           value={walk.answers["good-day"] ?? { text: "" }}
           onChange={(value) =>
-            onChange(value.text.trim() ? answer(walk, "good-day", value) : walk)
+            onChange(
+              value.text.trim()
+                ? answer(walk, "good-day", value)
+                : clearAnswer(walk, "good-day"),
+            )
           }
         />
       );

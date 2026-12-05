@@ -219,7 +219,8 @@ export function Refine({
 }) {
   const t = useTranslations("labyrinth.refine");
   const tc = useTranslations("labyrinth.candidates");
-  const [done, setDone] = useState(false);
+  // Po návratu na zastavení se má ukázat druhé kolo, ne zase to první.
+  const [done, setDone] = useState(Boolean(value.offered?.length));
 
   const verdictOf = (id: string) =>
     value.reactions.find((reaction) => reaction.candidateId === id);

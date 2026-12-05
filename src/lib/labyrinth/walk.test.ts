@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   answer,
+  back,
   backToCrossroads,
+  canGoBack,
   canAskModel,
   collected,
   currentStation,
@@ -9,6 +11,7 @@ import {
   isDone,
   leaveWith,
   modeOf,
+  next,
   parseWalk,
   serializeWalk,
   skip,
@@ -27,7 +30,7 @@ import {
 const onCrossroads = () => emptyWalk();
 
 const afterCrossroads = () =>
-  answer(emptyWalk(), "crossroads", { mode: "learn-something" });
+  next(answer(emptyWalk(), "crossroads", { mode: "learn-something" }), "crossroads");
 
 describe("cesta průchodu", () => {
   it("začíná na rozcestí", () => {
@@ -42,14 +45,37 @@ describe("cesta průchodu", () => {
     expect(stepOf(walk, currentStation(walk)).total).toBeGreaterThan(1);
   });
 
-  it("posune se na další zastavení po odpovědi", () => {
+  it("po první odpovědi zůstane na zastavení", () => {
+    /*
+     * Karet je dvacet a hodiny se rozdělují do několika oblastí. Když
+     * zastavení uzavírala první odpověď, první klik přehodil člověka
+     * jinam, než stihl dodělat zbytek.
+     */
     const walk = answer(afterCrossroads(), "cards", {
       liked: ["umet-opravit-kolo"],
       rejected: [],
     });
 
-    expect(currentStation(walk)).not.toBe("cards");
+    expect(currentStation(walk)).toBe("cards");
+    expect(isDone(walk, "cards")).toBe(false);
+  });
+
+  it("posune se až tlačítkem Dál", () => {
+    const walk = next(
+      answer(afterCrossroads(), "cards", { liked: ["umet-opravit-kolo"], rejected: [] }),
+      "cards",
+    );
+
+    expect(currentStation(walk)).toBe("graveyard");
     expect(isDone(walk, "cards")).toBe(true);
+    expect(walk.skipped).not.toContain("cards");
+  });
+
+  it("Dál bez odpovědi zastavení přeskočí", () => {
+    const walk = next(afterCrossroads(), "cards");
+
+    expect(walk.skipped).toContain("cards");
+    expect(currentStation(walk)).toBe("graveyard");
   });
 
   it("přeskočené zastavení se bere jako vyřízené, ale nic nepřinese", () => {
@@ -72,7 +98,10 @@ describe("cesta průchodu", () => {
   });
 
   it("vrátit se jde jen na to, co už je za námi", () => {
-    const walk = answer(afterCrossroads(), "cards", { liked: [], rejected: [] });
+    const walk = next(
+      answer(afterCrossroads(), "cards", { liked: [], rejected: [] }),
+      "cards",
+    );
 
     expect(visited(walk)).toEqual(["crossroads", "cards"]);
   });
@@ -185,5 +214,58 @@ describe("změna režimu", () => {
     );
 
     expect(walk.answers["good-day"]?.text).toBe("Den u moře.");
+  });
+});
+
+describe("zpátky o zastavení", () => {
+  const twoStationsIn = () =>
+    next(
+      next(
+        answer(afterCrossroads(), "cards", { liked: ["umet-opravit-kolo"], rejected: [] }),
+        "cards",
+      ),
+      "graveyard",
+    );
+
+  it("vrátí na předchozí zastavení a odpovědi nechá", () => {
+    const walk = back(twoStationsIn());
+
+    expect(currentStation(walk)).toBe("graveyard");
+    expect(walk.answers.cards?.liked).toEqual(["umet-opravit-kolo"]);
+  });
+
+  it("po dvou krocích zpět vede Dál zase po jednom", () => {
+    // Kdyby zůstalo všechno za námi uzavřené, „Dál“ by skočilo
+    // rovnou na konec a opravená odpověď by se nedala zkontrolovat.
+    const walk = next(back(back(twoStationsIn())), "cards");
+
+    expect(currentStation(walk)).toBe("graveyard");
+  });
+
+  it("z rozcestí zpátky nevede", () => {
+    expect(canGoBack(onCrossroads())).toBe(false);
+    expect(back(onCrossroads())).toEqual(onCrossroads());
+  });
+
+  it("na rozcestí se vrátí i s vybraným režimem", () => {
+    const walk = back(afterCrossroads());
+
+    expect(currentStation(walk)).toBe("crossroads");
+    expect(modeOf(walk)).toBe("learn-something");
+  });
+});
+
+describe("průchod uložený před tlačítkem Dál", () => {
+  it("zastavení s odpovědí bere jako prošlá", () => {
+    // Bez převodu by se rozdělaný průchod vrátil na rozcestí.
+    const stored = JSON.stringify({
+      answers: {
+        crossroads: { mode: "learn-something" },
+        cards: { liked: [], rejected: [] },
+      },
+      skipped: ["graveyard"],
+    });
+
+    expect(currentStation(parseWalk(stored))).toBe("good-day");
   });
 });
