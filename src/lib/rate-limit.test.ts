@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { checkRateLimit, getClientIp, hashIp } from "./rate-limit";
+import {
+  checkRateLimit,
+  consumeRateLimit,
+  getClientIp,
+  hashIp,
+  peekRateLimit,
+} from "./rate-limit";
 
 /**
  * Počítadlo pokusů a zjištění adresy klienta.
@@ -98,5 +104,33 @@ describe("otisk adresy", () => {
 
   it("adresu samotnou neobsahuje", () => {
     expect(hashIp("203.0.113.7")).not.toContain("203");
+  });
+});
+
+describe("počítání jen toho, co se povedlo", () => {
+  it("dotaz sám nic neubere", () => {
+    // Labyrint se ptá před voláním modelu a počítá až po něm. Kdyby už
+    // dotaz ubíral, selhané volání by bralo pokusy a „Zkusit znovu“
+    // by po výpadku narazilo na strop.
+    for (let i = 0; i < 5; i += 1) {
+      expect(peekRateLimit("peek-a", 3).allowed).toBe(true);
+    }
+  });
+
+  it("zastaví až po započítaných pokusech", () => {
+    for (let i = 0; i < 3; i += 1) {
+      expect(peekRateLimit("peek-b", 3).allowed).toBe(true);
+      consumeRateLimit("peek-b", 1000);
+    }
+    expect(peekRateLimit("peek-b", 3).allowed).toBe(false);
+  });
+
+  it("po uplynutí okna pustí znovu", () => {
+    vi.useFakeTimers();
+    for (let i = 0; i < 3; i += 1) consumeRateLimit("peek-c", 1000);
+    expect(peekRateLimit("peek-c", 3).allowed).toBe(false);
+
+    vi.advanceTimersByTime(1001);
+    expect(peekRateLimit("peek-c", 3).allowed).toBe(true);
   });
 });

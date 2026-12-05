@@ -52,6 +52,46 @@ export function checkRateLimit(
   };
 }
 
+/**
+ * Zbývá v okně ještě místo? Nic nezapočítá.
+ *
+ * Pro případy, kdy se má počítat jen to, co se povedlo: nejdřív se
+ * zeptat, pak udělat, a teprve po úspěchu `consumeRateLimit`. Dva
+ * souběžné požadavky tak můžou projít oba — u stropu, kde jde o pár
+ * volání denně, to nevadí víc než to, že by selhání bralo pokusy.
+ */
+export function peekRateLimit(key: string, limit: number): RateLimitResult {
+  const now = Date.now();
+  const existing = buckets.get(key);
+
+  if (!existing || existing.resetAt <= now) {
+    return { allowed: true, remaining: limit, resetAt: now + DEFAULT_WINDOW_MS };
+  }
+
+  return {
+    allowed: existing.count < limit,
+    remaining: Math.max(0, limit - existing.count),
+    resetAt: existing.resetAt,
+  };
+}
+
+/** Započítá jeden pokus, ať už se do stropu vešel, nebo ne. */
+export function consumeRateLimit(
+  key: string,
+  windowMs: number = DEFAULT_WINDOW_MS,
+): void {
+  const now = Date.now();
+  const existing = buckets.get(key);
+
+  if (!existing || existing.resetAt <= now) {
+    buckets.set(key, { count: 1, resetAt: now + windowMs });
+    pruneExpired(now);
+    return;
+  }
+
+  existing.count += 1;
+}
+
 /** Uvolní paměť po vypršelých oknech; volá se při zápisu, ne časovačem. */
 function pruneExpired(now: number): void {
   if (buckets.size < 1000) return;

@@ -199,6 +199,11 @@ Původně otevřené, rozhodnuto 30. 11. 2026.
   nepřihlášené" bez okna. Den je proto, že u nepřihlášeného není kde
   držet měsíční počet — otisk adresy v paměti přežije jen do restartu,
   takže měsíc by byl slib, který se nedá dodržet.
+  *Odchylka 5. 12. 2026 (`at-byx`):* u nepřihlášených se počítala
+  každá volání se stropem jedna, takže po otázce narazili u návrhů.
+  Strop je teď tři volání denně (otázka, návrhy, druhé kolo) a počítá
+  se jen volání, které model obsloužil — selhání, třeba došlé kredity,
+  nic neubere.
 - **Velikost balíčku karet:** zhruba dvacet na režim, nejméně patnáct;
   dolní mez hlídá test. Odhad čtyřicet až šedesát se ukázal jako moc:
   karty se rozhodují po jedné a padesát unaví dřív, než zastavení něco
