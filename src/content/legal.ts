@@ -16,7 +16,7 @@ import type { Locale } from "@/i18n/routing";
  * nejde doložit, s JAKÝM zněním uživatel souhlasil (zadání, bod 13).
  * Při každé věcné změně podmínek tuhle hodnotu zvyš.
  */
-export const LEGAL_VERSION = "2026-08-11";
+export const LEGAL_VERSION = "2026-12-05";
 
 export type LegalSection = { heading: string; paragraphs: string[] };
 export type LegalDocument = {
@@ -329,6 +329,7 @@ export const privacyByLocale: Record<Locale, LegalDocument> = {
           "Platební údaje: stav a typ předplatného a identifikátor u platební brány. Čísla platebních karet neuchováváme ani k nim nemáme přístup.",
           "Technické údaje: údaje nezbytné pro provoz a bezpečnost, například otisk IP adresy pro ochranu proti zneužití. IP adresu v čitelné podobě neukládáme.",
           "Odpovědi z labyrintu, pokud ho projdeš: vybrané karty, nedodělané věci, rozdělení času a to, co napíšeš vlastními slovy. Bez přihlášení zůstávají jen ve tvém prohlížeči a na server se neodesílají. Přihlášenému se ukládají u účtu zašifrované, dají se kdykoliv smazat a slouží jen k hledání toho jednoho cíle; u zastavení, která píše model, se předají poskytovateli AI stejně jako znění cílů.",
+          "Profil „O mně“, pokud si ho vyplníš: co o sobě napíšeš do jeho oddílů — jak žiješ, jak vypadá tvůj běžný den, co tě baví, co ti nesedí a co je pro tebe důležité. Ukládá se u účtu zašifrovaný. Poskytovateli AI se předává jen při psaní plánu cíle, u kterého si zaškrtneš „Použít profil“, a při návrzích odměn za milníky — tam ale jen oddíly o tom, co tě baví a co ti nesedí. Profil můžeš kdykoliv upravit nebo vymazat; se smazáním účtu zmizí i on.",
         ],
       },
       {
@@ -347,6 +348,7 @@ export const privacyByLocale: Record<Locale, LegalDocument> = {
           "Text cílů, plánů a úkolů je v databázi uložený zašifrovaný. Kdo by získal databázi nebo zálohu bez přístupu na server, nepřečte z nich nic. Šifrovací klíč je ale na serveru, takže před provozovatelem tě šifrování neochrání — a tvrdit opak by bylo nepoctivé.",
           "Co tě ochránit má: v aplikaci neexistuje žádná obrazovka ani rozhraní, kterým by se provozovatel k obsahu tvých cílů dostal. Správa uživatelů zobrazuje jen e-mail, stav předplatného a počty, nikdy text. Zdrojový kód služby je veřejný, takže si to může ověřit kdokoliv, nejen my.",
           "Zvláštní kategorie údajů podle čl. 9 GDPR (například údaje o zdravotním stavu) po tobě nepožadujeme a nedoporučujeme je do cílů uvádět.",
+          "Pokud je přesto do cíle nebo do profilu „O mně“ napíšeš — třeba proto, aby plán počítal se zdravotním omezením —, zpracováváme je jen k tomu, abychom ti připravili plán, a to na základě tvého výslovného souhlasu (čl. 9 odst. 2 písm. a GDPR), který dáváš tím, že je tam napíšeš. Souhlas můžeš kdykoliv odvolat tím, že je z cíle nebo profilu smažeš.",
         ],
       },
       {
@@ -408,6 +410,7 @@ export const privacyByLocale: Record<Locale, LegalDocument> = {
           "Payment data: subscription status and type, and an identifier at the payment provider. We do not store or have access to card numbers.",
           "Technical data: what is necessary for operation and security, for example a hash of your IP address for abuse protection. We do not store IP addresses in readable form.",
           "Answers from the Labyrinth, if you walk it: the cards you picked, the things left unfinished, how you would split your time and whatever you write in your own words. Without an account they stay in your browser and are not sent to the server. Signed in, they are stored with your account in encrypted form, can be deleted at any time, and serve only to find that one goal; at the stations written by a model they are passed to the AI provider, like the wording of goals.",
+          "Your About me profile, if you fill it in: whatever you write about yourself in its sections — how you live, what your ordinary day looks like, what you enjoy, what does not suit you and what matters to you. It is stored with your account in encrypted form. It is passed to the AI provider only when a plan is written for a goal where you ticked “Use profile”, and for milestone reward suggestions — which only see the sections about what you enjoy and what does not suit you. You can edit or clear the profile at any time; it is deleted together with your account.",
         ],
       },
       {
@@ -426,6 +429,7 @@ export const privacyByLocale: Record<Locale, LegalDocument> = {
           "The text of your goals, plans and tasks is stored encrypted. Anyone who obtained the database or a backup without access to the server would read nothing from it. The key, however, lives on the server, so encryption does not protect you from the operator — and claiming otherwise would be dishonest.",
           "What is meant to protect you: the application has no screen and no interface through which the operator could read the content of your goals. User administration shows only the email address, subscription status and counts, never the text. The source code is public, so anyone can verify this, not just us.",
           "We do not ask for special categories of data under Art. 9 GDPR (such as health data) and recommend you do not include them in your goals.",
+          "If you do write them into a goal or your About me profile — for instance so the plan takes a health limitation into account — we process them only to prepare your plan, on the basis of your explicit consent (Art. 9(2)(a) GDPR), which you give by writing them there. You can withdraw that consent at any time by deleting them from the goal or profile.",
         ],
       },
       {
@@ -487,6 +491,7 @@ export const privacyByLocale: Record<Locale, LegalDocument> = {
           "Zahlungsdaten: Status und Art des Abonnements sowie eine Kennung beim Zahlungsdienstleister. Kartennummern speichern wir nicht und haben keinen Zugriff darauf.",
           "Technische Daten: was für Betrieb und Sicherheit nötig ist, etwa ein Hash deiner IP-Adresse zum Missbrauchsschutz. IP-Adressen speichern wir nicht im Klartext.",
           "Antworten aus dem Labyrinth, wenn du es durchläufst: die gewählten Karten, das Unvollendete, die Aufteilung deiner Zeit und alles, was du in eigenen Worten schreibst. Ohne Konto bleiben sie in deinem Browser und werden nicht an den Server gesendet. Angemeldet werden sie verschlüsselt beim Konto gespeichert, lassen sich jederzeit löschen und dienen nur der Suche nach diesem einen Ziel; bei den Stationen, die ein Modell schreibt, werden sie wie der Wortlaut von Zielen an den KI-Anbieter übergeben.",
+          "Dein Profil „Über mich“, wenn du es ausfüllst: was du in seinen Abschnitten über dich schreibst — wie du lebst, wie dein gewöhnlicher Tag aussieht, was dir Freude macht, was dir nicht liegt und was dir wichtig ist. Es wird verschlüsselt bei deinem Konto gespeichert. An den KI-Anbieter geht es nur, wenn ein Plan für ein Ziel geschrieben wird, bei dem du „Profil verwenden“ angekreuzt hast, und bei Vorschlägen für Belohnungen — dort aber nur die Abschnitte darüber, was dir Freude macht und was dir nicht liegt. Du kannst das Profil jederzeit ändern oder leeren; mit deinem Konto wird es gelöscht.",
         ],
       },
       {
@@ -505,6 +510,7 @@ export const privacyByLocale: Record<Locale, LegalDocument> = {
           "Der Text deiner Ziele, Pläne und Aufgaben wird verschlüsselt gespeichert. Wer die Datenbank oder ein Backup ohne Zugriff auf den Server erlangte, könnte nichts daraus lesen. Der Schlüssel liegt allerdings auf dem Server — vor dem Betreiber schützt dich die Verschlüsselung also nicht, und etwas anderes zu behaupten wäre unredlich.",
           "Was dich schützen soll: Die Anwendung hat keine Ansicht und keine Schnittstelle, über die der Betreiber den Inhalt deiner Ziele lesen könnte. Die Nutzerverwaltung zeigt nur E-Mail-Adresse, Abo-Status und Zahlen, niemals Text. Der Quellcode ist öffentlich, das kann also jeder überprüfen, nicht nur wir.",
           "Besondere Kategorien personenbezogener Daten nach Art. 9 DSGVO (etwa Gesundheitsdaten) fragen wir nicht ab und empfehlen, sie nicht in Ziele aufzunehmen.",
+          "Wenn du sie trotzdem in ein Ziel oder in dein Profil „Über mich“ schreibst — etwa damit der Plan eine gesundheitliche Einschränkung berücksichtigt —, verarbeiten wir sie nur, um dir den Plan zu erstellen, und zwar auf Grundlage deiner ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), die du gibst, indem du sie dort hineinschreibst. Du kannst sie jederzeit widerrufen, indem du sie aus dem Ziel oder Profil löschst.",
         ],
       },
       {

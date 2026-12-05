@@ -7,6 +7,8 @@ import {
   type PlanLevel,
 } from "./schemas";
 import { localeAiNames, type Locale } from "@/i18n/routing";
+import { type Profile } from "@/lib/profile/fields";
+import { profileLines } from "@/lib/profile/prompt";
 import {
   daysInclusive,
   parseIsoDate,
@@ -101,6 +103,13 @@ export type DecomposeInput = {
   continuation?: ContinuationContext;
   /** Když se plán dělá znovu kvůli skluzu — co se dosud stalo. */
   replan?: ReplanContext;
+  /**
+   * Profil „O mně" — jen u cíle, kde si ho uživatel zaškrtl.
+   *
+   * O tom, jestli se pošle, rozhoduje volající podle `goal.useProfile`;
+   * tady se jen vypíše, co přišlo.
+   */
+  profile?: Profile | null;
 };
 
 /**
@@ -340,6 +349,18 @@ export function buildUserPrompt(
       input.startingPoint,
       "",
     );
+  }
+
+  /*
+   * Profil až za popisem cíle a výchozím bodem.
+   *
+   * Ty dva mluví o tomhle konkrétním cíli, profil o životě obecně.
+   * Model dává větší váhu tomu, co čte dřív, a co člověk napsal
+   * k cíli, má přebít, co o sobě napsal kdysi do nastavení.
+   */
+  const profile = profileLines(input.profile);
+  if (profile.length) {
+    lines.push("", ...profile, "");
   }
 
   if (input.continuation) {

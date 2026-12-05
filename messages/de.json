@@ -652,7 +652,12 @@
       "discardConfirm": "Wirklich verwerfen, was geschrieben ist?",
       "replaceLabel": "Das ursprüngliche Ziel „{goal}“ löschen, sobald der neue Plan steht",
       "replaceClean": "Daran ist nichts abgehakt, es geht also nichts verloren.",
-      "replaceHasHistory": "{count, plural, one {Achtung: # abgehakte Aufgabe} other {Achtung: # abgehakte Aufgaben}} — beim Löschen sind sie weg."
+      "replaceHasHistory": "{count, plural, one {Achtung: # abgehakte Aufgabe} other {Achtung: # abgehakte Aufgaben}} — beim Löschen sind sie weg.",
+      "useProfileLabel": "Mein Profil „Über mich“ verwenden",
+      "useProfileHint": "Der Plan richtet sich nach deinem Profil: nach deinem gewöhnlichen Tag, nach dem, was dir Freude macht, und nach dem, was dir wichtig ist.",
+      "useProfileEdit": "Profil bearbeiten",
+      "noProfile": "Möchtest du einen Plan, der zu dir passt, ohne dich hier zu beschreiben? Füll einmal dein Profil „Über mich“ aus, dann kannst du es hier einschalten.",
+      "noProfileLink": "Profil ausfüllen"
     },
     "detail": {
       "back": "Zurück zur Übersicht",
@@ -682,7 +687,11 @@
       "deleting": "Wird gelöscht…",
       "aiDisclaimer": "Diesen Plan hat ein Sprachmodell aus deinen Angaben erstellt. Er ist keine fachliche Beratung — weder medizinisch noch rechtlich oder finanziell. Bei allem, was Gesundheit, Bewegung oder Ernährung betrifft: Bei Zweifeln, Beschwerden oder wenn du Medikamente nimmst, sprich vorher mit deiner Ärztin oder deinem Arzt.",
       "redoLead": "Stimmt die Vorgabe selbst nicht — zu wenig Zeit, ein vager Ausgangspunkt?",
-      "redoCta": "Neu planen aus dem ausgefüllten Formular"
+      "redoCta": "Neu planen aus dem ausgefüllten Formular",
+      "useProfileLabel": "Plan nach meinem Profil „Über mich“ richten",
+      "useProfileHint": "Gilt für die Teile des Plans, die erst noch geschrieben werden. Was schon geschrieben ist, bleibt.",
+      "useProfileEdit": "Profil bearbeiten",
+      "useProfileFailed": "Das konnte nicht gespeichert werden. Bitte versuch es noch einmal."
     },
     "errors": {
       "goalRequired": "Schreib auf, was du erreichen willst.",
@@ -785,19 +794,16 @@
       "failed": "Das Speichern hat nicht geklappt. Bitte versuch es erneut.",
       "appliesNote": "Änderungen greifen ab der nächsten Phasenplanung — jede weitere Woche deiner laufenden Ziele wird mit den neuen Werten verteilt. Bereits geschriebene Tage bleiben, wie sie sind.",
       "backToGoal": "Zurück zum Anlegen des Ziels",
-      "rewardsTitle": "Belohnungen für Meilensteine",
-      "rewardsHint": "Danach denken wir uns die Belohnung aus, die du dir für eine geschaffte Etappe gibst. Ohne das kommt der Durchschnitt heraus — ein langes Bad und ein Abend mit einem Buch, für alle. Leer lassen ist in Ordnung, dann rechne aber damit, dass wir danebenliegen.",
-      "likesLabel": "Was dir Freude macht",
-      "likesPlaceholder": "Zum Beispiel: Laufen im Wald, Brettspiele mit Freunden, Schallplatten, gute Kaffeebohnen, ein ganzer Tag ohne Plan, Reiten",
-      "dislikesLabel": "Was dir nichts sagt",
-      "dislikesPlaceholder": "Zum Beispiel: Süßes, im Wirtshaus sitzen, alles mit Menschenmengen, Kleidung einkaufen",
       "motivationLabel": "Gedanke des Tages",
       "motivationHint": "Ein kurzer Text, den du dir auch vorlesen lassen kannst. Unter der Aufgabenliste bleibt der Weg zum Abhaken kurz; darüber ist er das Erste, was du morgens siehst.",
       "motivation": {
         "BELOW": "Unter der Aufgabenliste",
         "ABOVE": "Über der Aufgabenliste",
         "OFF": "Nicht anzeigen"
-      }
+      },
+      "profileTitle": "Über mich",
+      "profileHint": "Wie du lebst, was dir Freude macht und was dir wichtig ist. Danach richten sich die Belohnungen für Meilensteine und bei Zielen, wo du es ankreuzt, auch der ganze Plan.",
+      "profileLink": "Profil ausfüllen →"
     },
     "status": {
       "readyTitle": "Hast du es geschafft?",
@@ -1084,6 +1090,51 @@
       "doneEyebrow": "Und jetzt die Belohnung",
       "doneNoReward": "Für dieses Ziel wartet keine Belohnung. Du kannst sie auch jetzt noch festlegen — und jetzt ist genau der richtige Moment dafür.",
       "failed": "Das hat nicht geklappt. Bitte versuch es noch einmal."
+    },
+    "profile": {
+      "title": "Über mich",
+      "subtitle": "Schreib, was der Plan über dich wissen soll. Einmal reicht; bei jedem Ziel wählst du dann, ob er sich danach richten soll.",
+      "privacyNote": "Füll nur aus, was du möchtest. Gesundheitsangaben musst du hier nicht machen; wenn du es tust, werden sie nur für deinen Plan verwendet und du kannst sie jederzeit löschen. Das Profil wird verschlüsselt gespeichert. An die KI geht es nur bei Zielen mit angekreuztem „Profil verwenden“ und bei Belohnungsvorschlägen, und dort nur, was dir Freude macht und was dir nicht liegt.",
+      "sections": {
+        "about": {
+          "label": "Wer ich bin und wie ich lebe",
+          "hint": "Arbeit, Familie, mit wem und wo du wohnst, was dich gerade am meisten beschäftigt.",
+          "placeholder": "Zum Beispiel: Ich arbeite im Schichtdienst in einem Lager, habe zwei Schulkinder, und wir wohnen auf dem Dorf ohne Auto."
+        },
+        "day": {
+          "label": "Mein gewöhnlicher Tag",
+          "hint": "Wann du aufstehst, wann du Zeit und Energie hast und wann gar nichts mehr geht. Ist das Wochenende anders?",
+          "placeholder": "Zum Beispiel: Aufstehen um sechs, Arbeit bis drei, nachmittags die Kinder, nach acht eine Stunde für mich. Am Wochenende lockerer."
+        },
+        "likes": {
+          "label": "Was mir Freude macht",
+          "hint": "Tätigkeiten, Orte, Dinge. Danach richten sich auch die Belohnungen für Meilensteine.",
+          "placeholder": "Zum Beispiel: Laufen im Wald, Brettspiele mit Freunden, Schallplatten, gute Kaffeebohnen, ein ganzer Tag ohne Plan, Reiten"
+        },
+        "dislikes": {
+          "label": "Was mir nicht liegt",
+          "hint": "Was du meidest, was dich erschöpft und wozu du dich nicht zwingen willst. Auch das fließt in die Belohnungen ein.",
+          "placeholder": "Zum Beispiel: Süßes, im Wirtshaus sitzen, alles mit Menschenmengen, Kleidung einkaufen"
+        },
+        "values": {
+          "label": "Was mir wichtig ist",
+          "hint": "Was dir mehr bedeutet als Bequemlichkeit. Wovon du keine Zeit abziehen willst, auch nicht für ein Ziel.",
+          "placeholder": "Zum Beispiel: Die Abende gehören der Familie, ich will kein Geld für Kurse ausgeben, ich möchte so viel Zeit wie möglich draußen sein."
+        },
+        "other": {
+          "label": "Alles andere",
+          "hint": "Was der Plan wissen sollte und nirgends sonst hineinpasst. Etwa ein Budget, eine Sprache oder wie du am besten lernst.",
+          "placeholder": "Zum Beispiel: Für Hobbys habe ich etwa 20 Euro im Monat, und ich lerne besser mit Videos als mit Büchern."
+        }
+      },
+      "counter": "{length} / {max}",
+      "save": "Profil speichern",
+      "saving": "Wird gespeichert…",
+      "saved": "Gespeichert.",
+      "failed": "Das Profil konnte nicht gespeichert werden. Bitte versuch es noch einmal.",
+      "backToGoal": "Zurück zum neuen Ziel",
+      "backToSettings": "Zurück zu den Einstellungen",
+      "usageNote": "Änderungen gelten für die Teile des Plans, die erst noch geschrieben werden. Was schon geschrieben ist, bleibt."
     }
   },
   "withdrawal": {

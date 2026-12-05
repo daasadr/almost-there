@@ -199,6 +199,8 @@ export type GoalDetail = {
   finalRewardText: string | null;
   finalRewardSource: string | null;
   finalRewardClaimed: boolean;
+  /** Řídí se plán profilem „O mně". */
+  useProfile: boolean;
   feasibility: string | null;
   feasibilityNote: string | null;
   tree: PlanNode[];
@@ -226,6 +228,7 @@ export async function getGoalDetail(
       finalRewardText: true,
       finalRewardSource: true,
       finalRewardClaimed: true,
+      useProfile: true,
       feasibility: true,
       feasibilityNote: true,
       images: {

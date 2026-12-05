@@ -8,6 +8,7 @@ import { GoalForm } from "@/components/plan/GoalForm";
 import { FreeAccountNotice } from "@/components/billing/FreeAccountNotice";
 import { getAccess } from "@/lib/billing/access";
 import { db } from "@/lib/db";
+import { hasProfile, PROFILE_SELECT, profileFromRow } from "@/lib/profile/fields";
 import { isStoreApp } from "@/lib/store-app";
 import { templateById } from "@/content/templates";
 import { importanceFromWeight } from "@/lib/goals/planner";
@@ -87,14 +88,18 @@ export default async function NewGoalPage({
 
   // Kapacita se ve formuláři jen ukazuje — nastavuje se v předvolbách,
   // ale je to nejsilnější vstup do plánu a nemá být neviditelná.
-  const profile = await db.user.findUniqueOrThrow({
+  const prefs = await db.user.findUniqueOrThrow({
     where: { id: session.user.id },
     select: {
+      ...PROFILE_SELECT,
       dailyCapacityMinutes: true,
       restFrequency: true,
       reflectionMinutesDay: true,
     },
   });
+  // Formulář potřebuje vědět jen to, jestli je co použít — text profilu
+  // do prohlížeče kvůli zaškrtávátku posílat netřeba.
+  const profileFilled = hasProfile(profileFromRow(prefs));
 
   const t = await getTranslations({ locale, namespace: "plan.form" });
 
@@ -225,7 +230,12 @@ export default async function NewGoalPage({
 
       <div className="card mt-8 p-6 sm:p-8">
         <GoalForm
-          planning={profile}
+          planning={{
+            dailyCapacityMinutes: prefs.dailyCapacityMinutes,
+            restFrequency: prefs.restFrequency,
+            reflectionMinutesDay: prefs.reflectionMinutesDay,
+          }}
+          hasProfile={profileFilled}
           usedColors={usedColors}
           prefill={
             fromLabyrinth

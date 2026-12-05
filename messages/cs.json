@@ -652,7 +652,12 @@
       "discardConfirm": "Opravdu zahodit, co je napsané?",
       "replaceLabel": "Až nový plán vznikne, smazat původní cíl „{goal}“",
       "replaceClean": "Nic na něm není odškrtnuté, takže se nic neztratí.",
-      "replaceHasHistory": "{count, plural, one {Pozor: je na něm # odškrtnutý úkol} few {Pozor: jsou na něm # odškrtnuté úkoly} other {Pozor: je na něm # odškrtnutých úkolů}} a smazáním o ně přijdeš."
+      "replaceHasHistory": "{count, plural, one {Pozor: je na něm # odškrtnutý úkol} few {Pozor: jsou na něm # odškrtnuté úkoly} other {Pozor: je na něm # odškrtnutých úkolů}} a smazáním o ně přijdeš.",
+      "useProfileLabel": "Použít profil O mně",
+      "useProfileHint": "Plán se přizpůsobí tomu, co o sobě máš v profilu: tvému běžnému dni, tomu, co tě baví, a tomu, co je pro tebe důležité.",
+      "useProfileEdit": "Upravit profil",
+      "noProfile": "Chceš plán šitý na míru a nechce se ti tu o sobě nic vypisovat? Vyplň si jednou profil O mně a pak ho tu půjde zapnout.",
+      "noProfileLink": "Vyplnit profil"
     },
     "detail": {
       "back": "Zpět na přehled",
@@ -682,7 +687,11 @@
       "deleting": "Mažu…",
       "aiDisclaimer": "Plán sestavil jazykový model podle toho, co jsi zadal. Není to odborná rada — lékařská, právní ani finanční. U všeho, co se týká zdraví, pohybu nebo stravy: při jakékoliv pochybnosti, potížích nebo když bereš léky to prober se svým lékařem dřív, než se do toho pustíš.",
       "redoLead": "Nesedí samo zadání — málo času, mlhavý výchozí bod?",
-      "redoCta": "Naplánovat znovu z vyplněného formuláře"
+      "redoCta": "Naplánovat znovu z vyplněného formuláře",
+      "useProfileLabel": "Řídit plán profilem O mně",
+      "useProfileHint": "Platí pro části plánu, které se teprve napíšou. Co už napsané je, zůstane.",
+      "useProfileEdit": "Upravit profil",
+      "useProfileFailed": "Nepodařilo se to uložit. Zkus to prosím znovu."
     },
     "errors": {
       "goalRequired": "Napiš, čeho chceš dosáhnout.",
@@ -785,19 +794,16 @@
       "failed": "Uložení se nepovedlo. Zkus to prosím znovu.",
       "appliesNote": "Změna se projeví od příštího rozfázování — každý další týden běžících cílů se rozvrhne už podle nových hodnot. Hotové dny zůstanou, jak jsou.",
       "backToGoal": "Zpět k zakládání cíle",
-      "rewardsTitle": "Odměny za milníky",
-      "rewardsHint": "Podle tohohle vymýšlíme odměnu, kterou si dáš za zvládnutou fázi. Bez toho vychází průměr — dlouhá koupel a večer s knihou pro každého. Nech klidně prázdné, jen pak počítej s tím, že se netrefíme.",
-      "likesLabel": "Co ti udělá radost",
-      "likesPlaceholder": "Například: běh v lese, deskovky s kamarády, vinyly, dobrá kávová zrna, celý den bez plánu, jízda na koni",
-      "dislikesLabel": "Co ti radost neudělá",
-      "dislikesPlaceholder": "Například: sladké, sezení v hospodě, cokoliv s davem lidí, nakupování oblečení",
       "motivationLabel": "Myšlenka na den",
       "motivationHint": "Krátký text, který se dá i přehrát nahlas. Pod seznamem úkolů nechává cestu k odškrtávání krátkou; nad ním je první, co ráno uvidíš.",
       "motivation": {
         "BELOW": "Pod seznamem úkolů",
         "ABOVE": "Nad seznamem úkolů",
         "OFF": "Neukazovat"
-      }
+      },
+      "profileTitle": "Profil O mně",
+      "profileHint": "Jak žiješ, co tě baví a co je pro tebe důležité. Podle toho se navrhují odměny za milníky a u cílů, kde si to zaškrtneš, i celý plán.",
+      "profileLink": "Vyplnit profil →"
     },
     "status": {
       "readyTitle": "Máš to?",
@@ -1084,6 +1090,51 @@
       "doneEyebrow": "A teď odměna",
       "doneNoReward": "U tohohle cíle žádná odměna nečeká. Nastavit ji jde i teď — a teď je na ni přesně ta správná chvíle.",
       "failed": "Nepovedlo se to. Zkus to prosím znovu."
+    },
+    "profile": {
+      "title": "O mně",
+      "subtitle": "Napiš o sobě, co má plán vědět. Stačí jednou a u každého cíle si pak vybereš, jestli se jím má řídit.",
+      "privacyNote": "Vyplň jen to, co chceš. Zdravotní údaje sem psát nemusíš; když je napíšeš, použijí se jen pro tvůj plán a kdykoliv je můžeš smazat. Profil je uložený šifrovaně. K AI odchází jen u cílů se zaškrtnutým „Použít profil“ a u návrhů odměn, a tam jen to, co tě baví a co ti nesedí.",
+      "sections": {
+        "about": {
+          "label": "Kdo jsem a jak žiju",
+          "hint": "Práce, rodina, s kým a kde bydlíš, co tě teď nejvíc zaměstnává.",
+          "placeholder": "Například: pracuju na směny ve skladu, mám dvě děti ve školním věku, bydlíme na vesnici bez auta."
+        },
+        "day": {
+          "label": "Můj běžný den",
+          "hint": "Kdy vstáváš, kdy máš volno a energii a kdy už nic nezvládáš. Je víkend jiný?",
+          "placeholder": "Například: vstávám v šest, do tří práce, odpoledne děti, po osmé mám hodinu pro sebe. O víkendu volněji."
+        },
+        "likes": {
+          "label": "Co mě baví a těší",
+          "hint": "Činnosti, místa, věci. Podle toho se navrhují i odměny za milníky.",
+          "placeholder": "Například: běh v lese, deskovky s kamarády, vinyly, dobrá kávová zrna, celý den bez plánu, jízda na koni"
+        },
+        "dislikes": {
+          "label": "Co mi nesedí",
+          "hint": "Čemu se vyhýbáš, co tě vyčerpává a do čeho se nechceš nutit. Promítne se to i do odměn.",
+          "placeholder": "Například: sladké, sezení v hospodě, cokoliv s davem lidí, nakupování oblečení"
+        },
+        "values": {
+          "label": "Co je pro mě důležité",
+          "hint": "Na čem ti záleží víc než na pohodlí. Čemu nechceš ubrat čas, ani kvůli cíli.",
+          "placeholder": "Například: večery patří rodině, nechci utrácet za kurzy, chci co nejvíc času venku."
+        },
+        "other": {
+          "label": "Cokoli dalšího",
+          "hint": "Co by plán měl vědět a jinam se to nevešlo. Třeba rozpočet, jazyk nebo to, jak se ti nejlíp učí.",
+          "placeholder": "Například: na koníčky mám tak 500 Kč měsíčně a líp se mi učí z videí než z knížek."
+        }
+      },
+      "counter": "{length} / {max}",
+      "save": "Uložit profil",
+      "saving": "Ukládám…",
+      "saved": "Uloženo.",
+      "failed": "Profil se nepodařilo uložit. Zkus to prosím znovu.",
+      "backToGoal": "Zpět k zakládání cíle",
+      "backToSettings": "Zpět do nastavení",
+      "usageNote": "Změna profilu platí pro části plánu, které se teprve budou psát. Co už je napsané, se kvůli tomu nepřepisuje."
     }
   },
   "withdrawal": {

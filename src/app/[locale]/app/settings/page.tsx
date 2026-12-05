@@ -46,8 +46,6 @@ export default async function SettingsPage({
       restFrequency: true,
       motivationPlacement: true,
       timezone: true,
-      rewardLikes: true,
-      rewardDislikes: true,
       notifyMode: true,
       notifyTime: true,
       notifyEvening: true,

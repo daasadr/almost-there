@@ -13,6 +13,7 @@ import { PaceCheck } from "@/components/plan/PaceCheck";
 import { PlanTree } from "@/components/plan/PlanTree";
 import { PlanTrigger } from "@/components/plan/PlanTrigger";
 import { SteerGoal } from "@/components/plan/SteerGoal";
+import { GoalProfileToggle } from "@/components/plan/GoalProfileToggle";
 import { getAccess } from "@/lib/billing/access";
 import { getGoalDetail } from "@/lib/goals/queries";
 import { getPaceStatus } from "@/lib/goals/pace";
@@ -224,6 +225,15 @@ export default async function GoalPage({
           pendingTasks={finish.pending}
         />
       </div>
+
+      {/* Profil „O mně" jde zapnout i vypnout i po založení. Nic se tím
+          nepřepisuje — platí to pro části plánu, které se teprve napíšou.
+          U dotaženého cíle se už nic nepíše, tak tam přepínač nemá co dělat. */}
+      {goal.status !== "COMPLETED" && (
+        <div className="mt-6">
+          <GoalProfileToggle goalId={goal.id} initial={goal.useProfile} />
+        </div>
+      )}
 
       {/*
         Naplánovat znovu jinak.

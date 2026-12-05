@@ -652,7 +652,12 @@
       "discardConfirm": "Really discard what you have written?",
       "replaceLabel": "Delete the original goal “{goal}” once the new plan exists",
       "replaceClean": "Nothing on it is ticked off, so nothing is lost.",
-      "replaceHasHistory": "{count, plural, one {Careful: it has # ticked task} other {Careful: it has # ticked tasks}} and deleting loses them."
+      "replaceHasHistory": "{count, plural, one {Careful: it has # ticked task} other {Careful: it has # ticked tasks}} and deleting loses them.",
+      "useProfileLabel": "Use my About me profile",
+      "useProfileHint": "The plan will fit what your profile says: your ordinary day, what you enjoy and what matters to you.",
+      "useProfileEdit": "Edit profile",
+      "noProfile": "Want a plan that fits you without describing yourself here? Fill in your About me profile once and you can switch it on here.",
+      "noProfileLink": "Fill in profile"
     },
     "detail": {
       "back": "Back to overview",
@@ -682,7 +687,11 @@
       "deleting": "Deleting…",
       "aiDisclaimer": "This plan was written by a language model from what you entered. It is not professional advice — not medical, legal or financial. For anything touching health, exercise or diet: if you have any doubt, any symptoms, or you take medication, talk it through with your doctor before you start.",
       "redoLead": "Is the brief itself wrong — too little time, a vague starting point?",
-      "redoCta": "Plan again from the filled-in form"
+      "redoCta": "Plan again from the filled-in form",
+      "useProfileLabel": "Follow my About me profile",
+      "useProfileHint": "Applies to the parts of the plan still to be written. What is already written stays.",
+      "useProfileEdit": "Edit profile",
+      "useProfileFailed": "That could not be saved. Please try again."
     },
     "errors": {
       "goalRequired": "Write down what you want to reach.",
@@ -785,19 +794,16 @@
       "failed": "Saving failed. Please try again.",
       "appliesNote": "Changes apply from the next breakdown — each further week of your running goals gets laid out with the new values. Days already written stay as they are.",
       "backToGoal": "Back to creating your goal",
-      "rewardsTitle": "Milestone rewards",
-      "rewardsHint": "We use this to come up with the reward you give yourself for a finished stage. Without it you get the average — a long bath and an evening with a book, for everyone. Leaving it empty is fine, just expect us to miss.",
-      "likesLabel": "What you enjoy",
-      "likesPlaceholder": "For example: running in the woods, board games with friends, vinyl records, good coffee beans, a whole day with no plan, riding",
-      "dislikesLabel": "What does nothing for you",
-      "dislikesPlaceholder": "For example: sweets, sitting in a pub, anything with crowds, shopping for clothes",
       "motivationLabel": "Thought for the day",
       "motivationHint": "A short text you can also have read aloud. Below the task list it keeps the way to ticking off short; above it, it is the first thing you see in the morning.",
       "motivation": {
         "BELOW": "Below the task list",
         "ABOVE": "Above the task list",
         "OFF": "Do not show"
-      }
+      },
+      "profileTitle": "About me",
+      "profileHint": "How you live, what you enjoy and what matters to you. Milestone rewards are suggested from it, and so is the whole plan for goals where you tick it.",
+      "profileLink": "Fill in your profile →"
     },
     "status": {
       "readyTitle": "Is it done?",
@@ -1084,6 +1090,51 @@
       "doneEyebrow": "And now the reward",
       "doneNoReward": "There is no reward waiting for this goal. You can still set one — and now is exactly the moment for it.",
       "failed": "That did not work. Please try again."
+    },
+    "profile": {
+      "title": "About me",
+      "subtitle": "Write what the plan should know about you. Once is enough; for each goal you then choose whether it should follow this.",
+      "privacyNote": "Fill in only what you want. You do not need to write health details here; if you do, they are used only for your plan and you can delete them at any time. The profile is stored encrypted. It goes to the AI only for goals where “Use profile” is ticked, and for reward suggestions, which only see what you enjoy and what does not suit you.",
+      "sections": {
+        "about": {
+          "label": "Who I am and how I live",
+          "hint": "Work, family, who you live with and where, what takes up most of your time right now.",
+          "placeholder": "For example: I work shifts in a warehouse, have two school-age kids, and we live in a village without a car."
+        },
+        "day": {
+          "label": "My ordinary day",
+          "hint": "When you get up, when you have free time and energy, and when you are done for the day. Are weekends different?",
+          "placeholder": "For example: up at six, work until three, kids in the afternoon, an hour to myself after eight. Weekends are looser."
+        },
+        "likes": {
+          "label": "What I enjoy",
+          "hint": "Activities, places, things. Milestone rewards are suggested from this too.",
+          "placeholder": "For example: running in the woods, board games with friends, vinyl records, good coffee beans, a whole day with no plan, riding"
+        },
+        "dislikes": {
+          "label": "What does not suit me",
+          "hint": "What you avoid, what drains you and what you do not want to force yourself into. Rewards take this into account as well.",
+          "placeholder": "For example: sweets, sitting in a pub, anything with crowds, shopping for clothes"
+        },
+        "values": {
+          "label": "What matters to me",
+          "hint": "What you care about more than comfort. What you do not want to take time from, not even for a goal.",
+          "placeholder": "For example: evenings belong to my family, I do not want to spend money on courses, I want as much time outdoors as I can get."
+        },
+        "other": {
+          "label": "Anything else",
+          "hint": "What the plan should know that did not fit anywhere else. A budget, a language, or how you learn best, for example.",
+          "placeholder": "For example: I have about 20 euros a month for hobbies, and I learn better from videos than from books."
+        }
+      },
+      "counter": "{length} / {max}",
+      "save": "Save profile",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "failed": "The profile could not be saved. Please try again.",
+      "backToGoal": "Back to your new goal",
+      "backToSettings": "Back to settings",
+      "usageNote": "Changes apply to the parts of a plan that are still to be written. What is already written stays as it is."
     }
   },
   "withdrawal": {

@@ -43,6 +43,8 @@ const bodySchema = z.object({
    * o založení cíle by bylo horší než plán bez odborného pokynu.
    */
   templateId: z.string().max(60).optional(),
+  /** Řídit plán profilem „O mně". Bez výslovného `true` ne. */
+  useProfile: z.boolean().optional(),
   /**
    * Cíl, který tenhle nahrazuje a který se má po úspěchu smazat.
    *
@@ -130,6 +132,7 @@ export async function POST(request: Request) {
       color: isGoalColor(parsed.data.color) ? parsed.data.color : undefined,
       continuesFromId: predecessor?.id,
       templateId: templateById(parsed.data.templateId ?? "")?.id,
+      useProfile: parsed.data.useProfile === true,
     });
 
     /*

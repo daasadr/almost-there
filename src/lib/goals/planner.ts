@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "@/lib/db";
+import { PROFILE_SELECT, profileFromRow, type Profile } from "@/lib/profile/fields";
 import { templateById } from "@/content/templates";
 import { decomposeGoal, planUnit } from "@/lib/ai/decompose";
 import { expandIntoBlocks, expandIntoDays, type GoalContext } from "@/lib/ai/expand";
@@ -39,6 +40,8 @@ type UserPrefs = {
   dailyCapacityMinutes: number;
   restFrequency: string;
   reflectionMinutesDay: number;
+  /** Profil „O mně"; použije se jen u cíle s `useProfile`. */
+  profile?: Profile;
 };
 
 /** Slovní popis pro prompt. Model rozumí líp větě než enumu. */
@@ -120,6 +123,7 @@ function goalContext(
     restatement: string | null;
     finalChallenge: string | null;
     locale: string;
+    useProfile: boolean;
   },
   minutesForThisGoal: number,
   /** Dosažené milníky — ať se hotové nenaplánuje znovu jako denní úkol. */
@@ -136,6 +140,9 @@ function goalContext(
     restFrequency: REST_WORDS[user.restFrequency] ?? REST_WORDS.ONE_DAY_PER_WEEK,
     reflectionMinutesPerDay: user.reflectionMinutesDay,
     achieved,
+    // Živý profil, ne snímek z doby založení: kdo si upraví běžný den,
+    // má ho mít i v týdnech, které se teprve rozepíšou.
+    profile: goal.useProfile && user.profile ? user.profile : null,
   };
 }
 
@@ -154,6 +161,7 @@ export async function createGoalWithPlan({
   color = "lime",
   continuesFromId,
   templateId,
+  useProfile = false,
 }: {
   userId: string;
   title: string;
@@ -185,10 +193,13 @@ export async function createGoalWithPlan({
   importance?: number;
   /** Barva z palety, kterou je cíl označený napříč aplikací. */
   color?: string;
+  /** Řídit plán profilem „O mně". Výchozí ne — viz `Goal.useProfile`. */
+  useProfile?: boolean;
 }): Promise<string> {
   const user = await db.user.findUniqueOrThrow({
     where: { id: userId },
     select: {
+      ...PROFILE_SELECT,
       id: true,
       locale: true,
       timezone: true,
@@ -255,6 +266,9 @@ export async function createGoalWithPlan({
     // podle názvu cíle a všechno ostatní si domýšlí.
     context: description,
     startingPoint,
+    // Profil jen na výslovné přání u tohohle cíle. Načtený je vždy,
+    // protože je to jeden dotaz tak jako tak; ven jde až tady.
+    profile: useProfile ? profileFromRow(user) : null,
     targetDate,
     locale,
     today,
@@ -301,6 +315,7 @@ export async function createGoalWithPlan({
       title,
       description: description || null,
       startingPoint: startingPoint || null,
+      useProfile,
       targetDate: parseIsoDate(targetDate),
       locale,
       color,
@@ -426,8 +441,10 @@ export async function ensureCurrentPlan(
       finalChallenge: true,
       locale: true,
       status: true,
+      useProfile: true,
       user: {
         select: {
+          ...PROFILE_SELECT,
           id: true,
           locale: true,
           timezone: true,
@@ -460,7 +477,7 @@ export async function ensureCurrentPlan(
   });
 
   const context = goalContext(
-    goal.user,
+    { ...goal.user, profile: profileFromRow(goal.user) },
     goal,
     budget.mine,
     achieved.map((milestone) => milestone.timeBlock?.summary ?? milestone.title),

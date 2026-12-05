@@ -48,6 +48,7 @@ export function GoalForm({
   prefill,
   template,
   replaces,
+  hasProfile = false,
 }: {
   /**
    * Šablona, ze které se cíl zakládá.
@@ -108,6 +109,8 @@ export function GoalForm({
   };
   /** Barva → název cíle, který ji už používá. */
   usedColors?: Record<string, string>;
+  /** Má uživatel vyplněný profil „O mně"? Jinak není co zaškrtnout. */
+  hasProfile?: boolean;
 }) {
   const t = useTranslations("plan.form");
   const tError = useTranslations("plan.errors");
@@ -128,6 +131,13 @@ export function GoalForm({
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [targetDate, setTargetDate] = useState(defaultTargetDate());
   const [importance, setImportance] = useState(3);
+  /*
+   * Použít profil „O mně"? Vždycky začíná nezaškrtnuté a do konceptu se
+   * neukládá: jde o osobní údaje a k modelu mají odejít jen tam, kde si
+   * to člověk u tohohle cíle výslovně řekl. Obnovený koncept by volbu
+   * z minula tiše přenesl.
+   */
+  const [useProfile, setUseProfile] = useState(false);
   const [color, setColor] = useState<GoalColor>("lime");
   /**
    * Obrázky vybrané ještě před založením cíle.
@@ -324,6 +334,7 @@ export function GoalForm({
           targetDate,
           importance,
           color,
+          useProfile: hasProfile && useProfile,
           // Plán bude v jazyce, ve kterém uživatel aplikaci právě používá.
           locale,
         }),
@@ -522,6 +533,47 @@ export function GoalForm({
         </p>
       </div>
       )}
+
+      {/*
+        Profil „O mně" hned pod tím, co člověk píše o cíli — je to totéž,
+        jen napsané jednou provždy. Kdyby stál dole mezi předvolbami,
+        přehlédl by se, a celá věc je o tom, aby se nemuselo psát znovu.
+      */}
+      <div className="mt-6 rounded-xl border border-edge bg-surface p-4">
+        {hasProfile ? (
+          <label className="flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              checked={useProfile}
+              onChange={(event) => setUseProfile(event.target.checked)}
+              disabled={pending}
+              className="mt-1 size-4 shrink-0 accent-[var(--color-lime-soft)]"
+            />
+            <span className="text-sm leading-relaxed">
+              <span className="font-medium">{t("useProfileLabel")}</span>
+              <span className="mt-1 block text-[var(--color-paper-dim)]">
+                {t("useProfileHint")}{" "}
+                <Link
+                  href={`/${locale}/app/profile?from=new-goal`}
+                  className="text-[var(--color-lime-soft)] underline-offset-4 hover:underline"
+                >
+                  {t("useProfileEdit")}
+                </Link>
+              </span>
+            </span>
+          </label>
+        ) : (
+          <p className="text-sm leading-relaxed text-[var(--color-paper-dim)]">
+            {t("noProfile")}{" "}
+            <Link
+              href={`/${locale}/app/profile?from=new-goal`}
+              className="font-medium text-[var(--color-lime-soft)] underline-offset-4 hover:underline"
+            >
+              {t("noProfileLink")}
+            </Link>
+          </p>
+        )}
+      </div>
 
       <div className="mt-6">
         <label htmlFor="goal-date" className="block text-sm font-medium">

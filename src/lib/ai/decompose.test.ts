@@ -265,3 +265,30 @@ describe("zadání pro týdny a dny", () => {
     expect(goalLines(goal).join(" ")).not.toContain("Already reached");
   });
 });
+
+describe("profil v zadání", () => {
+  const PROFILE = { day: "Pracuju na směny, volno mám dopoledne.", likes: "Les." };
+
+  it("bez profilu v zadání nic z něj není", () => {
+    expect(prompt()).not.toContain("About this person");
+  });
+
+  it("s profilem vypíše vyplněné oddíly", () => {
+    const text = prompt({ profile: PROFILE });
+    expect(text).toContain("Pracuju na směny, volno mám dopoledne.");
+    expect(text).toContain("Les.");
+  });
+
+  it("dá profil až za výchozí bod", () => {
+    // Výchozí bod mluví o tomhle cíli, profil o životě obecně — a co
+    // model čte dřív, tomu dává větší váhu.
+    const text = prompt({ profile: PROFILE });
+    expect(text.indexOf("About this person")).toBeGreaterThan(
+      text.indexOf(BASE.startingPoint!),
+    );
+  });
+
+  it("platí i při přeplánování", () => {
+    expect(prompt({ profile: PROFILE, replan: REPLAN })).toContain("Les.");
+  });
+});

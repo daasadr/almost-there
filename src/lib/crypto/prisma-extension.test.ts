@@ -50,6 +50,34 @@ describe("encryptWritePayload", () => {
     expect(await isEncrypted(result.walk.create.answersJson)).toBe(true);
   });
 
+  it("zašifruje všech šest oddílů profilu", async () => {
+    // Profil smí obsahovat i zdraví. Zapomenutý oddíl by v databázi
+    // ležel čitelně a nikdo by si toho nevšiml.
+    const encrypt = await walker();
+    const profile = {
+      profileAbout: "Dvě děti, práce na směny.",
+      profileDay: "Vstávám v pět, odpoledne volno.",
+      profileLikes: "Les, keramika.",
+      profileDislikes: "Hluk, běhání.",
+      profileValues: "Rodina na prvním místě.",
+      profileOther: "Bolí mě koleno.",
+    };
+    const result = encrypt(profile) as Record<string, unknown>;
+
+    for (const field of Object.keys(profile)) {
+      expect(await isEncrypted(result[field]), field).toBe(true);
+    }
+  });
+
+  it("nezná už pole pro odměny pod starým jménem", async () => {
+    // Sloupce se přejmenovaly. Kdyby staré jméno zůstalo v seznamu,
+    // nic by se nerozbilo — ale nové by v něm mohlo chybět a test výš
+    // by to chytil. Tohle hlídá, že přejmenování proběhlo celé.
+    const encrypt = await walker();
+    const result = encrypt({ rewardLikes: "x" }) as Record<string, unknown>;
+    expect(result.rewardLikes).toBe("x");
+  });
+
   it("obyčejná pole nechá být", async () => {
     const encrypt = await walker();
     const result = encrypt({ stationId: "cards", position: 3 }) as Record<

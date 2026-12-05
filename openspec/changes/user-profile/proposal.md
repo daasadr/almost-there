@@ -29,9 +29,11 @@ plán podle toho popisu řídit.
   těší / co mě netěší" v nastavení se slučují s odpovídajícími oddíly
   profilu; nebudou dvě místa na totéž. Odměny na zaškrtávátku nezávisí —
   dřív se těmi poli řídily bez ptaní a tak to zůstane.
-- **Zdraví smí do profilu, s upozorněním.** U profilu stojí věta, že sem
-  jde napsat i zdravotní omezení, není to nutné a ukládá se šifrovaně.
-  Zásady ochrany osobních údajů dostanou odstavec o profilu.
+- **Zdraví do profilu smí, ale profil k němu nevybízí.** U profilu stojí
+  věta, že zdravotní údaje sem psát není nutné, a když je člověk napíše,
+  použijí se jen pro jeho plán. Zásady ochrany osobních údajů dostanou
+  odstavec o profilu a doplnění o tom, jak se zachází se zdravotními
+  údaji, které tam člověk napíše sám.
 
 ## Non-goals
 

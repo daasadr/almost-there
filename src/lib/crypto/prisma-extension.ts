@@ -38,9 +38,16 @@ const ENCRYPTED_FIELDS = new Set([
   "feasibilityNote",
   "completionNote",
   "rewardText",
-  // Co má uživatel rád a co ne — osobní údaj jako obsah cílů.
-  "rewardLikes",
-  "rewardDislikes",
+  // Profil „O mně". Jak člověk žije, co ho baví a co je pro něj
+  // důležité — a smí tam být i zdraví. Oddíly „baví" a „nesedí" jsou
+  // dřívější pole pro odměny, přejmenovaná i s obsahem: kdyby tu
+  // nebyla ve stejném nasazení jako migrace, ukázala by se jejich šifra.
+  "profileAbout",
+  "profileDay",
+  "profileLikes",
+  "profileDislikes",
+  "profileValues",
+  "profileOther",
   // Proč úkol nešlo splnit — uživatel to píše vlastními slovy.
   "deferReason",
   // Hlášení od uživatele. „Nejde mi uložit cíl o odvykání" je hlášení

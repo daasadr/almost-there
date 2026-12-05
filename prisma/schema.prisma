@@ -142,16 +142,26 @@ model User {
   /// Myšlenka na den je doprovod, ne program.
   motivationPlacement MotivationPlacement @default(BELOW)
 
-  /// Co má uživatel rád a co mu nic neříká.
+  /// Profil „O mně" — co má model vědět o člověku, když mu plánuje.
   ///
-  /// Vstupuje do návrhů odměn za milníky. Bez toho model hádá z ničeho
-  /// a vychází z toho průměr — dlouhá koupel a večer s knihou pro
-  /// každého. Odměna, kterou si člověk nepřeje, nemotivuje.
+  /// Šest oddílů, všechny nepovinné. Do plánu jde profil jen u cíle
+  /// s `useProfile`; odměny za milníky se řídí oddíly „baví" a „nesedí"
+  /// vždy, protože dřív na ně existovala samostatná pole bez ptaní.
   ///
   /// Volný text schválně: výběr z nabídky by lidi natlačil do škatulek,
-  /// které jsme vymysleli my. Obojí je šifrované jako obsah cílů.
-  rewardLikes    String?
-  rewardDislikes String?
+  /// které jsme vymysleli my. Všechno je šifrované jako obsah cílů.
+  /// Kdo jsem a jak žiju.
+  profileAbout    String?
+  /// Jak vypadá můj běžný den.
+  profileDay      String?
+  /// Co mě baví a těší. Dřív `rewardLikes` — přejmenováno i s obsahem.
+  profileLikes    String?
+  /// Co mi nesedí. Dřív `rewardDislikes`.
+  profileDislikes String?
+  /// Co je pro mě důležité.
+  profileValues   String?
+  /// Cokoli dalšího, co má plán vědět.
+  profileOther    String?
 
   /// Od kdy jsou přihlášení platná.
   ///
@@ -342,6 +352,13 @@ model Goal {
   /// začátečníka i pro toho, kdo má půlku cesty za sebou, a lidi to
   /// sami od sebe napsat nenapadne.
   startingPoint String?
+
+  /// Řídí se plán profilem „O mně"?
+  ///
+  /// Výchozí ne, i u všech cílů z doby před profilem: jde o osobní údaje
+  /// a k modelu odcházejí jen na výslovné přání. Profil se čte živý při
+  /// každém psaní plánu, takže tady stačí přepínač, ne kopie textu.
+  useProfile Boolean @default(false)
 
   /// Váha pro harmonizaci více cílů — kolik z denní kapacity smí cíl brát.
   priorityWeight Int @default(50)

@@ -10,6 +10,8 @@ import {
 } from "./schemas";
 import { localeAiNames, type Locale } from "@/i18n/routing";
 import { env } from "@/lib/env";
+import { type Profile } from "@/lib/profile/fields";
+import { profileLines } from "@/lib/profile/prompt";
 import { daysInclusive, toIsoDate, type DateRange, type Unit } from "@/lib/plan/calendar";
 
 /**
@@ -50,6 +52,14 @@ export type GoalContext = {
    * řádků za to, že se nenaplánuje práce, která je za námi.
    */
   achieved?: string[];
+  /**
+   * Profil „O mně", jen u cíle s `useProfile`.
+   *
+   * Rozepisování dnů je nejčastější volání v provozu a právě tady se
+   * profil nejvíc hodí: běžný den a to, co člověka baví, rozhodují
+   * o konkrétních úkolech, ne o milnících.
+   */
+  profile?: Profile | null;
 };
 
 export type ParentBlock = {
@@ -134,6 +144,10 @@ export function goalLines(goal: GoalContext): string[] {
     lines.push(
       `Reflection: ${goal.reflectionMinutesPerDay} minutes per day, to be built in as its own task`,
     );
+  }
+  const profile = profileLines(goal.profile);
+  if (profile.length) {
+    lines.push("", ...profile);
   }
   return lines;
 }

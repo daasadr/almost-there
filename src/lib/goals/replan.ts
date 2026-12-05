@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "@/lib/db";
+import { PROFILE_SELECT, profileFromRow } from "@/lib/profile/fields";
 import { templateById } from "@/content/templates";
 import { decomposeGoal, planUnit } from "@/lib/ai/decompose";
 import { AiFormatError } from "@/lib/ai/call";
@@ -143,11 +144,13 @@ export async function replanGoal({
       locale: true,
       restatement: true,
       templateId: true,
+      useProfile: true,
       // Odkdy se na cíli pracuje. Dává věk výchozímu bodu, který se
       // jinak čte, jako by platil dnes.
       createdAt: true,
       user: {
         select: {
+          ...PROFILE_SELECT,
           timezone: true,
           dailyCapacityMinutes: true,
           restFrequency: true,
@@ -387,6 +390,9 @@ export async function replanGoal({
       // Bez těchhle dvou by přeplánovaný cíl vyšel obecnější než původní.
       context: goal.description ?? undefined,
       startingPoint: goal.startingPoint ?? undefined,
+      // Bez profilu by přeplánovaný cíl zapomněl, pro koho se píše —
+      // a vyšel by obecnější než ten, který nahrazuje.
+      profile: goal.useProfile ? profileFromRow(goal.user) : null,
       targetDate: toIsoDate(newTargetDate),
       locale: asLocale(goal.locale),
       today: todayStr,

@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { db } from "@/lib/db";
+import { profileLines } from "@/lib/profile/prompt";
 import { callStructured } from "@/lib/ai/call";
 import { recordUsage } from "@/lib/ai/usage";
 import { env } from "@/lib/env";
@@ -220,7 +221,7 @@ export async function suggestRewards(
       finalRewardText: true,
       // Co má uživatel rád. Bez toho model hádá z ničeho a vychází
       // z toho průměr, který nikoho neosloví.
-      user: { select: { rewardLikes: true, rewardDislikes: true } },
+      user: { select: { profileLikes: true, profileDislikes: true } },
     },
   });
 
@@ -261,14 +262,19 @@ export async function suggestRewards(
   const lines = [
     `Goal: ${goal.title}`,
     `Write in: ${localeAiNames[language]}`,
-    // Vlastní řádky jen když má uživatel co říct. Prázdné „Likes:“ by
-    // model četl jako „nemá rád nic“ a odměny by z toho vyšly opatrné.
-    ...(goal.user.rewardLikes
-      ? [`This person enjoys: ${goal.user.rewardLikes}`]
-      : []),
-    ...(goal.user.rewardDislikes
-      ? [`This person does not enjoy: ${goal.user.rewardDislikes}`]
-      : []),
+    /*
+     * Z profilu jen „baví" a „nesedí", a to vždy — bez ohledu na volbu
+     * u cíle. Dřív na to byla samostatná pole, kterými se odměny řídily
+     * bez ptaní, a profil je převzal i s tímhle chováním. Zbytek života
+     * k odměně nepatří a platilo by se za něj zbytečně.
+     *
+     * Prázdné oddíly se vynechají: „Likes:“ bez obsahu by model četl
+     * jako „nemá rád nic“ a odměny by z toho vyšly opatrné.
+     */
+    ...profileLines(
+      { likes: goal.user.profileLikes, dislikes: goal.user.profileDislikes },
+      { only: ["likes", "dislikes"] },
+    ),
   ];
 
   if (pending.length) {

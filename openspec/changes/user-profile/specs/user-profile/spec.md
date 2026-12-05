@@ -57,10 +57,13 @@ NESMÍ odcházet do logů ani do záznamů o útratě za model.
 
 ### Requirement: Upozornění u zdraví
 
-U profilu SHALL stát věta, že do profilu lze napsat i zdravotní omezení,
-že to není nutné a že se profil ukládá šifrovaně. Zásady ochrany osobních
-údajů SHALL popisovat, co profil obsahuje, k čemu slouží, kdy odchází
-k modelu a jak ho smazat.
+Profil NESMÍ ke zdravotním údajům vybízet — žádná nápověda ani příklad
+je nezmiňuje. U profilu SHALL stát věta, že zdravotní údaje sem psát
+není nutné, a když je člověk napíše, použijí se jen pro jeho plán a lze
+je kdykoliv smazat; a že se profil ukládá šifrovaně. Zásady ochrany
+osobních údajů SHALL popisovat, co profil obsahuje, k čemu slouží, kdy
+odchází k modelu a jak ho smazat, a na jakém základě se zpracují
+zdravotní údaje, které do něj člověk sám napíše.
 
 #### Scenario: Zásady soukromí
 
