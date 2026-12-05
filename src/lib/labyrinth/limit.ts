@@ -1,5 +1,6 @@
 import "server-only";
 import { db } from "@/lib/db";
+import { getBudget } from "@/lib/ai/usage";
 import { consumeRateLimit, hashIp, peekRateLimit } from "@/lib/rate-limit";
 
 /**
@@ -38,7 +39,7 @@ import { consumeRateLimit, hashIp, peekRateLimit } from "@/lib/rate-limit";
  * Volání, které spadne (výpadek, došlé kredity), nic nestojí a nesmí
  * nic ubrat. Jinak by „Zkusit znovu" po výpadku narazilo na strop.
  * Přihlášenému se značka zapisuje až po úspěchu (`markAiUsed`),
- * nepřihlášenému stejně (`markAnonymousCall`).
+ * do denního stropu volání obojím (`markCall`).
  */
 
 /** Kolik hledání s modelem měsíčně pro přihlášené. */
@@ -46,6 +47,16 @@ export const WALKS_PER_MONTH = 3;
 
 /** Kolik volání modelu za den pro nepřihlášené — jedno celé hledání. */
 export const CALLS_PER_DAY_ANONYMOUS = 3;
+
+/**
+ * Kolik volání modelu za den pro přihlášené.
+ *
+ * Strop na průchody sám nestačí: průchod, který už model použil, se
+ * znovu nepočítá, takže v něm šlo volat donekonečna — stačilo posílat
+ * stejné `walkId`. Dvanáct je několik hledání i s opakováním po
+ * výpadku; víc za den nikdo, kdo labyrint opravdu prochází, nepotřebuje.
+ */
+export const CALLS_PER_DAY_SIGNED_IN = 12;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export type LimitVerdict = {
@@ -80,6 +91,18 @@ export async function checkWalkLimit({
   now?: Date;
 }): Promise<LimitVerdict> {
   if (userId) {
+    // Labyrint platí ze stejné měsíční útraty jako plán. Dřív ji
+    // nehlídal a byl to jediný přístup k modelu bez stropu v korunách.
+    const budget = await getBudget(userId);
+    if (budget.exhausted) {
+      return { allowed: false, resetAt: startOfNextMonth(now) };
+    }
+
+    const daily = peekRateLimit(callKey(userId, null), CALLS_PER_DAY_SIGNED_IN);
+    if (!daily.allowed) {
+      return { allowed: false, resetAt: new Date(daily.resetAt) };
+    }
+
     if (walkId) {
       const current = await db.labyrinthWalk.findFirst({
         where: { id: walkId, userId, aiUsedAt: { not: null } },
@@ -99,7 +122,7 @@ export async function checkWalkLimit({
     };
   }
 
-  const result = peekRateLimit(anonymousKey(ip), CALLS_PER_DAY_ANONYMOUS);
+  const result = peekRateLimit(callKey(null, ip), CALLS_PER_DAY_ANONYMOUS);
 
   return {
     allowed: result.allowed,
@@ -107,13 +130,21 @@ export async function checkWalkLimit({
   };
 }
 
-function anonymousKey(ip: string | null | undefined): string {
-  return `labyrinth:${hashIp(ip ?? "unknown")}`;
+function callKey(userId: string | null | undefined, ip: string | null | undefined): string {
+  return userId
+    ? `labyrinth-user:${userId}`
+    : `labyrinth:${hashIp(ip ?? "unknown")}`;
 }
 
-/** Započítá nepřihlášenému volání, které model obsloužil. */
-export function markAnonymousCall(ip: string | null | undefined): void {
-  consumeRateLimit(anonymousKey(ip), DAY_MS);
+/** Započítá volání, které model obsloužil, do denního stropu. */
+export function markCall({
+  userId,
+  ip,
+}: {
+  userId?: string | null;
+  ip?: string | null;
+}): void {
+  consumeRateLimit(callKey(userId, ip), DAY_MS);
 }
 
 /** Zapíše, že průchod sáhl na model. Podruhé už nic nemění. */

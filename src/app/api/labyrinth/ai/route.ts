@@ -13,7 +13,7 @@ import {
 import { recordUsage } from "@/lib/ai/usage";
 import { contentFor } from "@/lib/labyrinth/content";
 import { buildEvidence, hasEvidence } from "@/lib/labyrinth/evidence";
-import { checkWalkLimit, markAiUsed, markAnonymousCall } from "@/lib/labyrinth/limit";
+import { checkWalkLimit, markAiUsed, markCall } from "@/lib/labyrinth/limit";
 import { saveWalk } from "@/lib/labyrinth/server";
 import { walkSchema } from "@/lib/labyrinth/walk";
 
@@ -100,7 +100,7 @@ export async function POST(request: Request) {
     if (stage === "question") {
       const { data, usage } = await askSharpQuestion({ evidence, locale });
 
-      if (!user) markAnonymousCall(ip);
+      markCall({ userId: user?.id, ip });
       if (user && walkId) {
         await markAiUsed({ userId: user.id, walkId });
         await recordUsage({
@@ -131,7 +131,7 @@ export async function POST(request: Request) {
 
     // Započítá se i odpověď, ze které po očištění nic nezbude — model ji
     // obsloužil a zaplatila se.
-    if (!user) markAnonymousCall(ip);
+    markCall({ userId: user?.id, ip });
     if (user && walkId) {
       await markAiUsed({ userId: user.id, walkId });
       await recordUsage({

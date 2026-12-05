@@ -252,4 +252,19 @@ selhalo, a účtuje se počet tokenů se štítkem „labyrint — <fáze>".
 - **Ukládání průchodu nemá vlastní strop.** Přihlášený může psát do
   databáze tak rychle, jak stíhá klikat; klient zápisy zdržuje, ale
   nic to nevynucuje. Je to jeden řádek na účet, takže se tím nedá
-  narůst.
+  narůst. *Oprava 6. 12. 2026:* jeden řádek na účet to není — bez
+  platného `walkId` se založí nový. Peníze to nestojí, jen místo;
+  úkol `at-cv3`.
+
+### Kontrola 6. 12. 2026
+
+- **Labyrint neměl strop v korunách.** Přihlášeným se nehlídala
+  měsíční útrata za model (`assertWithinBudget`), kterou mají všechna
+  ostatní volání, a průchod, který už model použil, pouštěl další
+  volání bez omezení. Jedním průchodem šlo volat model donekonečna,
+  i bez předplatného. Opraveno: kontrola útraty a denní strop dvanácti
+  volání na účet (`lib/labyrinth/limit.ts`).
+- **Závislosti:** `npm update` a `npm audit fix` v mezích verzí.
+  Zbývající nálezy jsou jen v nástrojích, které neobsluhují požadavky
+  (`tar` v CLI Capacitoru, `effect` v konfiguraci Prisma); oprava by
+  znamenala Prismu 6.
