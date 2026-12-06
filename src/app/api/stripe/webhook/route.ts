@@ -197,6 +197,19 @@ export async function POST(request: Request) {
         break;
       }
 
+      /*
+       * Platba, která se potvrdí až později (převod, některé místní
+       * metody). Při `checkout.session.completed` je pak ještě
+       * `unpaid` a `markPdfPlanPaid` ji přeskočí — bez téhle větve by
+       * zákazník zaplatil a plán by nikdy nedostal. Ve Stripu musí být
+       * událost u webhooku zapnutá.
+       */
+      case "checkout.session.async_payment_succeeded": {
+        const session = event.data.object;
+        if (session.mode === "payment") await markPdfPlanPaid(session);
+        break;
+      }
+
       case "customer.subscription.created":
       case "customer.subscription.updated":
       case "customer.subscription.deleted": {

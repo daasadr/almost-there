@@ -47,7 +47,13 @@ přichází i u jednorázových plateb; kód se rozhoduje podle režimu
 relace (`payment` nebo `subscription`).
 
 Developers → Webhooks → zkontrolovat, že `checkout.session.completed`
-je mezi odebíranými událostmi. Pokud ano, hotovo.
+je mezi odebíranými událostmi.
+
+**Přidat `checkout.session.async_payment_succeeded`** (od 6. 12. 2026).
+U plateb, které se potvrdí až později, přijde `completed` ještě jako
+nezaplacené a plán se podle něj nevyrobí. Zaplaceno se zapíše až
+touhle druhou událostí — když ji webhook neodebírá, zákazník zaplatí
+a plán nikdy nedostane. U platby kartou se nic nemění.
 
 ## Ceny, jak jsou nastavené v kódu
 

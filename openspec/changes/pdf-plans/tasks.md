@@ -45,8 +45,9 @@
 
 ## 5. Dokončení
 
-- [ ] 5.1 Review bezpečnosti: cena a počet týdnů ze serveru,
+- [x] 5.1 Review bezpečnosti: cena a počet týdnů ze serveru,
       oprávnění u stažení, podvržený webhook, únik obsahu plánu.
+      *Provedeno 6. 12. 2026, nálezy v `design.md`.*
 - [ ] 5.2 Stránky pro časté situace kvůli vyhledávání (maturita,
       přijímačky, půlmaraton) + mapa stránek.
 - [ ] 5.3 Archivace změny.

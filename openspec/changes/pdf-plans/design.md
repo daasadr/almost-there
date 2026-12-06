@@ -91,3 +91,38 @@ změn neujde a statický snímek by lhal — tam patří předplatné.
 ## Odchylky
 
 - Ověřeno bez lokální databáze, jako u předchozích změn.
+
+## Review bezpečnosti
+
+Provedeno 6. 12. 2026 (úkol 5.1).
+
+V pořádku:
+
+- **Cena a počet týdnů** počítá server z termínu (`checkDraft`,
+  `priceFor`), z požadavku se bere jen datum. Částku do Stripu posílá
+  server, klient ji nemůže ovlivnit.
+- **Webhook** ověřuje podpis. `pdfPlanId` v metadatech pochází z relace,
+  kterou založil náš server, takže se mu dá věřit. Opakované doručení
+  nic nepřepíše díky podmínce na stav `AWAITING_PAYMENT`.
+- **Stažení, výroba a převod na cíl** mají vlastníka v podmínce dotazu;
+  cizí plán vrátí 404. Výroba ověřuje zaplacení, převod předplatné.
+- **Zakládání objednávek** má strop deset za hodinu na účet.
+
+Opraveno:
+
+- **Souběžná kola výroby.** Dvě záložky nebo skript pouštěly totéž kolo
+  souběžně a každé volání modelu se zaplatilo. Teď zámek v paměti
+  procesu na objednávku, druhý požadavek dostane 409 a klient počká.
+- **Odložené platby.** Webhook znal jen `checkout.session.completed`,
+  které u plateb potvrzených později přijde jako nezaplacené. Přidána
+  větev `checkout.session.async_payment_succeeded`; událost se musí
+  zapnout ve Stripu (`docs/stripe-pdf-plany.md`).
+
+Přijatá rizika:
+
+- **Kolo, které spadne, se dá zkoušet znovu bez omezení.** Každý pokus
+  stojí volání modelu. Objednávka je zaplacená a počet kol je omezený
+  délkou plánu, takže to nejde zneužít levně; opakování po výpadku je
+  přesně to, co má zákazník dostat.
+- **Název položky ve Stripu je vždy česky** („Plán na N týdnů v PDF“).
+  Není to bezpečnost, jen nedotažený překlad na účtence; úkol `at-25f`.

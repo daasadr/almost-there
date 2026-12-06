@@ -28,8 +28,15 @@ export async function POST(
   if (!result.ok) {
     // Cizí objednávka i neexistující dávají totéž: cizí se nemá
     // dozvědět, že existuje.
+    // `busy` je 409: klient na něj počká a zeptá se znovu, jako po výpadku.
     const status =
-      result.error === "notFound" ? 404 : result.error === "notPaid" ? 402 : 502;
+      result.error === "notFound"
+        ? 404
+        : result.error === "notPaid"
+          ? 402
+          : result.error === "busy"
+            ? 409
+            : 502;
     return NextResponse.json({ ok: false, error: result.error }, { status });
   }
 

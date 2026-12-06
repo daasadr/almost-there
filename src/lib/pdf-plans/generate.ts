@@ -48,7 +48,17 @@ import type { Locale } from "@/i18n/routing";
 
 export type RoundResult =
   | { ok: true; done: boolean; progress: { done: number; total: number } }
-  | { ok: false; error: "notFound" | "notPaid" | "aiFailed" };
+  | { ok: false; error: "notFound" | "notPaid" | "aiFailed" | "busy" };
+
+/**
+ * Objednávky, u kterých právě běží kolo.
+ *
+ * Kolo volá model a stojí peníze. Dvě záložky se stránkou plánu — nebo
+ * skript — by jinak pouštěly totéž kolo souběžně a každé by se
+ * zaplatilo, i když se uloží jen jedno. Stačí paměť procesu: běží jedna
+ * instance, a kdyby se restartovala, zámek zmizí s rozběhnutým kolem.
+ */
+const inFlight = new Set<string>();
 
 function asLocale(value: string): Locale {
   return (value === "cs" || value === "de" ? value : "en") as Locale;
@@ -77,6 +87,16 @@ export async function runRound(
   pdfPlanId: string,
   userId: string,
 ): Promise<RoundResult> {
+  if (inFlight.has(pdfPlanId)) return { ok: false, error: "busy" };
+  inFlight.add(pdfPlanId);
+  try {
+    return await round(pdfPlanId, userId);
+  } finally {
+    inFlight.delete(pdfPlanId);
+  }
+}
+
+async function round(pdfPlanId: string, userId: string): Promise<RoundResult> {
   const order = await db.pdfPlan.findFirst({
     where: { id: pdfPlanId, userId },
   });
