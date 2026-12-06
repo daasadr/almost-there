@@ -66,7 +66,7 @@ export function SiteHeader() {
   // Odkazy v hlavičce míří na kotvy úvodní stránky. V účtu a ve správě
   // žádné takové sekce nejsou, takže by to byla tři tlačítka, která nikam
   // nevedou — a uživatel netuší, jestli je rozbitá stránka, nebo on.
-  const isAppSection = ["/app", "/admin"].some(
+  const isAppSection = ["/app", "/administratorka"].some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
   const onLanding = pathname === "/";

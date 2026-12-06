@@ -38,7 +38,7 @@ import { usePathname } from "next/navigation";
  */
 
 /** Části aplikace, které se neměří. Bez jazykové předpony. */
-const PRIVATE = ["/app", "/admin"];
+const PRIVATE = ["/app", "/administratorka"];
 
 declare global {
   interface Window {

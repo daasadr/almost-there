@@ -228,7 +228,7 @@ export default async function AccountPage({
             sama — tohle je pohodlí, ne ochrana. */}
         {isAdminEmail(session.user.email) && (
           <Link
-            href={`/${locale}/admin`}
+            href={`/${locale}/administratorka`}
             className="text-sm text-[var(--color-paper-faint)] hover:text-[var(--color-paper)]"
           >
             Správa uživatelů

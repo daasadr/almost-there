@@ -134,7 +134,7 @@ async function notifyAdmins(
 
   const who = user ? maskEmail(user.email) : "neznámý účet";
   const where = context.path ?? "neznámá stránka";
-  const link = `${siteUrl()}/${context.locale}/admin#hlaseni`;
+  const link = `${siteUrl()}/${context.locale}/administratorka#hlaseni`;
 
   const text = [
     "Přišlo nové hlášení od uživatele.",

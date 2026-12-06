@@ -371,7 +371,7 @@ function PageLink({
 
   return (
     <Link
-      href={`/${locale}/admin?${query}`}
+      href={`/${locale}/administratorka?${query}`}
       className="text-[var(--color-paper-dim)] hover:text-[var(--color-paper)]"
     >
       {label}

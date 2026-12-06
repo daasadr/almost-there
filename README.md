@@ -276,6 +276,9 @@ docker compose restart app        # restart bez rebuildu
 docker compose exec db psql -U almostthere   # do databáze
 ```
 
+Víc příkazů — spotřeba AI podle účtů, cron, zálohy, stav předplatných —
+je v [docs/prikazy.md](docs/prikazy.md).
+
 ---
 
 ## Struktura projektu

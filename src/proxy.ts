@@ -31,11 +31,13 @@ const { auth } = NextAuth(authConfig);
 /**
  * Cesty (bez jazykového prefixu), které vyžadují přihlášení.
  *
- * `/admin` je tu jen kvůli tomu, aby nepřihlášený skončil na přihlášení
- * místo na chybové stránce. Že je někdo správce, se ověřuje až na serveru —
- * proxy má k dispozici jen podpis tokenu, ne databázi.
+ * Správa (`/administratorka`) tu schválně chybí. Přesměrování na
+ * přihlášení by cizímu člověku prozradilo, že na té adrese něco je;
+ * takhle dostane stejnou 404 jako u kterékoli neexistující stránky.
+ * Stránka si správce ověřuje sama a nesprávci vrací `notFound()`.
+ * Cena za to: do správy se chodí až po přihlášení.
  */
-const PROTECTED_PREFIXES = ["/app", "/admin"];
+const PROTECTED_PREFIXES = ["/app"];
 
 /** Cesty, které nemá smysl ukazovat přihlášenému uživateli. */
 const GUEST_ONLY = ["/login", "/register", "/forgot-password"];

@@ -49,8 +49,12 @@ const TRAINING_BOTS = [
  * `/api/` je rozhraní, ne stránky. Zbytek je za přihlášením a robot se
  * tam stejně nedostane — ale kdyby se adresa objevila v odkazu, nemá
  * důvod ji zkoušet.
+ *
+ * Správa tu schválně není. `robots.txt` si přečte kdokoli a seznam
+ * zakázaných cest je pro zvědavce rovnou mapa toho, co zkoušet. Před
+ * indexováním ji chrání `noindex` v metadatech stránky.
  */
-const PRIVATE = ["/api/", "/*/app", "/*/admin"];
+const PRIVATE = ["/api/", "/*/app"];
 
 export default function robots(): MetadataRoute.Robots {
   return {
