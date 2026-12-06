@@ -61,6 +61,7 @@ export default async function AdminPage({
       user: { select: { email: true } },
     },
   });
+  const openFeedback = feedback.filter((item) => item.status !== "DONE").length;
   const formatDate = new Intl.DateTimeFormat("cs", { dateStyle: "medium" });
   const formatDateTime = new Intl.DateTimeFormat("cs", {
     dateStyle: "short",
@@ -71,6 +72,20 @@ export default async function AdminPage({
     <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <h1 className="display text-3xl">Správa uživatelů</h1>
+        {/* Hlášení jsou až pod celou tabulkou uživatelů a e-mail o novém
+            hlášení vede sem — bez odkazu nahoře nebylo vidět, že tu jsou. */}
+        <a
+          href="#hlaseni"
+          className={`text-sm underline-offset-4 hover:underline ${
+            openFeedback > 0
+              ? "font-semibold text-[var(--color-lime-soft)]"
+              : "text-[var(--color-paper-faint)]"
+          }`}
+        >
+          {openFeedback > 0
+            ? `Hlášení od uživatelů: ${openFeedback} nevyřízených ↓`
+            : "Hlášení od uživatelů ↓"}
+        </a>
         <Link
           href={`/${locale}/app`}
           className="text-sm text-[var(--color-paper-faint)] hover:text-[var(--color-paper)]"
@@ -198,7 +213,7 @@ export default async function AdminPage({
 
       {/* Hlášení od uživatelů. Jediné místo, kde se text dá přečíst —
           e-mail jen oznamuje, že něco přišlo. */}
-      <section className="mt-14">
+      <section id="hlaseni" className="mt-14 scroll-mt-24">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-paper-faint)]">
           Hlášení od uživatelů
         </h2>
