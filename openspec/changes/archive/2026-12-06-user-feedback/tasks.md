@@ -36,4 +36,4 @@
       četnosti je v paměti procesu, takže při víc instancích aplikace by
       strop platil na každou zvlášť — stejně jako u ostatních koncových
       bodů, běžíme v jednom kontejneru.
-- [ ] 4.2 Archivace změny.
+- [x] 4.2 Archivace změny.
