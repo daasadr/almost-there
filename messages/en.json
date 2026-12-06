@@ -160,7 +160,7 @@
       "Milestones with your own or AI-suggested rewards"
     ],
     "limitsTitle": "What ten plans a month means",
-    "limitsBody": "A new plan counts when you create a goal. Everything after that — the breakdown into weeks and days, the daily tasks, replanning when your pace changes — does not count and is unlimited for a running goal. Ten new plans is room to try different wordings and deadlines; someone who sets a goal and works on it will not use half of it in a month. The app shows you how much is left.",
+    "limitsBody": "A new plan counts when you create a goal. Everything after that — the breakdown into weeks and days, the daily tasks, replanning when your pace changes — does not count and is unlimited for a running goal. Ten new plans is room to try different wordings and deadlines; someone who sets a goal and works on it will not use half of it in a month. The trial week allows two plans. The app shows you how much is left.",
     "oneOffTitle": "Not keen on a subscription?",
     "oneOffBody": "You can buy a finished plan once and print it — with checkboxes, on A4. It is a snapshot: nothing ticks itself off on your phone and nothing is recalculated when the path parts ways with reality. But you pay once.",
     "oneOffCta": "A plan as a PDF from $4.99"
@@ -355,6 +355,16 @@
       "button": "Open my account",
       "fallback": "If the button does not work, copy this address into your browser:",
       "footer": "This email is sent once, two days before the trial ends."
+    },
+    "retention": {
+      "subject": "Your AlmostThere goals will be deleted on {date}",
+      "heading": "Hello {name}, your goals will be deleted soon",
+      "body": "Your AlmostThere subscription has ended and, as our privacy policy says, goals are deleted after 90 days. On {date} all your goals will be deleted, together with their plans, tasks and images, and so will your “About me” profile.",
+      "keep": "Your account stays. Vision Board, the labyrinth and purchased PDF plans keep working.",
+      "renew": "If you want to keep your goals, just renew your subscription in your account before then. If you want to keep anything from your plans, save it beforehand — after the deletion it cannot be restored.",
+      "button": "Open my account",
+      "fallback": "If the button does not work, copy this address into your browser:",
+      "footer": "This email is sent once, two weeks before the deletion."
     }
   },
   "auth": {
@@ -509,9 +519,9 @@
     "freeGoalsReason": "Goals come with a subscription, which is why this is empty.",
     "freeNewGoalReason": "Creating a goal requires a subscription.",
     "trialCta": "Start the free week",
-    "trialNote": "Free until {date}. After that {amount} a month until you cancel — cancelling takes one click in your account, and a reminder arrives two days before.",
+    "trialNote": "Free until {date}. After that {amount} a month until you cancel — cancelling takes one click in your account, and a reminder arrives two days before. The trial allows two plans; the subscription, ten a month.",
     "trialTitle": "Trial period",
-    "trialBody": "Free until {date}. After that the subscription continues at {amount} a month. A reminder arrives two days before; you can cancel any time and keep the app until the trial ends."
+    "trialBody": "Free until {date}. After that the subscription continues at {amount} a month. A reminder arrives two days before; you can cancel any time and keep the app until the trial ends. The trial allows two plans; a paid subscription, ten a month."
   },
   "plan": {
     "nav": {
@@ -715,7 +725,8 @@
       "nameTooLong": "That name is too long. Cut it to a few words — details belong in the field below.",
       "deadlinePassed": "The deadline has already passed, so there is no catching up to it. Move the deadline instead — the plan will be recalculated from the pace you are actually keeping.",
       "aiRefused": "The model declined this brief. Try describing the goal differently.",
-      "replanTimedOut": "The connection dropped before the server answered. The replan is still running — refresh the page in a minute and the plan will be there. Do not start it again; it would be paid for twice."
+      "replanTimedOut": "The connection dropped before the server answered. The replan is still running — refresh the page in a minute and the plan will be there. Do not start it again; it would be paid for twice.",
+      "trialPlanLimitReached": "The trial allows two plans and they are used up. Running goals keep working. With a paid subscription it is ten new plans a month."
     },
     "budget": {
       "meter": "Monthly plan limit",
@@ -724,7 +735,12 @@
       "warningTitle": "You are close to this month's limit on new plans",
       "warningBody": "{percent}% used. Running goals are unaffected — breakdowns, daily tasks and replanning all keep working. The limit resets on the first of next month.",
       "exhaustedTitle": "This month's limit on new plans is used up",
-      "exhaustedBody": "You cannot create a new goal right now. Every running goal keeps working, including breakdowns and daily tasks. The limit resets on the first of next month."
+      "exhaustedBody": "You cannot create a new goal right now. Every running goal keeps working, including breakdowns and daily tasks. The limit resets on the first of next month.",
+      "trialMeter": "Trial plans",
+      "trialMeterValue": "{used} of {allowed} used",
+      "trialMeterNote": "The trial allows {allowed} plans. With a paid subscription it is {paid} new plans a month.",
+      "trialTitle": "Trial: {remaining, plural, =0 {no plans left} one {# plan left} other {# plans left}} of {allowed}",
+      "trialBody": "You can create {allowed} plans during the trial. Breakdowns, daily tasks and replanning of running goals do not count. With a paid subscription it is {paid} new plans a month."
     },
     "images": {
       "title": "Images that pull you towards the goal",

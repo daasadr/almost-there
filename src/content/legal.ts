@@ -16,7 +16,7 @@ import type { Locale } from "@/i18n/routing";
  * nejde doložit, s JAKÝM zněním uživatel souhlasil (zadání, bod 13).
  * Při každé věcné změně podmínek tuhle hodnotu zvyš.
  */
-export const LEGAL_VERSION = "2026-12-05";
+export const LEGAL_VERSION = "2026-12-06";
 
 export type LegalSection = { heading: string; paragraphs: string[] };
 export type LegalDocument = {
@@ -88,6 +88,7 @@ export const termsByLocale: Record<Locale, LegalDocument> = {
         heading: "5. Rozsah předplatného a ochrana proti zneužití",
         paragraphs: [
           "Předplatné zahrnuje až pět souběžně běžících cílů a deset nových plánů za kalendářní měsíc. Nový plán se počítá ve chvíli, kdy založíš cíl a služba k němu vytvoří rozpad.",
+          "Během zkušebního období lze založit nejvýše dva nové plány za celou dobu zkoušky. Limit deseti plánů měsíčně platí od začátku placeného předplatného.",
           "Práce s již založeným cílem se do limitu nepočítá a není nijak omezena: rozpad na týdny a dny, denní úkoly i přeplánování při změně tempa zůstávají dostupné i po vyčerpání měsíčního limitu nových plánů. Kolik z limitu jsi využil, ti aplikace kdykoliv ukáže; limit se obnovuje prvního dne kalendářního měsíce a nevyčerpaná část se nepřevádí.",
           "Nad rámec tohoto limitu platí na účet ještě technický strop celkové spotřeby AI. Slouží výhradně k ochraně před zneužitím — typicky automatizovanými požadavky ve velkém objemu — a je nastavený tak, aby na něj používání v mezích uvedených výše nedosáhlo. Pokud by k jeho vyčerpání přesto došlo, upozorníme tě a vysvětlíme proč; hotové plány a ostatní funkce aplikace zůstávají dostupné.",
         ],
@@ -180,6 +181,7 @@ export const termsByLocale: Record<Locale, LegalDocument> = {
         heading: "5. What the subscription covers, and abuse protection",
         paragraphs: [
           "The subscription covers up to five goals running at once and ten new plans per calendar month. A new plan counts at the moment you create a goal and the service builds its breakdown.",
+          "During the free trial you can create at most two new plans for the whole trial. The limit of ten plans a month applies from the start of the paid subscription.",
           "Working with a goal you already have does not count towards the limit and is not restricted: the breakdown into weeks and days, the daily tasks and replanning when your pace changes all stay available even after the monthly limit on new plans is used up. The app shows you how much of the limit you have used at any time; the limit resets on the first day of each calendar month and unused capacity does not carry over.",
           "On top of this limit, a technical cap on total AI usage applies to each account. Its sole purpose is protection against abuse — typically high-volume automated requests — and it is set so that use within the limits above will not reach it. Should it nonetheless be reached, we will tell you and explain why; finished plans and all other features remain available.",
         ],
@@ -272,6 +274,7 @@ export const termsByLocale: Record<Locale, LegalDocument> = {
         heading: "5. Leistungsumfang des Abonnements und Missbrauchsschutz",
         paragraphs: [
           "Das Abonnement umfasst bis zu fünf gleichzeitig laufende Ziele und zehn neue Pläne pro Kalendermonat. Ein neuer Plan zählt in dem Moment, in dem du ein Ziel anlegst und der Dienst dafür eine Zerlegung erstellt.",
+          "In der Testphase lassen sich insgesamt höchstens zwei neue Pläne anlegen. Das Limit von zehn Plänen pro Monat gilt ab Beginn des bezahlten Abonnements.",
           "Die Arbeit an einem bereits angelegten Ziel zählt nicht auf das Limit und ist nicht eingeschränkt: Die Zerlegung in Wochen und Tage, die Tagesaufgaben und die Neuplanung bei geändertem Tempo bleiben auch dann verfügbar, wenn das Monatslimit für neue Pläne aufgebraucht ist. Wie viel du verbraucht hast, zeigt dir die App jederzeit; das Limit setzt sich am ersten Tag jedes Kalendermonats zurück, nicht genutzte Kapazität verfällt.",
           "Zusätzlich gilt für jedes Konto eine technische Obergrenze der gesamten KI-Nutzung. Sie schützt ausschließlich vor Missbrauch — typischerweise vor massenhaft automatisierten Anfragen — und ist so bemessen, dass eine Nutzung im oben genannten Rahmen sie nicht erreicht. Sollte sie dennoch erreicht werden, weisen wir dich darauf hin und erklären den Grund; fertige Pläne und alle übrigen Funktionen bleiben verfügbar.",
         ],
@@ -364,7 +367,7 @@ export const privacyByLocale: Record<Locale, LegalDocument> = {
       {
         heading: "5. Jak dlouho údaje uchováváme",
         paragraphs: [
-          "Údaje účtu a obsah cílů: po dobu trvání účtu. Po zrušení předplatného je uchováváme ještě 90 dnů, abys mohl/a účet obnovit bez ztráty dat; poté je nevratně smažeme.",
+          "Údaje účtu: po dobu trvání účtu. Obsah cílů (cíle s plány, úkoly a obrázky) a profil „O mně“: po dobu předplatného a ještě 90 dnů po jeho skončení, aby šlo předplatné obnovit bez ztráty dat. Dva týdny před výmazem pošleme e-mail s datem; poté obsah cílů i profil nevratně smažeme. Účet samotný zůstává jako bezplatný (Vision Board, labyrint, koupené plány v PDF) do doby, než ho smažeš.",
           "Pokud účet smažeš sám/sama, smažeme údaje do 30 dnů, s výjimkou dokladů, které musíme uchovat podle účetních a daňových předpisů.",
           "Demo cíle zadané bez registrace se uchovávají nejvýše 30 dnů a nejsou spojené s žádným účtem.",
           "Technické záznamy nezbytné pro bezpečnost: nejvýše 12 měsíců.",
@@ -445,7 +448,7 @@ export const privacyByLocale: Record<Locale, LegalDocument> = {
       {
         heading: "5. How long we keep data",
         paragraphs: [
-          "Account data and goal content: for as long as the account exists. After a subscription is cancelled we keep it for a further 90 days so you can resume without losing your data; after that it is irreversibly deleted.",
+          "Account data: for as long as the account exists. Goal content (goals with their plans, tasks and images) and the “About me” profile: for the duration of the subscription and a further 90 days after it ends, so you can resume without losing your data. Two weeks before the deletion we send an email with the date; after that the goal content and profile are irreversibly deleted. The account itself remains as a free account (Vision Board, the labyrinth, purchased PDF plans) until you delete it.",
           "If you delete your account yourself, we delete the data within 30 days, except records we must retain under accounting and tax law.",
           "Demo goals entered without registration are kept for at most 30 days and are not linked to any account.",
           "Technical records needed for security: at most 12 months.",
@@ -526,7 +529,7 @@ export const privacyByLocale: Record<Locale, LegalDocument> = {
       {
         heading: "5. Speicherdauer",
         paragraphs: [
-          "Kontodaten und Zielinhalte: solange das Konto besteht. Nach Kündigung des Abonnements bewahren wir sie weitere 90 Tage auf, damit du ohne Datenverlust fortsetzen kannst; danach werden sie unwiderruflich gelöscht.",
+          "Kontodaten: solange das Konto besteht. Zielinhalte (Ziele mit Plänen, Aufgaben und Bildern) und das Profil „Über mich“: für die Dauer des Abonnements und weitere 90 Tage nach dessen Ende, damit du ohne Datenverlust fortsetzen kannst. Zwei Wochen vor der Löschung schicken wir eine E-Mail mit dem Datum; danach werden Zielinhalte und Profil unwiderruflich gelöscht. Das Konto selbst bleibt als kostenloses Konto bestehen (Vision Board, Labyrinth, gekaufte PDF-Pläne), bis du es löschst.",
           "Löschst du dein Konto selbst, löschen wir die Daten binnen 30 Tagen — mit Ausnahme der Belege, die wir nach Buchhaltungs- und Steuerrecht aufbewahren müssen.",
           "Ohne Registrierung eingegebene Demo-Ziele werden höchstens 30 Tage gespeichert und sind keinem Konto zugeordnet.",
           "Für die Sicherheit erforderliche technische Aufzeichnungen: höchstens 12 Monate.",

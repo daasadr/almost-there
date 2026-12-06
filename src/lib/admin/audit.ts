@@ -13,7 +13,7 @@ import { db } from "@/lib/db";
  * vznikla, musí přibýt i sem.
  */
 
-export type AdminAction = "GRANT_ACCESS" | "REVOKE_ACCESS";
+export type AdminAction = "GRANT_ACCESS" | "REVOKE_ACCESS" | "DELETE_ACCOUNT";
 
 export async function recordAdminAction({
   adminEmail,

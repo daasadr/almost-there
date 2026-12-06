@@ -19,6 +19,8 @@ const KNOWN = new Set([
   "aiRefused",
   "budgetExhausted",
   "planLimitReached",
+  // Zkušební období má vlastní, menší limit a jinou radu: zaplatit, ne čekat.
+  "trialPlanLimitReached",
   "replanTooSoon",
   // Na témže cíli už jeden přepočet běží. Chybělo to tady, takže se to
   // uživateli ukazovalo jako „něco se pokazilo" — tedy rada zkusit to

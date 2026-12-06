@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { timingSafeEqual } from "node:crypto";
 import { dispatchReminders } from "@/lib/notify/dispatch";
 import { sendTrialReminders } from "@/lib/billing/trial-reminder";
+import { runRetention } from "@/lib/account/retention";
 
 export const runtime = "nodejs";
 // Projít všechny uživatele a rozeslat chvíli trvá.
@@ -56,6 +57,14 @@ export async function POST(request: Request) {
   const trials = await sendTrialReminders();
 
   /*
+   * Výmaz cílů 90 dní po konci předplatného, se slíbeným upozorněním
+   * dva týdny předem. Stejný důvod jako výše: jeden spouštěč na všechno,
+   * co se řídí kalendářem. Běží každých pět minut, ale práce je jen
+   * u pár lidí denně a dotaz bere jen ty, kterých se to už týká.
+   */
+  const retention = await runRetention();
+
+  /*
    * Zápis, že úloha proběhla.
    *
    * Když se cron rozbije, nic nespadne a nic se nenahlásí — jen přestanou
@@ -75,7 +84,7 @@ export async function POST(request: Request) {
     },
   });
 
-  return NextResponse.json({ ok: true, ...result, trials });
+  return NextResponse.json({ ok: true, ...result, trials, retention });
 }
 
 /** Aby šlo volat i obyčejným `curl` bez `-X POST`. */

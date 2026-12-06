@@ -4,6 +4,7 @@ import { env } from "@/lib/env";
 import { estimateCostHellers, formatUsage } from "./cost";
 import type { AiUsage } from "./call";
 import type { AiOperation } from "@/generated/prisma";
+import { planAllowanceRule } from "./allowance";
 
 /**
  * Evidence spotřeby AI a měsíční strop na uživatele (zadání, bod 9).
@@ -38,11 +39,25 @@ export async function monthlySpendHellers(userId: string): Promise<number> {
 
 export class PlanAllowanceError extends Error {
   readonly name = "PlanAllowanceError";
+  constructor(
+    message: string,
+    /** Narazil na limit zkušebního období, ne na měsíční. */
+    readonly trial = false,
+  ) {
+    super(message);
+  }
 }
 
 export type PlanAllowance = {
   used: number;
   allowed: number;
+  /**
+   * Zkušební období: limit platí za celou zkoušku, ne za měsíc,
+   * a uživatel má vidět, že po zaplacení se zvýší.
+   */
+  trial: boolean;
+  /** Limit s placeným předplatným — kvůli větě „po zaplacení jich bude…“. */
+  paidAllowed: number;
   /** Kolik z limitu je spotřebováno, 0–100. Tohle uživatel vidí. */
   percent: number;
   remaining: number;
@@ -60,19 +75,35 @@ export type PlanAllowance = {
 export async function getPlanAllowance(
   userId: string,
 ): Promise<PlanAllowance> {
+  const user = await db.user.findUnique({
+    where: { id: userId },
+    select: { subscriptionStatus: true },
+  });
+
+  const rule = planAllowanceRule({
+    status: user?.subscriptionStatus ?? "NONE",
+    trialAllowance: env.trialPlanAllowance,
+    monthlyAllowance: env.monthlyPlanAllowance,
+  });
+
   const used = await db.aiUsageEvent.count({
     where: {
       userId,
       operation: "DECOMPOSE_GOAL",
-      createdAt: { gte: startOfMonth() },
+      // Zkouška se počítá celá, ne od prvního dne měsíce: zkouška přes
+      // přelom měsíce by jinak dostala limit dvakrát. Dává se jednou,
+      // takže celá doba účtu je totéž co doba zkoušky.
+      ...(rule.trial ? {} : { createdAt: { gte: startOfMonth() } }),
     },
   });
 
-  const allowed = env.monthlyPlanAllowance;
+  const allowed = rule.allowed;
 
   return {
     used,
     allowed,
+    trial: rule.trial,
+    paidAllowed: env.monthlyPlanAllowance,
     percent: Math.min(100, Math.round((used / allowed) * 100)),
     remaining: Math.max(0, allowed - used),
     exhausted: used >= allowed,

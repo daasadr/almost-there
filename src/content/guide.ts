@@ -185,6 +185,7 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         heading: "Kolik toho můžeš použít",
         paragraphs: [
           "Pět souběžných cílů a deset nových plánů měsíčně. Nový plán se počítá při založení cíle nebo při přeplánování celého cíle.",
+          "Ve zkušebním týdnu jde založit dva plány; deset měsíčně platí od začátku placeného předplatného. Kolik ti jich na zkoušku zbývá, vidíš na přehledu i u nového cíle.",
           "Všechno ostatní se do limitu nepočítá a je bez omezení: rozfázování na týdny a dny, denní úkoly, návrhy odměn. Kdo si cíl založí a pracuje na něm, nevyčerpá za měsíc ani polovinu.",
           "Nad tím je ještě měsíční strop spotřeby AI. Vidíš ho v aplikaci v procentech. Je nastavený tak, aby ho běžné používání nedosáhlo — chytá překlepy a útoky, ne zákazníky.",
           "Labyrint má vlastní strop na návrhy od modelu, popsaný u labyrintu, a do deseti plánů měsíčně se nepočítá.",
@@ -265,6 +266,7 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
           "Účet a předplatné se zakládá na webu. Platí se měsíčně nebo ročně, ročně vychází dva měsíce zdarma.",
           "Začíná se sedmidenní zkouškou zdarma. Kartu u toho zadáváš — bez ní by nebylo na čem předplatné spustit — ale během těch sedmi dnů se nic nestrhne a zrušit jde kdykoliv. Dva dny před koncem ti přijde e-mail, aby tě přechod na placené nepřekvapil. Zkouška se dává jednou; kdo předplatné už měl a zrušil ho, ji podruhé nedostane.",
           "Předplatné zrušíš v aplikaci jedním tlačítkem. Doběhne do konce zaplaceného období — zaplacený čas se neukrajuje — a pak se samo neobnoví. Do té doby jde zrušení vzít zpátky.",
+          "Po skončení předplatného zůstávají cíle a profil „O mně“ ještě 90 dní, aby šlo navázat bez ztráty. Dva týdny před výmazem přijde e-mail s datem; pak se cíle i profil smažou. Účet zůstane a Vision Board, labyrint i koupené plány v PDF fungují dál.",
           "Účet můžeš smazat v nastavení. Není to deaktivace: cíle, plány, úkoly i nahrané obrázky se opravdu smažou. Podrobnosti o tom, co zůstává a proč, jsou na samostatné stránce o rušení účtu.",
         ],
       },
@@ -431,6 +433,7 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         heading: "How much you can use",
         paragraphs: [
           "Five concurrent goals and ten new plans a month. A new plan counts when you create a goal or replan an entire goal.",
+          "During the trial week you can create two plans; ten a month applies once the paid subscription starts. How many trial plans you have left is shown on the overview and with a new goal.",
           "Everything else is unlimited and does not count: breaking phases into weeks and days, the daily tasks, reward suggestions. Someone who creates a goal and works on it will not use half of the allowance in a month.",
           "Above that there is a monthly cap on AI spending, shown in the app as a percentage. It is set so that ordinary use never reaches it — it catches mistakes and abuse, not customers.",
           "The labyrinth has its own cap on suggestions from the model, described in its section, and does not count towards the ten plans a month.",
@@ -511,6 +514,7 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
           "Accounts and subscriptions are set up on the web. You pay monthly or yearly; yearly works out as two months free.",
           "It starts with a seven-day free trial. You do enter a card — there would be nothing to start the subscription on otherwise — but nothing is taken during those seven days and you can cancel at any point. Two days before the end you get an email, so the switch to paying does not catch you out. The trial is given once; anyone who has had a subscription and cancelled it does not get a second one.",
           "You cancel the subscription in the app with one button. It runs to the end of the period you have paid for — paid time is never cut short — and then does not renew. Until then the cancellation can be undone.",
+          "After the subscription ends, your goals and “About me” profile are kept for another 90 days so you can pick up without losing anything. Two weeks before the deletion you get an email with the date; then the goals and profile are deleted. The account stays, and Vision Board, the labyrinth and purchased PDF plans keep working.",
           "You can delete your account in settings. This is not deactivation: goals, plans, tasks and uploaded images really are deleted. What remains and why is set out on a separate page about closing an account.",
         ],
       },
@@ -677,6 +681,7 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         heading: "Wie viel du nutzen kannst",
         paragraphs: [
           "Fünf gleichzeitige Ziele und zehn neue Pläne pro Monat. Ein neuer Plan zählt beim Anlegen eines Ziels oder beim Umplanen eines ganzen Ziels.",
+          "In der Testwoche lassen sich zwei Pläne anlegen; zehn pro Monat gelten ab Beginn des bezahlten Abos. Wie viele Testpläne übrig sind, siehst du in der Übersicht und beim neuen Ziel.",
           "Alles andere zählt nicht dagegen und ist unbegrenzt: die Aufteilung in Wochen und Tage, die Tagesaufgaben, die Belohnungsvorschläge. Wer ein Ziel anlegt und daran arbeitet, verbraucht im Monat nicht einmal die Hälfte.",
           "Darüber liegt noch eine monatliche Obergrenze für die KI-Kosten, in der App als Prozentwert sichtbar. Sie ist so gesetzt, dass normale Nutzung sie nie erreicht — sie fängt Fehler und Missbrauch ab, nicht Kunden.",
           "Das Labyrinth hat eine eigene Grenze für Vorschläge vom Modell, beschrieben in seinem Abschnitt, und zählt nicht zu den zehn Plänen pro Monat.",
@@ -757,6 +762,7 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
           "Konto und Abonnement werden im Web angelegt. Bezahlt wird monatlich oder jährlich; jährlich entspricht zwei Monaten gratis.",
           "Es beginnt mit sieben Tagen kostenlos zum Ausprobieren. Eine Karte gibst du dabei an — sonst gäbe es nichts, worauf das Abonnement starten könnte —, aber in diesen sieben Tagen wird nichts abgebucht, und kündigen kannst du jederzeit. Zwei Tage vor Ablauf bekommst du eine E-Mail, damit dich der Wechsel ins Bezahlte nicht überrascht. Die Testphase gibt es einmal; wer schon ein Abonnement hatte und es gekündigt hat, bekommt keine zweite.",
           "Das Abonnement kündigst du in der App mit einer Schaltfläche. Es läuft bis zum Ende des bezahlten Zeitraums — bezahlte Zeit wird nie gekürzt — und verlängert sich dann nicht. Bis dahin lässt sich die Kündigung zurücknehmen.",
+          "Nach dem Ende des Abonnements bleiben deine Ziele und das Profil „Über mich“ noch 90 Tage erhalten, damit du ohne Verlust weitermachen kannst. Zwei Wochen vor der Löschung kommt eine E-Mail mit dem Datum; dann werden Ziele und Profil gelöscht. Das Konto bleibt, und Vision Board, Labyrinth und gekaufte PDF-Pläne funktionieren weiter.",
           "Dein Konto kannst du in den Einstellungen löschen. Das ist keine Deaktivierung: Ziele, Pläne, Aufgaben und hochgeladene Bilder werden wirklich gelöscht. Was bleibt und warum, steht auf einer eigenen Seite über das Schließen des Kontos.",
         ],
       },

@@ -119,6 +119,16 @@ export const env = {
   get monthlyPlanAllowance(): number {
     return optionalInt("MONTHLY_PLAN_ALLOWANCE", 10);
   },
+  /**
+   * Kolik nových plánů za celé zkušební období.
+   *
+   * Zkouška měla stejných deset jako předplatné a první člověk zvenčí
+   * jich za pár dní protočil šest jen tím, že zkoušel, co aplikace
+   * snese. Na vyzkoušení stačí dva; zbytek je po zaplacení.
+   */
+  get trialPlanAllowance(): number {
+    return optionalInt("TRIAL_PLAN_ALLOWANCE", 2);
+  },
   /** Kolik cílů smí běžet najednou. Nad tím se den nedá poctivě rozvrhnout. */
   get maxActiveGoals(): number {
     return optionalInt("MAX_ACTIVE_GOALS", 5);

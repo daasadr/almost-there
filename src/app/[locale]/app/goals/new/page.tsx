@@ -14,6 +14,7 @@ import { templateById } from "@/content/templates";
 import { importanceFromWeight } from "@/lib/goals/planner";
 import { toIsoDate } from "@/lib/plan/calendar";
 import { loadWalkById } from "@/lib/labyrinth/server";
+import { BudgetNotice } from "@/components/plan/BudgetNotice";
 import { matchTemplate, prefillFromWalk } from "@/lib/labyrinth/handoff";
 import type { Locale } from "@/i18n/routing";
 
@@ -229,6 +230,12 @@ export default async function NewGoalPage({
       <p className="mt-3 text-base leading-relaxed text-[var(--color-paper-dim)]">
         {t("subtitle")}
       </p>
+
+      {/* Zkoušející tu vidí, kolik plánů mu zbývá, dřív než jeden spotřebuje.
+          Ostatním se upozornění ukáže až u konce měsíčního limitu. */}
+      <div className="mt-8">
+        <BudgetNotice userId={session.user.id} locale={locale} />
+      </div>
 
       <div className="card mt-8 p-6 sm:p-8">
         <GoalForm

@@ -158,7 +158,7 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof PlanAllowanceError) {
       return NextResponse.json(
-        { ok: false, error: "planLimitReached" },
+        { ok: false, error: error.trial ? "trialPlanLimitReached" : "planLimitReached" },
         { status: 429 },
       );
     }

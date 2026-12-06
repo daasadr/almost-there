@@ -24,11 +24,49 @@ export async function BudgetNotice({
     getBudget(userId),
   ]);
 
+  const t = await getTranslations({ locale, namespace: "plan.budget" });
+
+  /*
+   * Zkušební období se hlásí pořád, ne až od 70 %.
+   *
+   * Dva plány se vyčerpají jedním překlepem v zadání a člověk má vědět
+   * dopředu, kolik jich má — a že po zaplacení jich bude deset měsíčně.
+   * Dozvědět se to až z chyby po vyčerpání působí jako past.
+   */
+  if (allowance.trial && !budget.exhausted) {
+    return (
+      <div
+        className={`rounded-2xl border p-5 ${
+          allowance.exhausted
+            ? "border-red-400/25 bg-red-400/5"
+            : "border-edge bg-surface"
+        }`}
+      >
+        <h2
+          className={`text-sm font-semibold ${
+            allowance.exhausted
+              ? "text-[var(--color-danger)]"
+              : "text-[var(--color-paper)]"
+          }`}
+        >
+          {t("trialTitle", {
+            remaining: allowance.remaining,
+            allowed: allowance.allowed,
+          })}
+        </h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-paper-dim)]">
+          {t("trialBody", {
+            allowed: allowance.allowed,
+            paid: allowance.paidAllowed,
+          })}
+        </p>
+      </div>
+    );
+  }
+
   const exhausted = allowance.exhausted || budget.exhausted;
   const percent = Math.max(allowance.percent, budget.percent);
   if (!exhausted && percent < 70) return null;
-
-  const t = await getTranslations({ locale, namespace: "plan.budget" });
 
   return (
     <div

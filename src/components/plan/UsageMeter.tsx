@@ -21,12 +21,19 @@ export async function UsageMeter({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <span className="text-[var(--color-paper-faint)]">{t("meter")}</span>
+        <span className="text-[var(--color-paper-faint)]">
+          {allowance.trial ? t("trialMeter") : t("meter")}
+        </span>
         <span className="tabular-nums text-[var(--color-paper)]">
-          {t("meterValue", {
-            percent: allowance.percent,
-            remaining: allowance.remaining,
-          })}
+          {allowance.trial
+            ? t("trialMeterValue", {
+                used: allowance.used,
+                allowed: allowance.allowed,
+              })
+            : t("meterValue", {
+                percent: allowance.percent,
+                remaining: allowance.remaining,
+              })}
         </span>
       </div>
 
@@ -42,7 +49,12 @@ export async function UsageMeter({
       </div>
 
       <p className="mt-2 text-xs leading-relaxed text-[var(--color-paper-faint)]">
-        {t("meterNote")}
+        {allowance.trial
+          ? t("trialMeterNote", {
+              allowed: allowance.allowed,
+              paid: allowance.paidAllowed,
+            })
+          : t("meterNote")}
       </p>
     </div>
   );

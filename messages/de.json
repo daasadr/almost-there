@@ -160,7 +160,7 @@
       "Meilensteine mit eigener oder KI-vorgeschlagener Belohnung"
     ],
     "limitsTitle": "Was zehn Pläne pro Monat bedeuten",
-    "limitsBody": "Ein neuer Plan zählt beim Anlegen eines Ziels. Alles danach — die Phasenplanung in Wochen und Tage, die Tagesaufgaben, die Neuplanung bei geändertem Tempo — zählt nicht und ist bei laufenden Zielen unbegrenzt. Zehn neue Pläne sind Raum, verschiedene Formulierungen und Termine auszuprobieren; wer ein Ziel setzt und daran arbeitet, verbraucht im Monat nicht einmal die Hälfte. Wie viel übrig ist, zeigt dir die App.",
+    "limitsBody": "Ein neuer Plan zählt beim Anlegen eines Ziels. Alles danach — die Phasenplanung in Wochen und Tage, die Tagesaufgaben, die Neuplanung bei geändertem Tempo — zählt nicht und ist bei laufenden Zielen unbegrenzt. Zehn neue Pläne sind Raum, verschiedene Formulierungen und Termine auszuprobieren; wer ein Ziel setzt und daran arbeitet, verbraucht im Monat nicht einmal die Hälfte. In der Testwoche lassen sich zwei Pläne anlegen. Wie viel übrig ist, zeigt dir die App.",
     "oneOffTitle": "Kein Abo?",
     "oneOffBody": "Einen fertigen Plan kannst du einmalig kaufen und ausdrucken — mit Kästchen zum Abhaken, auf A4. Er ist eine Momentaufnahme: nichts hakt sich am Handy ab und nichts wird neu gerechnet, wenn der Weg abweicht. Dafür zahlst du einmal.",
     "oneOffCta": "Plan als PDF ab 4,49 €"
@@ -355,6 +355,16 @@
       "button": "Mein Konto öffnen",
       "fallback": "Falls der Button nicht funktioniert, kopiere diese Adresse in deinen Browser:",
       "footer": "Diese E-Mail kommt einmal, zwei Tage vor Ende der Testphase."
+    },
+    "retention": {
+      "subject": "Am {date} werden deine Ziele in AlmostThere gelöscht",
+      "heading": "Hallo {name}, deine Ziele werden bald gelöscht",
+      "body": "Dein AlmostThere-Abo ist beendet, und wie in der Datenschutzerklärung steht, werden Ziele nach 90 Tagen gelöscht. Am {date} werden alle deine Ziele samt Plänen, Aufgaben und Bildern gelöscht, ebenso dein Profil „Über mich“.",
+      "keep": "Dein Konto bleibt bestehen. Vision Board, das Labyrinth und gekaufte PDF-Pläne funktionieren weiter.",
+      "renew": "Wenn du deine Ziele behalten willst, erneuere bis dahin einfach dein Abo in deinem Konto. Wenn du etwas aus deinen Plänen behalten möchtest, speichere es vorher — nach der Löschung lässt es sich nicht wiederherstellen.",
+      "button": "Mein Konto öffnen",
+      "fallback": "Falls der Button nicht funktioniert, kopiere diese Adresse in deinen Browser:",
+      "footer": "Diese E-Mail kommt einmal, zwei Wochen vor der Löschung."
     }
   },
   "auth": {
@@ -509,9 +519,9 @@
     "freeGoalsReason": "Ziele gibt es mit einem Abo, deshalb ist hier nichts.",
     "freeNewGoalReason": "Ein neues Ziel lässt sich erst mit einem Abo anlegen.",
     "trialCta": "Kostenlose Woche starten",
-    "trialNote": "Kostenlos bis {date}. Danach {amount} pro Monat, bis du kündigst — Kündigen ist ein Klick im Konto, und zwei Tage vorher kommt eine Erinnerung.",
+    "trialNote": "Kostenlos bis {date}. Danach {amount} pro Monat, bis du kündigst — Kündigen ist ein Klick im Konto, und zwei Tage vorher kommt eine Erinnerung. In der Testphase lassen sich zwei Pläne anlegen, mit Abo zehn pro Monat.",
     "trialTitle": "Testphase",
-    "trialBody": "Kostenlos bis {date}. Danach läuft das Abonnement für {amount} pro Monat weiter. Zwei Tage vorher kommt eine Erinnerung; kündigen kannst du jederzeit und behältst die App bis zum Ende der Testphase."
+    "trialBody": "Kostenlos bis {date}. Danach läuft das Abonnement für {amount} pro Monat weiter. Zwei Tage vorher kommt eine Erinnerung; kündigen kannst du jederzeit und behältst die App bis zum Ende der Testphase. In der Testphase lassen sich zwei Pläne anlegen, mit bezahltem Abo zehn pro Monat."
   },
   "plan": {
     "nav": {
@@ -715,7 +725,8 @@
       "nameTooLong": "Der Name ist zu lang. Kürz ihn auf ein paar Wörter — Details gehören ins Feld darunter.",
       "deadlinePassed": "Der Termin ist bereits verstrichen, aufholen lässt er sich also nicht mehr. Verschiebe den Termin — der Plan wird nach dem Tempo neu berechnet, das du tatsächlich hältst.",
       "aiRefused": "Das Modell hat diese Vorgabe abgelehnt. Beschreib das Ziel anders.",
-      "replanTimedOut": "Die Verbindung brach ab, bevor der Server geantwortet hat. Die Neuberechnung läuft weiter — lade die Seite in einer Minute neu, dann ist der Plan da. Starte sie nicht erneut, sie würde doppelt bezahlt."
+      "replanTimedOut": "Die Verbindung brach ab, bevor der Server geantwortet hat. Die Neuberechnung läuft weiter — lade die Seite in einer Minute neu, dann ist der Plan da. Starte sie nicht erneut, sie würde doppelt bezahlt.",
+      "trialPlanLimitReached": "In der Testphase lassen sich zwei Pläne anlegen, und die sind aufgebraucht. Laufende Ziele funktionieren weiter. Mit bezahltem Abo sind es zehn neue Pläne pro Monat."
     },
     "budget": {
       "meter": "Monatslimit für Pläne",
@@ -724,7 +735,12 @@
       "warningTitle": "Du näherst dich dem Monatslimit für neue Pläne",
       "warningBody": "{percent} % verbraucht. Laufende Ziele sind nicht betroffen — Phasenplanungen, Tagesaufgaben und Neuplanung funktionieren weiter. Das Limit setzt sich am Ersten des nächsten Monats zurück.",
       "exhaustedTitle": "Das Monatslimit für neue Pläne ist aufgebraucht",
-      "exhaustedBody": "Ein neues Ziel lässt sich gerade nicht anlegen. Alle laufenden Ziele funktionieren weiter, samt Phasenplanungen und Tagesaufgaben. Das Limit setzt sich am Ersten des nächsten Monats zurück."
+      "exhaustedBody": "Ein neues Ziel lässt sich gerade nicht anlegen. Alle laufenden Ziele funktionieren weiter, samt Phasenplanungen und Tagesaufgaben. Das Limit setzt sich am Ersten des nächsten Monats zurück.",
+      "trialMeter": "Pläne in der Testphase",
+      "trialMeterValue": "{used} von {allowed} genutzt",
+      "trialMeterNote": "In der Testphase lassen sich {allowed} Pläne anlegen. Mit bezahltem Abo sind es {paid} neue Pläne pro Monat.",
+      "trialTitle": "Testphase: {remaining, plural, =0 {kein Plan mehr übrig} one {noch # Plan} other {noch # Pläne}} von {allowed}",
+      "trialBody": "In der Testphase lassen sich {allowed} Pläne anlegen. Phasenplanungen, Tagesaufgaben und Neuplanung laufender Ziele zählen nicht dazu. Mit bezahltem Abo sind es {paid} neue Pläne pro Monat."
     },
     "images": {
       "title": "Bilder, die dich zum Ziel ziehen",

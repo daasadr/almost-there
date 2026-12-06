@@ -79,10 +79,17 @@ async function applySubscription(subscription: Stripe.Subscription) {
   // už není na samotném předplatném.
   const periodEnd = subscription.items.data[0]?.current_period_end;
 
+  const status = mapStatus(subscription.status);
+
   await db.user.update({
     where: { id: userId },
     data: {
-      subscriptionStatus: mapStatus(subscription.status),
+      subscriptionStatus: status,
+      // Předplatné znovu běží, takže upozornění na výmaz cílů z dřívějška
+      // přestává platit. Při dalším zrušení musí přijít nové.
+      ...(status === "ACTIVE" || status === "TRIAL"
+        ? { retentionWarnedAt: null }
+        : {}),
       subscriptionSource: "STRIPE",
       stripeCustomerId: customerId,
       stripeSubscriptionId: subscription.id,

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AccessControls } from "@/components/admin/AccessControls";
-import { currentAdmin } from "@/lib/admin/guard";
+import { currentAdmin, isAdminEmail } from "@/lib/admin/guard";
+import { DeleteAccountControl } from "@/components/admin/DeleteAccountControl";
 import {
   complimentaryBudget,
   listUsers,
@@ -170,7 +171,10 @@ export default async function AdminPage({
 
                 <td className="py-4 pr-4 text-[var(--color-paper-dim)]">
                   <span className="tabular-nums">
-                    {user.plansUsed} / {env.monthlyPlanAllowance} plánů
+                    {user.plansUsed} /{" "}
+                    {user.subscriptionStatus === "TRIAL"
+                      ? `${env.trialPlanAllowance} plánů ve zkoušce`
+                      : `${env.monthlyPlanAllowance} plánů`}
                   </span>
                   <span className="mt-0.5 block text-xs tabular-nums text-[var(--color-paper-faint)]">
                     {user.monthlySpendCzk.toFixed(2)} Kč
@@ -190,6 +194,13 @@ export default async function AdminPage({
                       user.subscriptionSource ?? "",
                     ) && LIVE_STATUSES.includes(user.subscriptionStatus)}
                   />
+                  {!isAdminEmail(user.email) && (
+                    <DeleteAccountControl
+                      userId={user.id}
+                      email={user.email}
+                      goalCount={user.goalCount}
+                    />
+                  )}
                 </td>
               </tr>
             ))}
@@ -294,6 +305,7 @@ export default async function AdminPage({
 const ACTIONS: Record<string, string> = {
   GRANT_ACCESS: "přidělen přístup",
   REVOKE_ACCESS: "odebrán přístup",
+  DELETE_ACCOUNT: "smazán účet",
 };
 
 const PAID_SOURCES = ["STRIPE", "APPLE", "GOOGLE_PLAY"];

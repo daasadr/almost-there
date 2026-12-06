@@ -86,6 +86,8 @@ export async function POST(
         subscriptionStatus: "ACTIVE",
         subscriptionSource: "COMPLIMENTARY",
         subscriptionNote: note,
+        // Nový přístup = staré upozornění na výmaz cílů neplatí.
+        retentionWarnedAt: null,
         subscriptionEndsAt: parsed.data.until
           ? new Date(`${parsed.data.until}T23:59:59Z`)
           : null,

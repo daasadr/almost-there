@@ -250,3 +250,51 @@ export async function buildTrialEndingEmail(options: {
     }),
   };
 }
+
+/**
+ * Upozornění, že se za dva týdny smažou cíle a profil.
+ *
+ * Zásady slibují výmaz 90 dní po konci předplatného; tohle je poslední
+ * chvíle, kdy se s tím dá něco udělat — obnovit předplatné, nebo si
+ * plány opsat. Datum je celé i s rokem, protože e-mail může ležet
+ * v poště a „za dva týdny" by pak lhalo.
+ */
+export async function buildRetentionWarningEmail(options: {
+  locale: Locale;
+  name: string;
+  purgeAt: Date;
+  accountUrl: string;
+}): Promise<BuiltEmail> {
+  const t = await getTranslations({
+    locale: options.locale,
+    namespace: "emails.retention",
+  });
+
+  const date = new Intl.DateTimeFormat(options.locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(options.purgeAt);
+
+  const heading = t("heading", { name: options.name });
+  const paragraphs = [t("body", { date }), t("keep"), t("renew")];
+  const footer = t("footer");
+
+  return {
+    subject: t("subject", { date }),
+    html: layout({
+      heading,
+      paragraphs,
+      buttonLabel: t("button"),
+      buttonUrl: options.accountUrl,
+      fallbackNote: t("fallback"),
+      footer,
+    }),
+    text: plainText({
+      heading,
+      paragraphs,
+      buttonUrl: options.accountUrl,
+      footer,
+    }),
+  };
+}

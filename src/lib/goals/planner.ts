@@ -213,7 +213,12 @@ export async function createGoalWithPlan({
   // je tichá ochrana proti zneužití. Poctivé použití narazí jen na ten první.
   const allowance = await getPlanAllowance(userId);
   if (allowance.exhausted) {
-    throw new PlanAllowanceError("Měsíční limit nových plánů je vyčerpaný.");
+    throw new PlanAllowanceError(
+      allowance.trial
+        ? "Limit plánů zkušebního období je vyčerpaný."
+        : "Měsíční limit nových plánů je vyčerpaný.",
+      allowance.trial,
+    );
   }
   await assertWithinBudget(userId);
 

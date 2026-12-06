@@ -28,7 +28,7 @@ export type AdminUserRow = {
   goalCount: number;
   /** Spotřeba AI v tomto kalendářním měsíci, v korunách. */
   monthlySpendCzk: number;
-  /** Kolik nových plánů z měsíčního limitu už padlo. */
+  /** Kolik nových plánů z limitu už padlo (ve zkoušce za celou zkoušku). */
   plansUsed: number;
 };
 
@@ -115,10 +115,24 @@ export async function listUsers({
       })
     : [];
 
+  // Ve zkušební době platí limit za celou zkoušku, ne za měsíc — tak to
+  // počítá i `getPlanAllowance`, a správa musí ukazovat totéž číslo.
+  const trialIds = users
+    .filter((user) => user.subscriptionStatus === "TRIAL")
+    .map((user) => user.id);
+  const trialPlans = trialIds.length
+    ? await db.aiUsageEvent.groupBy({
+        by: ["userId"],
+        where: { userId: { in: trialIds }, operation: "DECOMPOSE_GOAL" },
+        _count: { _all: true },
+      })
+    : [];
+
   const spendById = new Map(
     spend.map((row) => [row.userId, row._sum.costHellers ?? 0]),
   );
   const plansById = new Map(plans.map((row) => [row.userId, row._count._all]));
+  for (const row of trialPlans) plansById.set(row.userId, row._count._all);
 
   const [paying, complimentary] = await Promise.all([
     db.user.count({

@@ -80,6 +80,16 @@ model User {
   /// Při dalším předplatném se maže, aby se příští zkouška ohlásila taky.
   trialReminderSentAt DateTime?
 
+  /// Kdy odešlo upozornění, že se za čtrnáct dní smažou cíle.
+  ///
+  /// Zásady slibují výmaz 90 dní po konci předplatného a výmaz bez
+  /// upozornění by byl past. Bez odeslaného upozornění se proto nemaže;
+  /// zapisuje se až po odeslání. Nové předplatné značku maže, aby další
+  /// konec upozornil znovu. Viz lib/account/retention.ts.
+  retentionWarnedAt DateTime?
+  /// Kdy proběhl výmaz cílů po konci předplatného. Jen pro dohledání.
+  retentionPurgedAt DateTime?
+
   // Preference (zadání 5) — vstupují do AI promptu při plánování
   restFrequency        RestFrequency @default(ONE_DAY_PER_WEEK)
   reflectionMinutesDay Int           @default(10)
@@ -746,7 +756,7 @@ model AdminAuditEvent {
   /// Kdo zásah provedl. E-mail, ne odkaz na účet — správce se pozná
   /// podle seznamu v prostředí a účet mít vůbec nemusí.
   adminEmail   String
-  /// GRANT_ACCESS | REVOKE_ACCESS
+  /// GRANT_ACCESS | REVOKE_ACCESS | DELETE_ACCOUNT
   action       String
   targetUserId String
   detail       String?
