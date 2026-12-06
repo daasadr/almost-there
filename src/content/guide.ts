@@ -67,6 +67,25 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         ],
       },
       {
+        heading: "Když nevíš, jaký cíl si dát: labyrint",
+        paragraphs: [
+          "Labyrint je pro chvíli, kdy cíl teprve hledáš. Neptá se „co chceš?“ — na to se špatně odpovídá. Ptá se na věci, které víš: které z nabídnutých budoucností tě lákají, co zůstalo nedodělané a co to zastavilo, komu co závidíš, jak rozdělit 300 hodin navíc mezi oblasti života, po jakém dni se dobře spí.",
+          "Na začátku vybereš, jaký cíl hledáš — třeba něco, co dlouho odkládáš, něco nového k naučení, nebo něco jen pro radost. Podle toho se liší zastavení, kterými projdeš. Každé jde přeskočit, dál se jde tlačítkem Dál a tlačítkem Zpět se dá vrátit a odpověď opravit.",
+          "Na konci položí model z tvých odpovědí jednu doplňující otázku a navrhne tři cíle. U každého je vidět, ze kterých tvých odpovědí vychází, co bude chtít a co z něj bude. Návrhy jde jednou doladit — tepleji, chladněji, tohle ne. Vybraný cíl se přenese do formuláře nového cíle i s termínem a ty ho tam upravíš a doplníš. Odejít s vlastním cílem jde kdykoliv, i hned z prvního zastavení.",
+          "Labyrint najdeš na úvodní stránce a u prázdného názvu ve formuláři nového cíle. Je zdarma a projít jde i bez účtu; odpovědi pak zůstávají jen v tvém prohlížeči. Návrhy od modelu mají strop: bez účtu jedno hledání denně, s účtem tři hledání měsíčně. Zbytek labyrintu funguje i po vyčerpání stropu.",
+        ],
+      },
+      {
+        heading: "Profil „O mně“: aby plán znal tebe, ne průměr",
+        paragraphs: [
+          "V nastavení je odkaz na profil O mně. Má šest oddílů: kdo jsem a jak žiju, můj běžný den, co mě baví a těší, co mi nesedí, co je pro mě důležité a cokoliv dalšího. Nic z toho není povinné a každý oddíl má nejvýš 700 znaků. Stačí se popsat jednou, nemusíš to psát znovu ke každému cíli.",
+          "Při zakládání cíle je pod popisem zaškrtávátko Použít profil O mně. Je vždycky nezaškrtnuté — ne u každého cíle chceš, aby se plán řídil tvým životem. Když ho zaškrtneš, dostane model profil při každém psaní plánu: při založení, při rozepisování týdnů a dnů i při přeplánování. Vždycky v aktuální podobě, takže úprava profilu se projeví v dalších částech plánu.",
+          "Na stránce cíle jde volbu kdykoliv zapnout nebo vypnout. Platí pro části plánu, které se teprve napíšou; co už je napsané, se nepřepisuje.",
+          "Oddíly „co mě baví a těší“ a „co mi nesedí“ se navíc vždycky použijí pro návrhy odměn, i u cíle bez zaškrtnutí.",
+          "Profil se ukládá zašifrovaně. Zdravotní údaje sem psát nemusíš; když je napíšeš, použijí se jen pro tvůj plán a kdykoliv je smažeš.",
+        ],
+      },
+      {
         heading: "Jak založit cíl",
         paragraphs: [
           "Na cíli záleží víc než na čemkoliv jiném. Čím konkrétnější je zadání, tím použitelnější je plán.",
@@ -130,7 +149,7 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         heading: "Milníky a odměny",
         paragraphs: [
           "Každá fáze plánu končí milníkem — místem, kde je co ukázat. Ke každému si můžeš přidat odměnu, kterou si dáš, až tam dojdeš.",
-          "Odměnu si buď napíšeš, nebo si ji necháš navrhnout. Aby návrh za něco stál, vyplň si v nastavení, co ti udělá radost a co naopak ne. Bez toho vychází průměr, který nesedí skoro nikomu.",
+          "Odměnu si buď napíšeš, nebo si ji necháš navrhnout. Aby návrh za něco stál, vyplň si v profilu O mně, co tě baví a těší a co ti nesedí. Bez toho vychází průměr, který nesedí skoro nikomu.",
           "Dlouhý cíl nedává měsíce žádnou zpětnou vazbu. Milník je to, co ho drží při životě.",
           "Odměna za celý cíl je zvlášť, u závěrečné zkoušky — viz další oddíl. Milníky drží cestu, ta poslední zavírá celou věc.",
         ],
@@ -168,6 +187,7 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
           "Pět souběžných cílů a deset nových plánů měsíčně. Nový plán se počítá při založení cíle nebo při přeplánování celého cíle.",
           "Všechno ostatní se do limitu nepočítá a je bez omezení: rozfázování na týdny a dny, denní úkoly, návrhy odměn. Kdo si cíl založí a pracuje na něm, nevyčerpá za měsíc ani polovinu.",
           "Nad tím je ještě měsíční strop spotřeby AI. Vidíš ho v aplikaci v procentech. Je nastavený tak, aby ho běžné používání nedosáhlo — chytá překlepy a útoky, ne zákazníky.",
+          "Labyrint má vlastní strop na návrhy od modelu, popsaný u labyrintu, a do deseti plánů měsíčně se nepočítá.",
         ],
       },
       {
@@ -218,6 +238,28 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         ],
       },
       {
+        heading: "Plán v PDF: jednorázově, bez předplatného",
+        paragraphs: [
+          "Kdo nechce aplikaci, může si koupit hotový plán k vytištění. Zadáš cíl, termín od dvou do dvanácti týdnů a kolik hodin týdně na to máš, a vznikne rozpis až na jednotlivé dny se zaškrtávátky na A4. Platí se jednou; cena podle délky plánu je na stránce Hotový plán v PDF, kam vede odkaz z ceníku.",
+          "Plán se vyrábí hned po zaplacení, proto se u objednávky souhlasí se ztrátou práva odstoupit do čtrnácti dnů. Uložený je u účtu a stáhnout jde kdykoliv znovu.",
+          "S předplatným jde koupený plán převést na cíl v aplikaci. Je to tentýž plán, jen živý: odškrtáváš v telefonu, vidíš, jak ti to jde, a když se cesta rozejde se skutečností, zbytek se přepočítá. Nic se negeneruje znovu, takže sedí s tím, co máš vytištěné.",
+        ],
+      },
+      {
+        heading: "Vision Board: nástěnka snů na počítači",
+        paragraphs: [
+          "Vision Board je samostatná aplikace pro Windows, ve které si poskládáš nástěnku z fotek, citátů a poznámek. Může být pozadím plochy, v nastavený čas se na chvíli sama ukáže a vedle ní můžeš mít krátký seznam kroků na dnes a na zítra. Fotky zůstávají jen v tvém počítači.",
+          "Je zdarma ke každému účtu na AlmostThere, placenému i neplacenému. Stáhneš ji ze stránky Extra, v aplikaci zvolíš Nastavení → Licence → Aktivovat a přihlásíš se v prohlížeči. Aktivovaná může být nejvýš na třech počítačích; zařízení odebereš na stránce Extra.",
+          "Na stránce Extra je i tvůj odkaz pozvánky. Kdo se přes něj zaregistruje, dostane Vision Board stejně jako ty.",
+        ],
+      },
+      {
+        heading: "Když něco nefunguje",
+        paragraphs: [
+          "Na stránce Můj účet je dole políčko „Něco nefunguje nebo zlobí?“. Napiš vlastními slovy, co se stalo, kde to bylo a co má být místo toho. S textem se pošle i stránka, ze které píšeš, ať se to dá najít. Každé hlášení se čte.",
+        ],
+      },
+      {
         heading: "Účet, platba a odchod",
         paragraphs: [
           "Účet a předplatné se zakládá na webu. Platí se měsíčně nebo ročně, ročně vychází dva měsíce zdarma.",
@@ -231,6 +273,8 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         paragraphs: [
           "Názvy a popisy cílů i úkolů jsou v databázi uložené zašifrované. Text cíle se posílá jazykovému modelu, který z něj plán sestaví — jinam neodchází, k reklamě se nepoužívá a nikdo ho nečte kvůli zvědavosti.",
           "Obrázky se při nahrání překódují, čímž se z nich odstraní metadata včetně údajů o poloze. Zobrazují se jen tobě po přihlášení.",
+          "Profil O mně je taky zašifrovaný. K modelu odchází jen u cílů se zaškrtnutým Použít profil O mně; oddíly o tom, co tě baví a co ti nesedí, k tomu u návrhů odměn.",
+          "Odpovědi z labyrintu bez účtu zůstávají jen v tvém prohlížeči. S účtem se ukládají zašifrovaně a smazat je jde na úvodní stránce labyrintu.",
           "Podrobně je to popsané v zásadách ochrany osobních údajů.",
         ],
       },
@@ -266,6 +310,25 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
           "Instead of a single “where are you starting from?”, a template asks three specific things that decide how this particular route should go. Those answers are what the app would otherwise have to guess.",
           "You will find templates on the button next to New goal. Each one has its own page saying in advance how the plan runs and what gets sacrificed first — and that page is public, so you can send it to anyone, account or not.",
           "A template is a shortcut, not a requirement. A goal written from scratch works exactly the same way.",
+        ],
+      },
+      {
+        heading: "When you do not know which goal to pick: the labyrinth",
+        paragraphs: [
+          "The labyrinth is for the moment when you are still looking for a goal. It does not ask “what do you want?” — that is hard to answer. It asks about things you know: which of the futures on offer draw you, what you left unfinished and what stopped it, whom you envy and for what, how to split 300 extra hours between areas of life, after what kind of day you sleep well.",
+          "At the start you choose what kind of goal you are looking for — something you keep putting off, something new to learn, or something just for fun. The stations you go through depend on that. Each one can be skipped; you move on with Next and go back with Back to change an answer.",
+          "At the end the model asks one follow-up question based on your answers and suggests three goals. Each shows which of your answers it comes from, what it will ask of you and what you will get from it. You can refine the suggestions once — warmer, colder, not this. The goal you pick is carried over to the new-goal form together with a deadline, and you adjust and complete it there. You can leave with a goal of your own at any time, even from the very first station.",
+          "You will find the labyrinth on the home page and next to the empty title in the new-goal form. It is free and works without an account too; your answers then stay only in your browser. Suggestions from the model are capped: one search a day without an account, three searches a month with one. The rest of the labyrinth keeps working after the cap is used up.",
+        ],
+      },
+      {
+        heading: "The “About me” profile: so the plan knows you, not the average",
+        paragraphs: [
+          "Settings link to your About me profile. It has six sections: who I am and how I live, my ordinary day, what I enjoy, what does not suit me, what matters to me, and anything else. None of it is required and each section holds up to 700 characters. You describe yourself once instead of again for every goal.",
+          "When you create a goal, there is a “Use my About me profile” checkbox below the description. It always starts unticked — not every goal should follow your life. When you tick it, the model gets your profile every time the plan is written: at creation, when weeks and days are filled in, and when replanning. Always the current version, so a change to your profile shows up in the parts of the plan written afterwards.",
+          "On the goal page you can switch the option on or off at any time. It applies to parts of the plan that are still to be written; nothing already written is rewritten.",
+          "The sections “what I enjoy” and “what does not suit me” are always used for reward suggestions as well, even for goals without the tick.",
+          "The profile is stored encrypted. You do not need to write health details here; if you do, they are used only for your plan and you can delete them at any time.",
         ],
       },
       {
@@ -332,7 +395,7 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         heading: "Milestones and rewards",
         paragraphs: [
           "Every phase of the plan ends with a milestone — a point where there is something to show. To each one you can attach a reward you give yourself for getting there.",
-          "Write the reward yourself, or have one suggested. For a suggestion to be worth anything, fill in what you enjoy and what does nothing for you in settings. Without that you get the average, which suits almost nobody.",
+          "Write the reward yourself, or have one suggested. For a suggestion to be worth anything, fill in what you enjoy and what does not suit you in your About me profile. Without that you get the average, which suits almost nobody.",
           "A long goal gives no feedback for months. The milestone is what keeps it alive.",
           "The reward for the whole goal sits separately, next to the final test — see the next section. Milestones hold the route together; that last one closes the whole thing.",
         ],
@@ -370,6 +433,7 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
           "Five concurrent goals and ten new plans a month. A new plan counts when you create a goal or replan an entire goal.",
           "Everything else is unlimited and does not count: breaking phases into weeks and days, the daily tasks, reward suggestions. Someone who creates a goal and works on it will not use half of the allowance in a month.",
           "Above that there is a monthly cap on AI spending, shown in the app as a percentage. It is set so that ordinary use never reaches it — it catches mistakes and abuse, not customers.",
+          "The labyrinth has its own cap on suggestions from the model, described in its section, and does not count towards the ten plans a month.",
         ],
       },
       {
@@ -420,6 +484,28 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         ],
       },
       {
+        heading: "A plan as a PDF: one-off, no subscription",
+        paragraphs: [
+          "If you do not want the app, you can buy a finished plan to print. You enter the goal, a deadline between two and twelve weeks away and how many hours a week you have, and you get a schedule down to individual days with checkboxes on A4. You pay once; the price by plan length is on the “A finished plan as a PDF” page, linked from the pricing section.",
+          "The plan is made right after payment, which is why ordering includes agreeing to lose the fourteen-day right of withdrawal. It is stored with your account and can be downloaded again at any time.",
+          "With a subscription you can turn a purchased plan into a goal in the app. It is the same plan, only alive: you tick it off on your phone, see how you are doing, and when the road parts from reality the rest is recalculated. Nothing is generated again, so it matches what you have printed.",
+        ],
+      },
+      {
+        heading: "Vision Board: a dream board on your computer",
+        paragraphs: [
+          "Vision Board is a separate Windows app where you put together a board of photos, quotes and notes. It can be your desktop background, it shows itself briefly at times you set, and next to it you can keep a short list of steps for today and tomorrow. Your photos stay on your computer only.",
+          "It is free with every AlmostThere account, paid or not. Download it from the Extras page, choose Settings → License → Activate in the app and sign in in your browser. It can be active on up to three computers; you remove a device on the Extras page.",
+          "The Extras page also has your invitation link. Anyone who signs up through it gets Vision Board just like you.",
+        ],
+      },
+      {
+        heading: "When something does not work",
+        paragraphs: [
+          "At the bottom of the My account page there is a box called “Something broken or annoying?”. Describe in your own words what happened, where, and what should happen instead. The page you are writing from is sent along so it can be found. Every report is read.",
+        ],
+      },
+      {
         heading: "Account, payment and leaving",
         paragraphs: [
           "Accounts and subscriptions are set up on the web. You pay monthly or yearly; yearly works out as two months free.",
@@ -433,6 +519,8 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         paragraphs: [
           "The titles and descriptions of your goals and tasks are stored encrypted. The text of your goal is sent to a language model that builds the plan from it — it goes nowhere else, is never used for advertising, and nobody reads it out of curiosity.",
           "Images are re-encoded on upload, which strips their metadata including location data. They are shown only to you, after signing in.",
+          "The About me profile is encrypted too. It goes to the model only for goals where you ticked it; the sections on what you enjoy and what does not suit you also go with reward suggestions.",
+          "Labyrinth answers without an account stay only in your browser. With an account they are stored encrypted and can be deleted on the labyrinth's start page.",
           "The full detail is in the privacy policy.",
         ],
       },
@@ -468,6 +556,25 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
           "Statt eines einzigen „Wo stehst du gerade?“ fragt eine Vorlage drei konkrete Dinge, die genau auf diesem Weg entscheiden. Diese Antworten sind das, was die App sonst raten müsste.",
           "Die Vorlagen findest du über die Schaltfläche neben Neues Ziel. Jede hat eine eigene Seite, auf der vorab steht, wie der Plan verläuft und was zuerst geopfert wird — und diese Seite ist öffentlich, lässt sich also auch ohne Konto an jeden weitergeben.",
           "Eine Vorlage ist eine Abkürzung, keine Bedingung. Ein selbst geschriebenes Ziel funktioniert genauso.",
+        ],
+      },
+      {
+        heading: "Wenn du nicht weißt, welches Ziel: das Labyrinth",
+        paragraphs: [
+          "Das Labyrinth ist für den Moment, in dem du dein Ziel erst suchst. Es fragt nicht „Was willst du?“ — darauf lässt sich schlecht antworten. Es fragt nach Dingen, die du weißt: welche der angebotenen Zukünfte dich reizen, was unfertig geblieben ist und was es gestoppt hat, wen du worum beneidest, wie sich 300 zusätzliche Stunden auf Lebensbereiche verteilen, nach welchem Tag man gut schläft.",
+          "Am Anfang wählst du, was für ein Ziel du suchst — etwas, das du lange aufschiebst, etwas Neues zum Lernen oder etwas nur zum Spaß. Danach richten sich die Stationen, durch die du gehst. Jede lässt sich überspringen; weiter geht es mit Weiter, mit Zurück kommst du zurück und änderst eine Antwort.",
+          "Am Ende stellt das Modell aus deinen Antworten eine Nachfrage und schlägt drei Ziele vor. Bei jedem steht, auf welchen deiner Antworten es beruht, was es dir abverlangt und was du davon hast. Die Vorschläge lassen sich einmal nachjustieren — wärmer, kälter, das nicht. Das gewählte Ziel wird samt Termin ins Formular für ein neues Ziel übernommen, wo du es anpasst und ergänzt. Mit einem eigenen Ziel gehen kannst du jederzeit, auch gleich von der ersten Station.",
+          "Das Labyrinth findest du auf der Startseite und beim leeren Titel im Formular für ein neues Ziel. Es ist kostenlos und geht auch ohne Konto; deine Antworten bleiben dann nur in deinem Browser. Vorschläge vom Modell sind begrenzt: ohne Konto eine Suche pro Tag, mit Konto drei Suchen pro Monat. Der Rest des Labyrinths funktioniert auch nach Erreichen der Grenze.",
+        ],
+      },
+      {
+        heading: "Das Profil „Über mich“: damit der Plan dich kennt, nicht den Durchschnitt",
+        paragraphs: [
+          "In den Einstellungen findest du den Link zum Profil Über mich. Es hat sechs Abschnitte: wer ich bin und wie ich lebe, mein gewöhnlicher Tag, was mir Freude macht, was mir nicht liegt, was mir wichtig ist und alles Weitere. Nichts davon ist Pflicht, jeder Abschnitt fasst bis zu 700 Zeichen. Du beschreibst dich einmal statt bei jedem Ziel von Neuem.",
+          "Beim Anlegen eines Ziels steht unter der Beschreibung das Häkchen „Mein Profil ‚Über mich‘ verwenden“. Es ist immer zuerst leer — nicht jedes Ziel soll sich nach deinem Leben richten. Setzt du es, bekommt das Modell dein Profil bei jedem Schreiben des Plans: beim Anlegen, beim Ausarbeiten von Wochen und Tagen und beim Umplanen. Immer in der aktuellen Fassung, sodass eine Änderung am Profil in den später geschriebenen Teilen ankommt.",
+          "Auf der Seite des Ziels lässt sich die Option jederzeit ein- und ausschalten. Sie gilt für Teile des Plans, die erst noch geschrieben werden; schon Geschriebenes wird nicht überschrieben.",
+          "Die Abschnitte „was mir Freude macht“ und „was mir nicht liegt“ werden außerdem immer für Belohnungsvorschläge genutzt, auch bei Zielen ohne Häkchen.",
+          "Das Profil wird verschlüsselt gespeichert. Gesundheitsangaben musst du hier nicht machen; machst du sie doch, werden sie nur für deinen Plan genutzt und lassen sich jederzeit löschen.",
         ],
       },
       {
@@ -534,7 +641,7 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         heading: "Meilensteine und Belohnungen",
         paragraphs: [
           "Jede Phase des Plans endet mit einem Meilenstein — einem Punkt, an dem es etwas zu zeigen gibt. Zu jedem kannst du eine Belohnung hinterlegen, die du dir gibst, wenn du dort ankommst.",
-          "Schreib die Belohnung selbst oder lass dir eine vorschlagen. Damit ein Vorschlag etwas taugt, trag in den Einstellungen ein, was dir Freude macht und was dir nichts sagt. Ohne das kommt der Durchschnitt heraus, der fast niemandem passt.",
+          "Schreib die Belohnung selbst oder lass dir eine vorschlagen. Damit ein Vorschlag etwas taugt, trag im Profil Über mich ein, was dir Freude macht und was dir nicht liegt. Ohne das kommt der Durchschnitt heraus, der fast niemandem passt.",
           "Ein langes Ziel gibt monatelang keine Rückmeldung. Der Meilenstein hält es am Leben.",
           "Die Belohnung für das ganze Ziel steht getrennt davon, bei der Abschlussprobe — siehe den nächsten Abschnitt. Meilensteine halten den Weg zusammen, jene letzte schließt die ganze Sache ab.",
         ],
@@ -572,6 +679,7 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
           "Fünf gleichzeitige Ziele und zehn neue Pläne pro Monat. Ein neuer Plan zählt beim Anlegen eines Ziels oder beim Umplanen eines ganzen Ziels.",
           "Alles andere zählt nicht dagegen und ist unbegrenzt: die Aufteilung in Wochen und Tage, die Tagesaufgaben, die Belohnungsvorschläge. Wer ein Ziel anlegt und daran arbeitet, verbraucht im Monat nicht einmal die Hälfte.",
           "Darüber liegt noch eine monatliche Obergrenze für die KI-Kosten, in der App als Prozentwert sichtbar. Sie ist so gesetzt, dass normale Nutzung sie nie erreicht — sie fängt Fehler und Missbrauch ab, nicht Kunden.",
+          "Das Labyrinth hat eine eigene Grenze für Vorschläge vom Modell, beschrieben in seinem Abschnitt, und zählt nicht zu den zehn Plänen pro Monat.",
         ],
       },
       {
@@ -622,6 +730,28 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         ],
       },
       {
+        heading: "Ein Plan als PDF: einmalig, ohne Abo",
+        paragraphs: [
+          "Wer keine App möchte, kann einen fertigen Plan zum Ausdrucken kaufen. Du gibst Ziel, Termin zwischen zwei und zwölf Wochen und deine Stunden pro Woche an und bekommst einen Ablauf bis auf einzelne Tage mit Kästchen auf A4. Bezahlt wird einmal; der Preis nach Planlänge steht auf der Seite „Ein fertiger Plan als PDF“, verlinkt bei den Preisen.",
+          "Der Plan wird gleich nach der Zahlung erstellt, deshalb stimmst du bei der Bestellung zu, das vierzehntägige Widerrufsrecht zu verlieren. Er ist bei deinem Konto gespeichert und lässt sich jederzeit erneut herunterladen.",
+          "Mit Abo lässt sich ein gekaufter Plan in ein Ziel in der App umwandeln. Es ist derselbe Plan, nur lebendig: du hakst auf dem Handy ab, siehst, wie es läuft, und wenn sich der Weg von der Wirklichkeit entfernt, wird der Rest neu berechnet. Nichts wird neu erzeugt, er passt also zu dem, was du ausgedruckt hast.",
+        ],
+      },
+      {
+        heading: "Vision Board: ein Traumboard auf dem Computer",
+        paragraphs: [
+          "Vision Board ist eine eigene Windows-App, in der du ein Board aus Fotos, Zitaten und Notizen zusammenstellst. Es kann dein Desktop-Hintergrund sein, zeigt sich zu eingestellten Zeiten kurz von selbst, und daneben kannst du eine kurze Liste mit Schritten für heute und morgen führen. Deine Fotos bleiben nur auf deinem Computer.",
+          "Sie ist kostenlos zu jedem AlmostThere-Konto, bezahlt oder nicht. Du lädst sie auf der Seite Extras herunter, wählst in der App Einstellungen → Lizenz → Aktivieren und meldest dich im Browser an. Aktiv sein kann sie auf bis zu drei Computern; ein Gerät entfernst du auf der Seite Extras.",
+          "Auf der Seite Extras steht auch dein Einladungslink. Wer sich darüber registriert, bekommt Vision Board genauso wie du.",
+        ],
+      },
+      {
+        heading: "Wenn etwas nicht funktioniert",
+        paragraphs: [
+          "Unten auf der Seite Mein Konto gibt es das Feld „Etwas kaputt oder lästig?“. Beschreib mit eigenen Worten, was passiert ist, wo und was stattdessen passieren sollte. Die Seite, von der du schreibst, wird mitgeschickt, damit es sich finden lässt. Jede Meldung wird gelesen.",
+        ],
+      },
+      {
         heading: "Konto, Zahlung und Abschied",
         paragraphs: [
           "Konto und Abonnement werden im Web angelegt. Bezahlt wird monatlich oder jährlich; jährlich entspricht zwei Monaten gratis.",
@@ -635,6 +765,8 @@ export const guideByLocale: Record<Locale, GuideDocument> = {
         paragraphs: [
           "Titel und Beschreibungen deiner Ziele und Aufgaben werden verschlüsselt gespeichert. Der Text deines Ziels geht an ein Sprachmodell, das daraus den Plan baut — sonst nirgendwohin, nie für Werbung, und niemand liest ihn aus Neugier.",
           "Bilder werden beim Hochladen neu kodiert, wodurch ihre Metadaten samt Standortangaben verschwinden. Sie werden nur dir nach der Anmeldung gezeigt.",
+          "Das Profil Über mich ist ebenfalls verschlüsselt. Ans Modell geht es nur bei Zielen, bei denen du das Häkchen gesetzt hast; die Abschnitte darüber, was dir Freude macht und was dir nicht liegt, außerdem bei Belohnungsvorschlägen.",
+          "Antworten aus dem Labyrinth ohne Konto bleiben nur in deinem Browser. Mit Konto werden sie verschlüsselt gespeichert und lassen sich auf der Startseite des Labyrinths löschen.",
           "Ausführlich steht das in den Datenschutzhinweisen.",
         ],
       },

@@ -1351,7 +1351,7 @@
   "visionboard": {
     "activate": {
       "missingTitle": "Chybí zadání aktivace",
-      "missingBody": "Tahle stránka se otevírá z aplikace Vision Board. Spusť ji, jdi do Nastavení → Licence a klepni na Aktivovat. Pokud jsi sem přišla před víc než čtvrt hodinou, zadání už vypršelo a stačí to zkusit znovu.",
+      "missingBody": "Tahle stránka se otevírá z aplikace Vision Board. Spusť ji, jdi do Nastavení → Licence a klepni na Aktivovat. Pokud od klepnutí na Aktivovat uběhla víc než čtvrt hodina, zadání už vypršelo a stačí to zkusit znovu.",
       "signInTitle": "Přihlas se a aktivace proběhne",
       "signInBody": "Licenci k Vision Boardu má každý účet na AlmostThere, placený i neplacený. Stačí se přihlásit; když účet ještě nemáš, založ si ho.",
       "signIn": "Přihlásit se",
