@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { matchTemplate, prefillFromWalk } from "./handoff";
+import { MAX_GOAL_TITLE } from "@/lib/demo-validation";
+import { matchTemplate, prefillFromWalk, shortenTitle } from "./handoff";
 import { answer, emptyWalk, leaveWith } from "./walk";
 
 /**
@@ -50,6 +51,69 @@ describe("prefillFromWalk", () => {
 
     expect(prefill?.startingPoint).toBeUndefined();
     expect(prefill?.description).toBeUndefined();
+  });
+
+  it("podrobnosti k vlastnímu cíli jdou do popisu", () => {
+    const own = leaveWith(emptyWalk(), {
+      title: "Uběhnout maraton",
+      source: "own",
+      weeks: 30,
+      detail: "Pod čtyři hodiny, na podzim v Praze.",
+    });
+
+    expect(prefillFromWalk(own)?.description).toBe("Pod čtyři hodiny, na podzim v Praze.");
+  });
+
+  it("u vybraného návrhu přenese do popisu, co se do názvu nevešlo", () => {
+    const candidate = {
+      id: "portrait",
+      title: "Portrét z živého modelu",
+      detail: "Nakreslit tužkou poznatelný portrét podle živého modelu za hodinu.",
+      why: ["kurz kreslení", "závist ke kamarádčinu skicáku"],
+      asks: "Dvakrát týdně hodinu kreslení.",
+      gives: "Skicák plný tváří.",
+      weeks: 24,
+    };
+    const walk = leaveWith(answer(emptyWalk(), "candidates", { offered: [candidate] }), {
+      title: candidate.title,
+      source: "candidate",
+      weeks: 24,
+    });
+
+    const description = prefillFromWalk(walk)?.description ?? "";
+
+    expect(description.startsWith(candidate.detail)).toBe(true);
+    expect(description).toContain(candidate.gives);
+    expect(description).toContain(candidate.asks);
+    expect(description).toContain("kurz kreslení\nzávist ke kamarádčinu skicáku");
+  });
+
+  it("dlouhý název zkrátí pod limit formuláře a celý ho dá do popisu", () => {
+    // Návrhy uložené dřív mívaly názvy přes sto znaků — a formulář cíle
+    // je pak odmítl založit.
+    const long =
+      "Do konce příštího léta uplavat bez zastavení kilometr kraulem v otevřené vodě na rybníce u chaty";
+    const prefill = prefillFromWalk(leaveWith(emptyWalk(), { title: long, source: "own", weeks: 40 }));
+
+    expect(prefill!.title.length).toBeLessThanOrEqual(MAX_GOAL_TITLE);
+    expect(prefill!.title.endsWith("…")).toBe(true);
+    expect(prefill!.description?.startsWith(long)).toBe(true);
+  });
+});
+
+describe("shortenTitle", () => {
+  it("krátký název nechá být", () => {
+    expect(shortenTitle("  Uběhnout maraton ")).toBe("Uběhnout maraton");
+  });
+
+  it("krátí na hranici slova", () => {
+    const short = shortenTitle(`${"slovo ".repeat(30)}konec`);
+    expect(short.length).toBeLessThanOrEqual(MAX_GOAL_TITLE);
+    expect(short).toMatch(/slovo…$/);
+  });
+
+  it("jedno obří slovo utne uprostřed", () => {
+    expect(shortenTitle("a".repeat(200)).length).toBe(MAX_GOAL_TITLE);
   });
 });
 

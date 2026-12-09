@@ -173,6 +173,13 @@ export function Unsure({
  * Jedna karta, dvě tlačítka. Žádné přetahování: gesto by znamenalo
  * knihovnu kvůli jedné obrazovce a hlavně by se nedalo ovládat
  * z klávesnice.
+ *
+ * Mezi kartami se dá volně chodit tam i zpátky a rozhodnutí jde
+ * kdykoliv změnit nebo vzít zpátky (druhým klikem na totéž tlačítko).
+ * Dřív karta po rozhodnutí zmizela a vrátit se k ní nešlo — jenže
+ * lidi si chtějí nejdřív prohlédnout, co všechno je v nabídce, a teprve
+ * pak vybírat. Volba, kterou nejde vzít zpátky, je u hledání cíle
+ * přesně ten tlak, kterému se labyrint snaží vyhnout.
  */
 export function Cards({
   cards,
@@ -185,13 +192,44 @@ export function Cards({
 }) {
   const t = useTranslations("labyrinth.cards");
   const decided = new Set([...value.liked, ...value.rejected]);
-  const current = cards.find((card) => !decided.has(card.id));
+
+  // Kdo se k zastavení vrací, začíná u první nerozhodnuté karty, ne
+  // znovu od začátku.
+  const [index, setIndex] = useState(() => {
+    const open = cards.findIndex((card) => !decided.has(card.id));
+    return open === -1 ? 0 : open;
+  });
+
+  const position = Math.min(index, Math.max(cards.length - 1, 0));
+  const current = cards[position];
+  const verdict = current
+    ? value.liked.includes(current.id)
+      ? "yes"
+      : value.rejected.includes(current.id)
+        ? "no"
+        : null
+    : null;
+  const isLast = position >= cards.length - 1;
+  const allDecided = cards.length > 0 && decided.size >= cards.length;
 
   const decide = (id: string, liked: boolean) => {
-    onChange({
-      liked: liked ? [...value.liked, id] : value.liked,
-      rejected: liked ? value.rejected : [...value.rejected, id],
-    });
+    const otherLiked = value.liked.filter((item) => item !== id);
+    const otherRejected = value.rejected.filter((item) => item !== id);
+    const same = verdict === (liked ? "yes" : "no");
+
+    // Druhý klik na totéž rozhodnutí ho bere zpátky.
+    onChange(
+      same
+        ? { liked: otherLiked, rejected: otherRejected }
+        : {
+            liked: liked ? [...otherLiked, id] : otherLiked,
+            rejected: liked ? otherRejected : [...otherRejected, id],
+          },
+    );
+
+    // Po novém rozhodnutí jde rovnou další karta — tak to jde svižně.
+    // Po vzetí zpátky se zůstává, člověk se k té kartě vrátil schválně.
+    if (!same && !isLast) setIndex(position + 1);
   };
 
   return (
@@ -201,17 +239,20 @@ export function Cards({
         {t("lead")}
       </p>
 
-      <p className="mt-6 text-sm text-[var(--color-paper-faint)]">
-        {t("counter", { done: decided.size, total: cards.length })}
-      </p>
+      {current && (
+        <div className="mt-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm text-[var(--color-paper-faint)]">
+            <span>{t("position", { index: position + 1, total: cards.length })}</span>
+            <span>{t("counter", { done: decided.size, total: cards.length })}</span>
+          </div>
 
-      {current ? (
-        <div className="mt-3">
           {/* `key` na kartě: každá se vykreslí znovu, takže nástup
               vypadá jako nová karta, ne jako změna textu. */}
           <div
             key={current.id}
-            className="card flex min-h-[7rem] items-center p-6 text-lg leading-relaxed sm:p-8 sm:text-xl"
+            className={`card mt-3 flex min-h-[7rem] items-center p-6 text-lg leading-relaxed sm:p-8 sm:text-xl ${
+              verdict === "no" ? "opacity-60" : ""
+            }`}
           >
             {current.text}
           </div>
@@ -220,20 +261,53 @@ export function Cards({
             <button
               type="button"
               onClick={() => decide(current.id, true)}
-              className="btn-primary rounded-full px-5 py-3 text-sm font-semibold"
+              aria-pressed={verdict === "yes"}
+              className={`rounded-full px-5 py-3 text-sm font-semibold transition ${
+                verdict === "no"
+                  ? "border border-edge text-[var(--color-paper-dim)] hover:border-edge-hover"
+                  : "btn-primary"
+              }`}
             >
+              {verdict === "yes" ? "✓ " : ""}
               {t("yes")}
             </button>
             <button
               type="button"
               onClick={() => decide(current.id, false)}
-              className="rounded-full border border-edge px-5 py-3 text-sm text-[var(--color-paper-dim)] transition hover:border-edge-hover"
+              aria-pressed={verdict === "no"}
+              className={`rounded-full border px-5 py-3 text-sm transition hover:border-edge-hover ${
+                verdict === "no"
+                  ? "border-[var(--color-paper-dim)] text-[var(--color-paper)]"
+                  : "border-edge text-[var(--color-paper-dim)]"
+              }`}
             >
+              {verdict === "no" ? "✓ " : ""}
               {t("no")}
             </button>
           </div>
+
+          <div className="mt-4 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              disabled={position === 0}
+              onClick={() => setIndex(position - 1)}
+              className="rounded-full px-3 py-2 text-sm text-[var(--color-paper-dim)] underline-offset-4 transition hover:underline disabled:opacity-30 disabled:hover:no-underline"
+            >
+              ← {t("prev")}
+            </button>
+            <button
+              type="button"
+              disabled={isLast}
+              onClick={() => setIndex(position + 1)}
+              className="rounded-full px-3 py-2 text-sm text-[var(--color-paper-dim)] underline-offset-4 transition hover:underline disabled:opacity-30 disabled:hover:no-underline"
+            >
+              {t("next")} →
+            </button>
+          </div>
         </div>
-      ) : (
+      )}
+
+      {(allDecided || cards.length === 0) && (
         <p className="mt-4 rounded-2xl border border-edge bg-surface p-5 text-sm text-[var(--color-paper-dim)]">
           {value.liked.length > 0
             ? t("done", { count: value.liked.length })

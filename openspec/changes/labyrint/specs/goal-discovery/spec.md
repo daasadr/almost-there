@@ -73,6 +73,8 @@ ani poslání.
 - **WHEN** člověk projde balíčkem konkrétních budoucností
 - **THEN** u každé odpovídá jen přijetím nebo odmítnutím
 - **AND** přijaté karty se zapíšou do podkladů
+- **AND** mezi kartami se dá volně chodit tam i zpátky a rozhodnutí
+  u kterékoliv karty jde změnit nebo vzít zpátky
 
 #### Scenario: Nedokončené věci
 
@@ -123,6 +125,8 @@ Návrhy typu „být spokojenější" SE NESMÍ nabízet.
 
 - **WHEN** si člověk vybere návrh
 - **THEN** předvyplní se název, popis, výchozí bod a termín
+- **AND** název je krátký a vejde se do formuláře cíle; co přesně cíl
+  znamená a co se do názvu nevešlo, stojí v popisu
 - **AND** když se podkladům podobá některá šablona, předvyplní se i ta
 - **AND** člověk může všechno před založením změnit
 

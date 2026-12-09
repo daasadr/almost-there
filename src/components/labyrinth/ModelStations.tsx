@@ -97,6 +97,14 @@ function CandidateCard({
         </span>
       </div>
 
+      {/* Název je schválně krátký, aby se vešel do formuláře cíle;
+          co přesně ten cíl znamená, stojí tady. */}
+      {candidate.detail && (
+        <p className="mt-2 text-sm leading-relaxed text-[var(--color-paper)]">
+          {candidate.detail}
+        </p>
+      )}
+
       {/* Doložení stojí hned pod názvem schválně. Je to jediná věc,
           která odlišuje návrh od horoskopu, a ta se nemá schovávat. */}
       <div className="mt-4 rounded-xl border border-edge-faint bg-surface p-3">

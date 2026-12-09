@@ -1,6 +1,7 @@
 import { addDays, toIsoDate } from "@/lib/plan/calendar";
 import { templates } from "@/content/templates";
 import type { Locale } from "@/i18n/routing";
+import { MAX_GOAL_DETAIL, MAX_GOAL_TITLE, MIN_GOAL_TITLE } from "@/lib/demo-validation";
 import type { Walk } from "./walk";
 
 /**
@@ -12,13 +13,19 @@ import type { Walk } from "./walk";
  *
  * Co kam jde:
  *
- *  - **Název** je vybraný cíl.
+ *  - **Název** je vybraný cíl, krátký. Formulář cíle pustí nejvýš
+ *    `MAX_GOAL_TITLE` znaků, a když přišel delší, cíl nešel založit
+ *    a člověk nevěděl proč. Model teď píše krátké názvy, ale návrhy
+ *    uložené dřív a jeho občasné přešlapy se zkrátí tady.
  *  - **Termín** se spočítá z počtu týdnů u toho cíle. Plánovač z něj
  *    dělá období, takže musí být; šest týdnů až dva roky hlídá už
  *    schéma průchodu.
- *  - **Popis** jsou věty, kterými návrh doložil sám sebe — tedy citace
- *    z odpovědí člověka. Je to nejlepší kontext, jaký plánovač může
- *    dostat, a je celý z jeho vlastních slov.
+ *  - **Popis** je všechno, co se do názvu nevešlo, od nejdůležitějšího:
+ *    celé znění názvu, pokud se zkracoval; co přesně cíl znamená
+ *    (`detail`); co z něj bude a co bude stát — to člověk u návrhu
+ *    viděl a právě podle toho si ho vybral; a nakonec citace z jeho
+ *    odpovědí, ze kterých návrh vyšel. U vlastního cíle jsou to
+ *    podrobnosti, které člověk připsal sám.
  *  - **Výchozí bod** jsou dřívější pokusy z hřbitova nedodělaného.
  *    Co se jednou nepovedlo, říká o výchozí úrovni víc než cokoliv
  *    jiného — a plánovač se díky tomu vyhne tomu, co už jednou selhalo.
@@ -36,7 +43,10 @@ export function prefillFromWalk(walk: Walk): {
     ...(walk.answers.candidates?.offered ?? []),
     ...(walk.answers.refine?.offered ?? []),
   ];
-  const candidate = offered.find((item) => item.title === chosen.title);
+  const candidate =
+    chosen.source === "candidate"
+      ? offered.find((item) => item.title === chosen.title)
+      : undefined;
 
   const attempts = (walk.answers.graveyard?.items ?? [])
     .filter((item) => item.what.trim().length > 0)
@@ -46,14 +56,65 @@ export function prefillFromWalk(walk: Walk): {
         : item.what.trim(),
     );
 
+  const title = shortenTitle(chosen.title);
+
+  const description = fitDetail([
+    title !== chosen.title.trim() ? chosen.title.trim() : undefined,
+    candidate?.detail,
+    candidate?.gives,
+    candidate?.asks,
+    candidate?.why.join("\n"),
+    chosen.detail,
+  ]);
+
   return {
-    title: chosen.title,
-    description: candidate?.why.join("\n") || undefined,
+    title,
+    description,
     startingPoint: attempts.length > 0 ? attempts.join("\n") : undefined,
     targetDate: chosen.weeks
       ? toIsoDate(addDays(new Date(), chosen.weeks * 7))
       : undefined,
   };
+}
+
+/**
+ * Název, který se vejde do formuláře cíle.
+ *
+ * Krátí se na hranici slova a konec se označí třemi tečkami, aby bylo
+ * vidět, že tam něco chybí — celé znění pak stojí v popisu.
+ */
+export function shortenTitle(title: string): string {
+  const trimmed = title.trim();
+  if (trimmed.length <= MAX_GOAL_TITLE) return trimmed;
+
+  const room = trimmed.slice(0, MAX_GOAL_TITLE - 1);
+  const space = room.lastIndexOf(" ");
+  // Jedno obří slovo by se zkrátilo na nic; pak se radši utne uprostřed.
+  const cut = space >= MIN_GOAL_TITLE ? room.slice(0, space) : room;
+  return `${cut.replace(/[\s,;:—–-]+$/u, "")}…`;
+}
+
+/**
+ * Popis složený z kusů, od nejdůležitějšího.
+ *
+ * Pole popisu má strop (`MAX_GOAL_DETAIL`). Kusy, které by se do něj
+ * nevešly, se vynechají celé — ustřižená věta uprostřed by plánovače
+ * mátla víc, než když chybí.
+ */
+function fitDetail(parts: (string | undefined)[]): string | undefined {
+  const kept: string[] = [];
+  let length = 0;
+
+  for (const part of parts) {
+    const text = part?.trim();
+    if (!text) continue;
+    const added = (kept.length > 0 ? 2 : 0) + text.length;
+    if (length + added > MAX_GOAL_DETAIL) continue;
+    kept.push(text);
+    length += added;
+  }
+
+  return kept.length > 0 ? kept.join("\n\n") : undefined;
 }
 
 /**

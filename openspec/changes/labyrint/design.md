@@ -268,3 +268,31 @@ selhalo, a účtuje se počet tokenů se štítkem „labyrint — <fáze>".
   Zbývající nálezy jsou jen v nástrojích, které neobsluhují požadavky
   (`tar` v CLI Capacitoru, `effect` v konfiguraci Prisma); oprava by
   znamenala Prismu 6.
+
+### Úpravy 9. 12. 2026
+
+- **„Už to vím, mám svůj cíl" vypadalo, že nedělá nic.** Formulář
+  s vlastním cílem se přidával až pod celé zastavení a spodní tlačítka,
+  zatímco tlačítko je nahoře — po kliknutí se v dohledu nic nezměnilo.
+  Teď formulář nastoupí místo zastavení, stránka se posune nahoru
+  a kurzor je v poli. Chování zůstává podle specifikace: labyrint končí
+  a cíl jde do zakládání plánu.
+- **Karty budoucnosti jdou procházet tam i zpátky.** Dřív karta po
+  rozhodnutí zmizela a vrátit se k ní nešlo. Lidi si chtějí nejdřív
+  prohlédnout celou nabídku a pak vybírat, takže přibyla tlačítka
+  Předchozí a Další a rozhodnutí jde změnit nebo druhým klikem vzít
+  zpátky. Odpověď zastavení se tím nemění (`liked`, `rejected`).
+- **Cíl z labyrintu nešel založit kvůli dlouhému názvu.** Formulář cíle
+  pustí 80 znaků (`MAX_GOAL_TITLE`), návrhy od modelu jich mívaly přes
+  sto. Model teď píše krátký věcný název (do 60 znaků) a zvlášť pole
+  `detail` s tím, co přesně cíl znamená. Předání do formuláře skládá
+  popis z `detail`, „co z toho bude", „co to bude chtít" a doložení
+  z odpovědí; vlastní cíl má nepovinné pole na podrobnosti. Delší
+  názvy (uložené dřív) předání zkrátí na hranici slova a celé znění
+  dá na začátek popisu. Schéma průchodu nechává 200 znaků schválně —
+  přísnější by rozdělané průchody při načtení zahodilo.
+- *Odchylka od dřívějšího rozhodnutí:* popis už nejsou jen citace
+  z odpovědí, ale i věty modelu z návrhu (`detail`, `asks`, `gives`).
+  Člověk je u návrhu viděl a podle nich si ho vybral, takže nejde
+  o text, který by nikdo neřekl; pro plánovač jsou to nejpřesnější
+  údaje o cíli, jaké existují.

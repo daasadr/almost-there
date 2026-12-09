@@ -32,7 +32,19 @@ import {
  */
 export const candidateSchema = z.object({
   id: z.string().min(1).max(64),
+  /**
+   * Krátký název cíle. Model ho má držet pod délkou názvu ve formuláři
+   * cíle (80 znaků); 200 tu zůstává kvůli návrhům uloženým dřív —
+   * přísnější schéma by rozdělaný průchod při načtení zahodilo celý.
+   * Délku pak hlídá předání do formuláře (`handoff.ts`).
+   */
   title: z.string().min(1).max(200),
+  /**
+   * Cíl celý: co přesně znamená „hotovo“ a co k tomu patří. Do názvu se
+   * to nevejde, a přitom je to pro plán to nejdůležitější. Nepovinné
+   * jen kvůli návrhům uloženým dřív, model ho posílá vždycky.
+   */
+  detail: z.string().min(1).max(1000).optional(),
   /** Z čeho návrh vyšel — citace vlastních odpovědí. */
   why: z.array(z.string().min(1).max(400)).min(1).max(5),
   /** Co po člověku bude chtít. */
@@ -142,6 +154,8 @@ export const walkSchema = z.object({
       /** Z návrhu, nebo napsaný rukou. */
       source: z.enum(["candidate", "own"]),
       weeks: z.number().int().min(6).max(104).optional(),
+      /** Podrobnosti k vlastnímu cíli, které se nevešly do názvu. */
+      detail: z.string().max(2000).optional(),
     })
     .optional(),
 });

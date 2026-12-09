@@ -38,6 +38,7 @@ import {
   type Candidate,
   type Walk,
 } from "@/lib/labyrinth/walk";
+import { MAX_GOAL_DETAIL, MAX_GOAL_TITLE, MIN_GOAL_TITLE } from "@/lib/demo-validation";
 import { Candidates, Refine, SharpQuestion } from "./ModelStations";
 import { Cards, Crossroads, Envy, GoodDay, Graveyard, Hours, Unsure } from "./Stations";
 import { Centre, Summary } from "./Centre";
@@ -167,6 +168,12 @@ export function Labyrinth({
     top.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   }, [station]);
 
+  // Totéž po „Už to vím“: formulář nastoupí místo zastavení, takže
+  // se má ukázat od začátku, ne od místa, kam člověk zrovna doscrolloval.
+  useEffect(() => {
+    if (exiting) top.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [exiting]);
+
   /*
    * Rozdělení hodin se nedá odeslat, dokud součet nesedí.
    *
@@ -265,11 +272,13 @@ export function Labyrinth({
     title: string;
     weeks?: number;
     candidateId?: string;
+    detail?: string;
   }) => {
     const next = leaveWith(walk, {
       title: chosen.title,
       source: chosen.candidateId ? "candidate" : "own",
       weeks: chosen.weeks,
+      detail: chosen.detail || undefined,
     });
     setEdited(next);
     writeBrowserWalk(next);
@@ -339,6 +348,7 @@ export function Labyrinth({
                 void chooseGoal({
                   title: walk.chosen!.title,
                   weeks: walk.chosen!.weeks,
+                  detail: walk.chosen!.detail,
                   candidateId: walk.chosen!.source === "candidate" ? "x" : undefined,
                 })
               }
@@ -414,7 +424,7 @@ export function Labyrinth({
             {t("crossroads.change")}
           </button>
         )}
-        {station !== "centre" && (
+        {station !== "centre" && !exiting && (
           <button
             type="button"
             onClick={() => setExiting(true)}
@@ -459,6 +469,21 @@ export function Labyrinth({
         </p>
       )}
 
+      {/*
+        Odchod s cílem zabírá místo zastavení, ne místo pod ním.
+
+        Dřív se formulář přidal až pod celé zastavení a spodní tlačítka.
+        Tlačítko „Už to vím“ je ale nahoře, takže po kliknutí se na
+        obrazovce nic nezměnilo — formulář byl o kus dolů mimo dohled
+        a vypadalo to, že tlačítko nefunguje.
+      */}
+      {exiting ? (
+        <ExitWithGoal
+          onCancel={() => setExiting(false)}
+          onSubmit={(title, weeks, detail) => void chooseGoal({ title, weeks, detail })}
+        />
+      ) : (
+      <>
       <div className="mt-6">
         <Station
           station={station}
@@ -531,12 +556,7 @@ export function Labyrinth({
           </button>
         )}
       </div>
-
-      {exiting && (
-        <ExitWithGoal
-          onCancel={() => setExiting(false)}
-          onSubmit={(title, weeks) => void chooseGoal({ title, weeks })}
-        />
+      </>
       )}
     </div>
   );
@@ -696,27 +716,50 @@ function ExitWithGoal({
   onSubmit,
 }: {
   onCancel: () => void;
-  onSubmit: (title: string, weeks: number) => void;
+  onSubmit: (title: string, weeks: number, detail: string) => void;
 }) {
   const t = useTranslations("labyrinth.exit");
   const [title, setTitle] = useState("");
+  const [detail, setDetail] = useState("");
   const [weeks, setWeeks] = useState(12);
+  const valid = title.trim().length >= MIN_GOAL_TITLE;
 
   return (
-    <div className="mt-8 rounded-2xl border border-edge bg-surface p-5 sm:p-6">
-      <h3 className="display text-lg">{t("title")}</h3>
+    <div className="mt-6 rounded-2xl border border-edge bg-surface p-5 sm:p-6">
+      <h2 className="display text-2xl">{t("title")}</h2>
       <p className="mt-2 text-sm leading-relaxed text-[var(--color-paper-dim)]">
         {t("lead")}
       </p>
 
-      <input
-        type="text"
-        value={title}
-        maxLength={200}
-        placeholder={t("placeholder")}
-        onChange={(event) => setTitle(event.target.value)}
-        className="mt-4 w-full rounded-xl border border-edge bg-transparent px-3 py-2 text-base text-[var(--color-paper)]"
-      />
+      {/* Délka názvu je stejná jako ve formuláři cíle. Kdyby tu šlo napsat
+          víc, cíl by se ve formuláři nedal založit a člověk by nevěděl proč. */}
+      <label className="mt-4 block text-sm text-[var(--color-paper-faint)]">
+        {t("titleLabel")}
+        <input
+          type="text"
+          value={title}
+          autoFocus
+          maxLength={MAX_GOAL_TITLE}
+          placeholder={t("placeholder")}
+          onChange={(event) => setTitle(event.target.value)}
+          className="mt-1 w-full rounded-xl border border-edge bg-transparent px-3 py-2 text-base text-[var(--color-paper)]"
+        />
+        <span className="mt-1 block text-right text-xs tabular-nums">
+          {title.length}/{MAX_GOAL_TITLE}
+        </span>
+      </label>
+
+      <label className="mt-2 block text-sm text-[var(--color-paper-faint)]">
+        {t("detailLabel")}
+        <textarea
+          value={detail}
+          rows={3}
+          maxLength={MAX_GOAL_DETAIL}
+          placeholder={t("detailPlaceholder")}
+          onChange={(event) => setDetail(event.target.value)}
+          className="mt-1 w-full rounded-xl border border-edge bg-transparent px-3 py-2 text-base leading-relaxed text-[var(--color-paper)]"
+        />
+      </label>
 
       <label className="mt-4 block text-sm text-[var(--color-paper-faint)]">
         {t("weeks")}
@@ -737,8 +780,8 @@ function ExitWithGoal({
       <div className="mt-5 flex flex-wrap gap-3">
         <button
           type="button"
-          disabled={title.trim().length === 0}
-          onClick={() => onSubmit(title.trim(), weeks)}
+          disabled={!valid}
+          onClick={() => onSubmit(title.trim(), weeks, detail.trim())}
           className="btn-primary rounded-full px-5 py-2.5 text-sm font-semibold disabled:opacity-50"
         >
           {t("submit")}

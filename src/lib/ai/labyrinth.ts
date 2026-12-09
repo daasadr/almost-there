@@ -4,6 +4,7 @@ import { callStructured, type AiUsage } from "./call";
 import { env } from "@/lib/env";
 import { localeAiNames, type Locale } from "@/i18n/routing";
 import { candidateSchema, type Candidate } from "@/lib/labyrinth/walk";
+import { MAX_GOAL_TITLE } from "@/lib/demo-validation";
 
 /**
  * Tři místa, kde v labyrintu promluví model.
@@ -25,6 +26,15 @@ import { candidateSchema, type Candidate } from "@/lib/labyrinth/walk";
  * a na šest týdnů až dva roky. „Být spokojenější" projde každou
  * kontrolou smyslu a plánovač si na něm vyláme zuby.
  */
+
+/**
+ * Kolik znaků smí mít název, jak se to řekne modelu.
+ *
+ * Schválně méně, než pojme formulář cíle (`MAX_GOAL_TITLE`): model
+ * znaky nepočítá přesně a čeština je dlouhá. S rezervou se do
+ * formuláře vejde skoro vždycky; co se přesto nevejde, zkrátí předání.
+ */
+const TITLE_HINT = MAX_GOAL_TITLE - 20;
 
 const SHARED = `You are helping one person find a goal worth setting. They came to a goal-planning app, could not name a goal, and walked through a set of questions that never asked them what they want — because almost nobody can answer that directly.
 
@@ -58,6 +68,7 @@ Every candidate must:
 
 - Be grounded in their own answers. The "why" field lists the specific things they said that this came out of, in their words as far as possible. A candidate you cannot ground is a candidate you must not offer.
 - Be checkable: a person reading it at the deadline can answer yes or no. "Get better at drawing" is not checkable. "Draw a recognisable portrait from life in under an hour" is.
+- Have a short, plain title: at most ${TITLE_HINT} characters, a few matter-of-fact words naming the thing to do, like a heading in a to-do list. No reasons, no conditions, no sub-clauses. Everything else that makes the goal precise — what exactly counts as done, the scope, any conditions — goes into "detail", which is where the planner reads it.
 - Fit in six weeks to two years, and say how many weeks. Under six weeks there is nothing to plan; over two years nobody reads the plan.
 - Be something they could start on a Monday. Not a state of mind, not a resolution — a thing to do.
 - Be theirs, not the obvious one. If their answers point at a well-worn goal, take the version of it that fits what they actually said rather than the version everyone picks.
@@ -104,7 +115,12 @@ const CANDIDATES_JSON_SCHEMA = {
           id: { type: "string", description: "Short slug, a-z and dashes." },
           title: {
             type: "string",
-            description: "The goal itself, one line, checkable.",
+            description: `Short matter-of-fact name of the goal, at most ${TITLE_HINT} characters.`,
+          },
+          detail: {
+            type: "string",
+            description:
+              "The goal in full, addressed to the person: what exactly counts as done at the deadline, the scope and anything else that makes it precise. Two to four sentences.",
           },
           why: {
             type: "array",
@@ -130,7 +146,7 @@ const CANDIDATES_JSON_SCHEMA = {
               "True when the goal touches health, food, exercise or mental state.",
           },
         },
-        required: ["id", "title", "why", "asks", "gives", "weeks", "sensitive"],
+        required: ["id", "title", "detail", "why", "asks", "gives", "weeks", "sensitive"],
         additionalProperties: false,
       },
     },
