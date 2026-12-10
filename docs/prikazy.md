@@ -55,6 +55,26 @@ Stáhne změny z GitHubu, přestaví image, pustí migrace databáze,
 restartuje aplikaci a počká, až odpoví. Migrace jdou **jen** touhle
 cestou — obyčejný `docker compose up -d --build` je přeskočí.
 
+Když nová verze neodpoví, skript **sám vrátí předchozí** a skončí chybou.
+Log nepovedené verze zůstane v `.deploy/last-failure.log`.
+
+Návrat ručně — aplikace odpovídá, ale chová se špatně:
+
+```bash
+./deploy/deploy.sh rollback
+```
+
+Přepne na image `almostthere:previous`, takže trvá chvíli, ne dvě hodiny.
+Drží se jen jedna předchozí verze.
+
+**Databáze se nevrací.** Když nová verze nějaký sloupec přejmenovala nebo
+smazala, stará by nad ní padala, a skript návrat odmítne. Pak je správná
+cesta opravit chybu a nasadit znovu. `rollback --force` kontrolu přeskočí;
+je pro případ, kdy je napůl funkční aplikace lepší než žádná.
+
+> **Nepoužívat** `docker image prune -a` ani `docker system prune -a`,
+> ani kvůli jinému projektu na serveru: smažou i `almostthere:previous`.
+
 Restart bez nové verze (třeba po změně `.env`):
 
 ```bash

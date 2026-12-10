@@ -429,7 +429,8 @@ Server: Hetzner VPS, `46.224.46.43`, sdílený se třemi dalšími projekty.
 | familyfood | zatím nenasazeno | 3004 (vyhrazeno) |
 
 Aplikace poslouchá jen na `127.0.0.1`, ven ji pouští nginx s certifikátem
-od Let's Encrypt. Nasazení novou verzí: `./deploy/deploy.sh`.
+od Let's Encrypt. Nasazení novou verzí: `./deploy/deploy.sh`, návrat
+k předchozí: `./deploy/deploy.sh rollback` (viz `docs/prikazy.md`).
 
 ### Úlohy v systému
 

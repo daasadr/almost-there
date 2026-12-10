@@ -264,8 +264,10 @@ cd /opt/almostthere
 ./deploy/deploy.sh
 ```
 
-Skript stáhne změny, přestaví image, restartuje kontejner a počká,
-až aplikace odpoví. Když neodpoví do minuty, skončí chybou.
+Skript stáhne změny, přestaví image, pustí migrace, vymění kontejner
+a počká, až aplikace odpoví. Když neodpoví do minuty a půl, vrátí
+předchozí verzi a skončí chybou. Uklízí až po úspěchu. Návrat ručně
+a jeho meze jsou v [docs/prikazy.md](docs/prikazy.md).
 
 ### Provozní příkazy
 
