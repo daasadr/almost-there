@@ -253,6 +253,21 @@ export const block: MotivationBlock = {
       "Ať dnes něco zkusíš.",
     ],
   },
+  {
+    title: "Když čas letí, přestaň říkat „někdy“",
+    paragraphs: [
+      "Ahoj, ty s krátkým dnem,",
+      "znáš to taky? Člověk se do něčeho pustí, a najednou jsou pryč dvě hodiny a hotového je mnohem míň, než se čekalo. Spousta lidí dnes říká totéž: dny jako by měly šestnáct hodin místo čtyřiadvaceti. Proč to tak je, zůstává otevřená otázka — hodiny jdou pořád stejně. Možná je to víc podnětů a víc přepínání. Ten pocit je ale skutečný a dá se s ním pracovat.",
+      "Návrat ke starému tempu většinou nevyjde, ani přes digitální detox, ani přes meditaci. Užitečnější je zeptat se jinak: jak si den uspořádat tak, aby s rychlým časem počítal? Jako s nocí. Dá se předstírat, že je pořád den, nebo jí dát místo — světlo, spánek, klid.",
+      "Starý rytmus stál na větách „udělám to někdy“ a „na to bude ještě čas“. V rychlém čase se z nich stávají dluhy, které visí v hlavě a berou pozornost, aniž by cokoliv vrátily. Odtud ten pocit, že je člověk pořád dva kroky pozadu. Takže první pravidlo: každé „někdy“ dostane datum v kalendáři, nebo se škrtne. Důležité teď. Nedůležité vůbec.",
+      "Zbytek drží pár jednoduchých zvyků. Co se má udělat, patří na papír, ne do hlavy — hlava je na přemýšlení, ne na skladování seznamů. Večer napsat, co je zítra nejdůležitější, a dát tomu ranní hodiny. Velkou věc rozsekat na kroky, které mají jasné „hotovo“, a vždycky znát ten další. Úkolu dát začátek i konec, klidně časovačem. A drobnosti jako maily nebo úklid dělat v dávkách, ne po kapkách celý den.",
+      "Den, ve kterém je všechno stejně důležité, ale žádný postup nezachrání. Proto málo cílů, vybraných přísně podle jedné otázky: bude na tom záležet, až se za tímhle rokem ohlédnu? Co neprojde, se nedělá ani napůl. A když je jasné, co je důležité, není proč přešlapovat. Rozhodnutí nemusí být dokonalé, aby bylo dobré; většinu jde opravit cestou.",
+      "Rychlý čas se dá dokonce trochu natáhnout. Dny splývají, když jsou stejné, a pamatují se podle toho, co v nich bylo jiné. Stačí jednou až třikrát denně něco malého a nezvyklého: rychlá kresba, deset minut běhu po nové trase, stojka, chvíle tance, i když se někdo dívá. Rozpaky trvají minutu, zážitek zůstane.",
+      "To, že čas letí, přitom neznamená honit se. Plánuj jen asi sedmdesát procent dne a zbytek nech jako rezervu. Odpočinek zapiš do kalendáře jako první, ne ze zbytků: půl hodiny procházky bez telefonu, bez filmu, bez ničeho.",
+      "Kratší čas nemusí znamenat smutek ani spěch. Spíš tichou jasnost: co z toho, co dnes dělám, má opravdu váhu? Tomu dej přednost a ze seznamu úkolů se stane dar.",
+      "Ať máš dnes o jedno „někdy“ míň.",
+    ],
+  },
   ],
 
   en: [
@@ -501,6 +516,21 @@ export const block: MotivationBlock = {
       "May you try something today.",
     ],
   },
+  {
+    title: "When time flies, stop saying “someday”",
+    paragraphs: [
+      "Hi, you with too few hours in the day,",
+      "does this sound familiar? You start on something, and suddenly two hours are gone and far less is done than you expected. Many people say the same thing these days: as if a day had sixteen hours instead of twenty-four. Why that is remains an open question — the clocks run as they always did. Perhaps it is more stimuli and more switching. But the feeling is real, and you can work with it.",
+      "Going back to the old pace rarely works, whether through a digital detox or meditation. It is more useful to ask differently: how do you arrange a day so that it counts on fast time? Like the night. You can pretend it is still daytime, or you can give the night its place — light, sleep, quiet.",
+      "The old rhythm rested on sentences like “I’ll do it someday” and “there’s still time for that”. In fast time they turn into debts that hang in your head and take attention without giving anything back. That is where the feeling of always being two steps behind comes from. So the first rule: every “someday” either gets a date in the calendar or gets crossed out. The important now. The unimportant not at all.",
+      "A few simple habits hold the rest. What needs doing goes on paper, not in your head — the head is for thinking, not for storing lists. In the evening, write down what matters most tomorrow and give it the morning hours. Cut a big thing into steps that each have a clear “done”, and always know the next one. Give a task a start and an end; a timer helps. And do small things like email or tidying in batches, not in drips all day.",
+      "Still, no method rescues a day in which everything is equally important. So: few goals, chosen strictly by one question — will this matter when I look back on this year? Whatever doesn’t pass isn’t done, not even halfway. And once it is clear what matters, there is no reason to hover. A decision doesn’t have to be perfect to be good; most can be corrected along the way.",
+      "Fast time can even be stretched a little. Days blur when they are alike, and they are remembered by what was different in them. One to three times a day, something small and unusual is enough: a quick sketch, ten minutes running a new route, a handstand, a moment of dancing even if someone is watching. Embarrassment lasts a minute; the experience stays.",
+      "And time flying doesn’t mean rushing. Plan only about seventy percent of the day and keep the rest as reserve. Put rest in the calendar first, not out of the leftovers: half an hour of walking without a phone, without a film, without anything.",
+      "Less time doesn’t have to mean sadness or hurry. Rather a quiet clarity: of everything I do today, what really carries weight? Give that priority, and the to-do list turns into a gift.",
+      "May you have one “someday” fewer today.",
+    ],
+  },
   ],
 
   de: [
@@ -747,6 +777,21 @@ export const block: MotivationBlock = {
       "Die Menschen, die am weitesten kommen, sind nicht die, die nie gestolpert sind. Es sind die, die danach weitergegangen sind und die Erkenntnis mitgenommen haben statt der Scham.",
       "Die Erlaubnis, es beim ersten Mal nicht hinzubekommen, hast du bereits. Nur hat sie niemand laut ausgesprochen, weil das niemand muss.",
       "Mögest du heute etwas versuchen.",
+    ],
+  },
+  {
+    title: "Wenn die Zeit rast, lass das „irgendwann“",
+    paragraphs: [
+      "Hallo, du mit zu wenigen Stunden im Tag,",
+      "kennst du das? Man fängt etwas an, und plötzlich sind zwei Stunden weg und viel weniger ist geschafft als erwartet. Viele sagen heute dasselbe: als hätte ein Tag sechzehn Stunden statt vierundzwanzig. Warum das so ist, bleibt eine offene Frage — die Uhren laufen wie immer. Vielleicht sind es mehr Reize und mehr Wechsel. Aber das Gefühl ist echt, und man kann damit arbeiten.",
+      "Zurück zum alten Tempo klappt selten, weder mit Digital Detox noch mit Meditation. Nützlicher ist eine andere Frage: Wie richtet man einen Tag so ein, dass er mit schneller Zeit rechnet? Wie mit der Nacht. Man kann so tun, als wäre immer noch Tag, oder der Nacht ihren Platz geben — Licht, Schlaf, Ruhe.",
+      "Der alte Rhythmus stand auf Sätzen wie „Das mache ich irgendwann“ und „Dafür ist noch Zeit“. In schneller Zeit werden daraus Schulden, die im Kopf hängen und Aufmerksamkeit kosten, ohne etwas zurückzugeben. Daher das Gefühl, immer zwei Schritte hinterher zu sein. Also die erste Regel: Jedes „irgendwann“ bekommt ein Datum im Kalender oder wird gestrichen. Das Wichtige jetzt. Das Unwichtige gar nicht.",
+      "Den Rest tragen ein paar einfache Gewohnheiten. Was zu tun ist, gehört aufs Papier, nicht in den Kopf — der Kopf ist zum Denken da, nicht zum Aufbewahren von Listen. Abends aufschreiben, was morgen am wichtigsten ist, und ihm die Morgenstunden geben. Eine große Sache in Schritte zerlegen, die jeweils ein klares „fertig“ haben, und immer den nächsten kennen. Einer Aufgabe Anfang und Ende geben, ein Timer hilft. Und Kleinkram wie E-Mails oder Aufräumen gebündelt erledigen, nicht tröpfchenweise den ganzen Tag.",
+      "Einen Tag, an dem alles gleich wichtig ist, rettet allerdings keine Methode. Darum: wenige Ziele, streng ausgewählt nach einer Frage — wird das zählen, wenn ich auf dieses Jahr zurückschaue? Was nicht besteht, wird nicht gemacht, auch nicht halb. Und wenn klar ist, was wichtig ist, gibt es keinen Grund zu zögern. Eine Entscheidung muss nicht perfekt sein, um gut zu sein; die meisten lassen sich unterwegs korrigieren.",
+      "Schnelle Zeit lässt sich sogar ein wenig dehnen. Tage verschwimmen, wenn sie gleich sind, und man erinnert sich an sie durch das, was anders war. Ein- bis dreimal am Tag reicht etwas Kleines, Ungewohntes: eine schnelle Skizze, zehn Minuten Laufen auf einer neuen Strecke, ein Handstand, ein Moment Tanzen, auch wenn jemand zusieht. Die Verlegenheit dauert eine Minute, das Erlebnis bleibt.",
+      "Dass die Zeit rast, heißt dabei nicht, sich zu hetzen. Plane nur etwa siebzig Prozent des Tages und lass den Rest als Reserve. Trag die Erholung zuerst in den Kalender ein, nicht aus den Resten: eine halbe Stunde Spazieren ohne Handy, ohne Film, ohne alles.",
+      "Weniger Zeit muss weder Traurigkeit noch Eile bedeuten. Eher eine stille Klarheit: Was von allem, was ich heute tue, hat wirklich Gewicht? Dem gib Vorrang, und aus der To-do-Liste wird ein Geschenk.",
+      "Ein „irgendwann“ weniger für heute.",
     ],
   },
   ],

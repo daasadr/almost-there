@@ -420,6 +420,8 @@ je horní hranice, kterou nechceme, ne cíl**.
 ## 6. Provoz
 
 Server: Hetzner VPS, `46.224.46.43`, sdílený se třemi dalšími projekty.
+Přihlašuje se přes Tailscale: `ssh dasauser@box-4h2q.taildafd82.ts.net`.
+Dřívější `root@` na veřejnou IP už neplatí.
 
 | Projekt | Doména | Port |
 |---|---|---|

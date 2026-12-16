@@ -38,7 +38,7 @@ by na internetu přihlašovací stránka k datům o návštěvnosti.
 Přes SSH tunel z notebooku:
 
 ```sh
-ssh -L 3100:127.0.0.1:3100 root@46.224.46.43
+ssh -L 3100:127.0.0.1:3100 dasauser@box-4h2q.taildafd82.ts.net
 ```
 
 Nechat okno otevřené a v prohlížeči jít na `http://localhost:3100`.

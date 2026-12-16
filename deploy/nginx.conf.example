@@ -182,7 +182,7 @@ server {
     #
     # Nástěnka tudy nechodí. Ta si tahá assety z kořene a pod
     # podsložkou běžet neumí; na správu se chodí tunelem:
-    #   ssh -L 3100:127.0.0.1:3100 root@<server>
+    #   ssh -L 3100:127.0.0.1:3100 dasauser@<server>
     location = /stats/script.js {
         proxy_pass http://almostthere_umami/script.js;
         proxy_http_version 1.1;

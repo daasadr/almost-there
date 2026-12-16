@@ -4,6 +4,7 @@ Taháček na provoz AlmostThere. Všechno kromě posledního oddílu se
 spouští **na serveru** v adresáři projektu:
 
 ```bash
+ssh dasauser@box-4h2q.taildafd82.ts.net   # přes Tailscale
 cd /opt/almostthere
 ```
 
@@ -18,7 +19,7 @@ cd /opt/almostthere
 |---|---|
 | Správa uživatelů | `https://almost-there.eu/cs/administratorka` |
 | Hlášení od uživatelů | `https://almost-there.eu/cs/administratorka#hlaseni` |
-| Měření (Umami) | `https://almost-there.eu/stats/` |
+| Měření (Umami) | jen SSH tunelem, viz [umami.md](umami.md) |
 
 Do správy se chodí **až po přihlášení**. Nepřihlášenému (i komukoli,
 kdo není v `ADMIN_EMAILS`) adresa vrátí obyčejnou 404, ne přesměrování

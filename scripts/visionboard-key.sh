@@ -10,7 +10,7 @@
 #
 # Soukromý klíč se schválně nikam nevypisuje. Co se objeví na obrazovce,
 # to se jednou zkopíruje i tam, kam nemá. Potřebuješ-li zálohu, stáhni
-# si rovnou soubor: scp root@server:/opt/almostthere/visionboard-license.pem .
+# si rovnou soubor: scp dasauser@box-4h2q.taildafd82.ts.net:/opt/almostthere/visionboard-license.pem .
 #
 # Spustit znovu je bezpečné jen dokud se klíčem nepodepsaly licence —
 # nový klíč zneplatní všechny vydané. Skript se proto ptá.

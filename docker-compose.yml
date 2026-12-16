@@ -201,7 +201,7 @@ services:
       # důvod, proč Umami hostujeme sami.
       #
       # Na správu se chodí tunelem, ne z internetu:
-      #   ssh -L 3100:127.0.0.1:3100 root@<server>
+      #   ssh -L 3100:127.0.0.1:3100 dasauser@<server>
       # a pak http://localhost:3100. Nástěnka si assety tahá z kořene,
       # takže pod podsložkou běžet neumí — a tohle má navíc tu výhodu,
       # že se k ní zvenčí nikdo nedostane.
