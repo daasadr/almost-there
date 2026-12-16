@@ -1338,6 +1338,95 @@
       "title": "Vision Board",
       "body": "A dream board for your desktop. You arrange photos and words of where you are heading, and it reminds you by itself. Free for everyone registered here.",
       "more": "See what it does"
+    },
+    "year2027": {
+      "card": {
+        "eyebrow": "A New Year gift",
+        "title": "Where I'm Heading 2027",
+        "body": "A free worksheet for the holidays: sit down with a pencil, take your time and name your goals for the year ahead.",
+        "more": "Take a look and download",
+        "download": "Download PDF"
+      },
+      "metaTitle": "Where I'm Heading 2027 — a free goal-setting worksheet",
+      "metaDescription": "Nine printable pages that take you over the holidays from wishes to named goals for 2027. Free, no account needed.",
+      "eyebrow": "A New Year gift · free",
+      "title": "Where I'm Heading",
+      "year": "2027",
+      "subtitle": "A worksheet for a quiet evening over the holidays, to name where you want to get to next year.",
+      "lead": "Nine printable pages take you from quiet wishes to goals with numbers and dates. By the end you will have your three most important goals for 2027 on paper, each with the day you want it done.",
+      "download": "Download for free",
+      "print": "Print it now",
+      "printing": "Opening print…",
+      "facts": {
+        "pages": "9 A4 pages",
+        "time": "60–90 minutes",
+        "account": "no account",
+        "free": "free"
+      },
+      "previewAlt": "Preview of the Where I'm Heading 2027 worksheet: cover page, a goal card and the page with three goals",
+      "why": {
+        "title": "If you don't choose a direction, circumstances will",
+        "p1": "Most years don't start with a decision. They just arrive. Work brings tasks, people bring expectations, the news brings worries, and the days fill up with whatever is loudest. Without a direction of your own you have nothing to say no by. You go wherever the current takes you, and most of your strength goes into keeping your head above water.",
+        "p2": "That is how a generic life happens. Not a bad one, just nobody's. Put together from other people's wishes, sensible compromises and things that are simply done that way. Plenty of people live it, and hardly anyone chose it.",
+        "p3": "As long as a wish is only a feeling, there is nothing you can do with it. Once you write it down, with a number, a place and a date, it takes shape. And anything with a shape can be planned and done.",
+        "p4": "And almost every time, something else happens too: while you write, wishes turn up that you had no idea about. They were there all along. Nobody had ever asked.",
+        "quote": "2027 is yours. Don't live it generically."
+      },
+      "ritual": {
+        "title": "Make an occasion of it",
+        "p1": "Between Christmas and New Year, time stands still for a while. Nobody wants anything, it gets dark early and the days lose their usual shape. The year offers no better moment to look ahead.",
+        "p2": "Treat it like a holiday film, except this time you are watching your own wishes, dreams and goals. And what they could become next year.",
+        "items": {
+          "cozy": {
+            "title": "Make some tea",
+            "body": "A warm mug, a blanket, a candle. Comfort is not indulgence here. Nobody dreams in a hurry."
+          },
+          "pencil": {
+            "title": "Pick up a pencil",
+            "body": "Writing by hand slows you down, which is exactly the point. Leave your phone in another room."
+          },
+          "slow": {
+            "title": "Take your time",
+            "body": "Spread it over two evenings if you like. The first is for dreaming, the second for reality and concrete goals."
+          },
+          "dream": {
+            "title": "Let yourself drift",
+            "body": "Write freely at the start. Nothing is too big or too silly. Precision comes by itself towards the end."
+          }
+        }
+      },
+      "inside": {
+        "title": "What's waiting on the page",
+        "parts": {
+          "p1": {
+            "title": "What draws me",
+            "body": "Clues to where you are drawn: what makes you lose track of time, who you quietly envy. One ordinary day five years from now. And the character you want to be in the game of your life."
+          },
+          "p2": {
+            "title": "From dreams to direction",
+            "body": "Big dreams for years ahead, and for each one the piece that can be done in 2027. Plus challenges you want to take on just for the joy of it."
+          },
+          "p3": {
+            "title": "Reality",
+            "body": "What you can do right away, what will be uncomfortable and what is not possible yet. And what would make the road much easier."
+          },
+          "p4": {
+            "title": "Making it real",
+            "body": "Three goals that will come true. A card for each, with the day it's done, milestones and a first step within seven days."
+          },
+          "final": {
+            "title": "A page to pin up",
+            "body": "Your three goals, three words and your signature. Put it where you will see it every day."
+          }
+        }
+      },
+      "closing": {
+        "title": "Make it your year",
+        "body": "The worksheet is free and it's yours alone. Nothing is sent anywhere and nothing is asked of you. Print two copies if you like, one for you and one for someone close.",
+        "app": "Once your three goals are on paper, AlmostThere turns each one into a plan by months and weeks, right down to what to do today.",
+        "appLink": "See how it works",
+        "otherLanguages": "Other languages"
+      }
     }
   },
   "templates": {

@@ -1338,6 +1338,95 @@
       "title": "Vision Board",
       "body": "Nástěnka snů na plochu počítače. Poskládáš si na ni fotky a slova toho, kam míříš, a ona se ti pak sama připomíná. Má ji zdarma každý, kdo je tady zaregistrovaný.",
       "more": "Podívat se, co umí"
+    },
+    "year2027": {
+      "card": {
+        "eyebrow": "Dárek k Novému roku",
+        "title": "Kam mířím 2027",
+        "body": "Pracovní list zdarma, se kterým si o svátcích v klidu, s tužkou v ruce, pojmenuješ cíle na příští rok.",
+        "more": "Podívat se a stáhnout",
+        "download": "Stáhnout PDF"
+      },
+      "metaTitle": "Kam mířím 2027 — pracovní list na cíle zdarma",
+      "metaDescription": "Devět stran k vytištění, které tě o svátcích provedou od přání k pojmenovaným cílům na rok 2027. Zdarma, bez registrace.",
+      "eyebrow": "Dárek k Novému roku · zdarma",
+      "title": "Kam mířím",
+      "year": "2027",
+      "subtitle": "Pracovní list, se kterým si o svátcích v klidu pojmenuješ, kam chceš v příštím roce dojít.",
+      "lead": "Devět stran k vytištění tě provede od tichých přání k cílům s čísly a daty. Na konci budou na papíře tři nejdůležitější cíle na rok 2027, každý se dnem, kdy ho chceš mít splněný.",
+      "download": "Stáhnout zdarma",
+      "print": "Rovnou vytisknout",
+      "printing": "Otevírám tisk…",
+      "facts": {
+        "pages": "9 stran A4",
+        "time": "60–90 minut",
+        "account": "bez registrace",
+        "free": "zdarma"
+      },
+      "previewAlt": "Ukázka pracovního listu Kam mířím 2027: titulní strana, karta cíle a stránka se třemi cíli",
+      "why": {
+        "title": "Když si směr neurčíš, určí ho okolnosti",
+        "p1": "Většina roků nezačne rozhodnutím. Prostě přijdou. Práce přinese úkoly, okolí očekávání, zprávy starosti, a dny se zaplní tím, co je zrovna nejhlasitější. Bez vlastního směru nemáš podle čeho říct ne. Jdeš tam, kam tě to zrovna nese, a většina síly padne na to udržet se nad vodou.",
+        "p2": "Tak vzniká obecný život. Ne špatný, jen ničí. Poskládaný z cizích přání, rozumných kompromisů a věcí, které se tak prostě dělají. Žije ho spousta lidí a málokdo si ho vybral.",
+        "p3": "Dokud jsou přání jen pocit, nedá se s nimi nic dělat. Až když je napíšeš, s číslem, místem a datem, dostanou tvar. A co má tvar, to se dá naplánovat a udělat.",
+        "p4": "A skoro pokaždé se stane ještě jedna věc: při psaní se vynoří přání, o kterých nebylo ani tušení. Byla tam celou dobu, jen se na ně nikdy nikdo nezeptal.",
+        "quote": "Rok 2027 je tvůj. Nežij ho obecně."
+      },
+      "ritual": {
+        "title": "Udělej si z toho svátek",
+        "p1": "Mezi Vánocemi a Novým rokem se čas na chvíli zastaví. Nikdo nic nechce, venku je brzy tma a dny nemají obvyklý tvar. Lepší chvíli na pohled dopředu rok nenabízí.",
+        "p2": "Ber to jako sváteční pohádku, jen tentokrát se díváš na vlastní přání, sny a cíle. A na to, co z nich v příštím roce může být.",
+        "items": {
+          "cozy": {
+            "title": "Uvař si čaj",
+            "body": "Teplý hrnek, deka, svíčka. Pohodlí tu není rozmazlování. Ve spěchu a v napětí se nesní."
+          },
+          "pencil": {
+            "title": "Vezmi tužku",
+            "body": "Psaní rukou zpomalí, a o to přesně jde. Telefon nech v jiné místnosti."
+          },
+          "slow": {
+            "title": "Nespěchej",
+            "body": "Klidně na dva večery. První patří snění, druhý realitě a konkrétním cílům."
+          },
+          "dream": {
+            "title": "Nech se unést",
+            "body": "Na začátku piš volně. Nic není moc velké ani moc hloupé. Přesnost přijde ke konci sama."
+          }
+        }
+      },
+      "inside": {
+        "title": "Co tě na papíře čeká",
+        "parts": {
+          "p1": {
+            "title": "Co mě táhne",
+            "body": "Stopy, které prozradí, kam tě to táhne: u čeho zapomínáš na čas a komu potichu závidíš. Jeden obyčejný den za pět let. A postava, kterou chceš ve hře svého života být."
+          },
+          "p2": {
+            "title": "Od snů ke směru",
+            "body": "Velké sny na roky dopředu a ke každému kus, který může být hotový v roce 2027. K tomu výzvy, které chceš zažít jen tak, pro radost."
+          },
+          "p3": {
+            "title": "Realita",
+            "body": "Co jde hned, co bude nepohodlné a co zatím ne. A co by ti cestu zásadně usnadnilo."
+          },
+          "p4": {
+            "title": "Zhmotnění",
+            "body": "Tři cíle, které se stanou skutečností. Ke každému karta s dnem splnění, milníky a prvním krokem do sedmi dnů."
+          },
+          "final": {
+            "title": "Stránka k pověšení",
+            "body": "Tvoje tři cíle, tři slova a podpis. Pověs si ji tam, kde ji uvidíš každý den."
+          }
+        }
+      },
+      "closing": {
+        "title": "Ať je to tvůj rok",
+        "body": "List je zdarma a patří jen tobě. Nikam se nic neodesílá a nic se po tobě nechce. Vytiskni si ho třeba hned dvakrát, jednou pro sebe a jednou pro někoho blízkého.",
+        "app": "Až budou tři cíle na papíře, AlmostThere z každého udělá plán po měsících a týdnech, až na to, co udělat dnes.",
+        "appLink": "Jak to funguje",
+        "otherLanguages": "Další jazyky"
+      }
     }
   },
   "templates": {

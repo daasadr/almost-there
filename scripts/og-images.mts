@@ -203,7 +203,99 @@ ${rendered}
         fill="#9db3a5">${escape(note)}</text>`);
 }
 
+/**
+ * Pracovní list „Kam mířím 2027“.
+ *
+ * Jediný obrázek, na kterém je vidět samotná věc: tři listy papíru
+ * rozložené do vějíře. Sdílí se jako dárek, a dárek se pozná podle
+ * toho, že ho je vidět — samotný nadpis by vypadal jako další článek.
+ * Text proto dostane jen levou polovinu.
+ */
+function worksheetCard({
+  eyebrow,
+  title,
+  year,
+  note,
+  pages,
+}: {
+  eyebrow: string;
+  title: string;
+  year: string;
+  note: string;
+  /** Tři strany listu jako data URI, zezadu dopředu. */
+  pages: string[];
+}): string {
+  const lines = wrap(title, 16, 2);
+  const sheetW = 270;
+  const sheetH = Math.round((sheetW * 1075) / 760);
+  const fan = [
+    { x: 700, y: 150, angle: -9 },
+    { x: 905, y: 140, angle: 8 },
+    { x: 800, y: 118, angle: -1 },
+  ];
+
+  const sheets = pages
+    .map((page, index) => {
+      const { x, y, angle } = fan[index];
+      const cx = x + sheetW / 2;
+      const cy = y + sheetH / 2;
+      return `  <g transform="rotate(${angle} ${cx} ${cy})">
+    <rect x="${x + 6}" y="${y + 14}" width="${sheetW}" height="${sheetH}" rx="6" fill="#000" opacity="0.45" filter="url(#soft)"/>
+    <image href="${page}" x="${x}" y="${y}" width="${sheetW}" height="${sheetH}"/>
+    <rect x="${x}" y="${y}" width="${sheetW}" height="${sheetH}" fill="none" stroke="#ffffff" stroke-opacity="0.25"/>
+  </g>`;
+    })
+    .join("\n");
+
+  const rendered = lines
+    .map(
+      (line, index) => `  <text x="80" y="${270 + index * 70}" font-family="${FONT}" font-size="62"
+        font-weight="700" fill="#e8f0ea">${escape(line)}</text>`,
+    )
+    .join("\n");
+  const yearY = 270 + lines.length * 70 + 40;
+
+  return frame(`  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <radialGradient id="warm" cx="0.72" cy="0.55" r="0.5">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#warm)"/>
+${sheets}
+
+  <text x="80" y="200" font-family="${FONT}" font-size="24"
+        font-weight="600" fill="#9db3a5" letter-spacing="3">${escape(eyebrow.toUpperCase())}</text>
+${rendered}
+  <text x="80" y="${yearY}" font-family="${FONT}" font-size="108"
+        font-weight="700" fill="url(#brand)">${escape(year)}</text>
+  <text x="80" y="${yearY + 58}" font-family="${FONT}" font-size="26"
+        fill="#9db3a5">${escape(note)}</text>`);
+}
+
+/**
+ * Strana listu pro vložení do SVG. Náhledy leží v public/extras/2027.
+ *
+ * Převádí se do PNG: vykreslovač SVG v sharpu vložené WebP tiše
+ * vynechá a z listů by zbyly jen prázdné obrysy.
+ */
+async function pageDataUri(locale: Locale, page: number): Promise<string> {
+  const png = await sharp(`public/extras/2027/${locale}-p${page}.webp`).png().toBuffer();
+  return `data:image/png;base64,${png.toString("base64")}`;
+}
+
 type Messages = {
+  extras: {
+    year2027: {
+      card: { eyebrow: string };
+      title: string;
+      year: string;
+      facts: Record<"pages" | "time" | "free", string>;
+    };
+  };
   templates: {
     title: string;
     areas: Record<string, string>;
@@ -275,6 +367,18 @@ for (const locale of locales) {
       eyebrow: "Vision Board",
       title: messages.visionboard.landing.title,
       note: messages.visionboard.landing.ogNote,
+    }),
+  );
+
+  const worksheet = messages.extras.year2027;
+  await write(
+    `og-2027-${locale}.png`,
+    worksheetCard({
+      eyebrow: worksheet.card.eyebrow,
+      title: worksheet.title,
+      year: worksheet.year,
+      note: [worksheet.facts.pages, worksheet.facts.time, worksheet.facts.free].join(" · "),
+      pages: await Promise.all([9, 6, 1].map((page) => pageDataUri(locale, page))),
     }),
   );
 

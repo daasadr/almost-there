@@ -95,26 +95,69 @@ const nextConfig: NextConfig = {
              * přesměrovat jinam.
              */
             key: "Content-Security-Policy",
-            value: [
-              "default-src 'self'",
-              "script-src 'self' 'unsafe-inline'",
-              "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob:",
-              "font-src 'self'",
-              "connect-src 'self'",
-              // Platební stránka běží u Stripu, ne v rámu u nás.
-              "frame-src 'none'",
-              "frame-ancestors 'none'",
-              "base-uri 'self'",
-              "form-action 'self'",
-              "object-src 'none'",
-              "upgrade-insecure-requests",
-            ].join("; "),
+            value: contentSecurityPolicy(),
+          },
+        ],
+      },
+      /*
+       * Tisk pracovního listu jedním tlačítkem.
+       *
+       * Tlačítko „vytisknout“ vloží PDF do neviditelného rámu a zavolá
+       * na něm tisk. Jinak by člověk musel PDF otevřít, najít v prohlížeči
+       * tlačítko tisku a teprve pak tisknout — a o to tu jde: aby list
+       * skončil na papíře co nejsnáz.
+       *
+       * Povolení je co nejužší. Do rámu jdou jen naše vlastní soubory
+       * z /downloads a vkládat je smí jen stránka s listem. Pozdější
+       * pravidlo se stejnou hlavičkou přepíše to obecné výš.
+       */
+      {
+        source: "/downloads/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Content-Security-Policy",
+            value: contentSecurityPolicy({ frameAncestors: "'self'" }),
+          },
+        ],
+      },
+      {
+        source: "/:locale/extras/2027",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: contentSecurityPolicy({ frameSrc: "'self'" }),
           },
         ],
       },
     ];
   },
 };
+
+/**
+ * Pravidla pro obsah stránek. Funkce, ne řetězec, kvůli výjimkám pro
+ * tisk pracovního listu (viz `headers`) — kdyby se kopírovala, rozešla
+ * by se při první změně.
+ */
+function contentSecurityPolicy({
+  frameSrc = "'none'",
+  frameAncestors = "'none'",
+}: { frameSrc?: string; frameAncestors?: string } = {}): string {
+  return [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    // Platební stránka běží u Stripu, ne v rámu u nás.
+    `frame-src ${frameSrc}`,
+    `frame-ancestors ${frameAncestors}`,
+    "base-uri 'self'",
+    "form-action 'self'",
+    "object-src 'none'",
+    "upgrade-insecure-requests",
+  ].join("; ");
+}
 
 export default withNextIntl(nextConfig);

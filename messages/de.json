@@ -1338,6 +1338,95 @@
       "title": "Vision Board",
       "body": "Ein Traumboard für den Desktop. Du stellst Fotos und Worte davon zusammen, wohin du willst, und es erinnert dich von selbst. Gratis für alle, die hier registriert sind.",
       "more": "Ansehen, was es kann"
+    },
+    "year2027": {
+      "card": {
+        "eyebrow": "Ein Geschenk zum neuen Jahr",
+        "title": "Wohin ich will 2027",
+        "body": "Ein kostenloses Arbeitsblatt für die Feiertage: in Ruhe, mit dem Stift in der Hand, deine Ziele für das neue Jahr benennen.",
+        "more": "Ansehen und herunterladen",
+        "download": "PDF herunterladen"
+      },
+      "metaTitle": "Wohin ich will 2027 — kostenloses Arbeitsblatt für deine Ziele",
+      "metaDescription": "Neun Seiten zum Ausdrucken, die dich über die Feiertage von Wünschen zu benannten Zielen für 2027 führen. Kostenlos, ohne Anmeldung.",
+      "eyebrow": "Ein Geschenk zum neuen Jahr · kostenlos",
+      "title": "Wohin ich will",
+      "year": "2027",
+      "subtitle": "Ein Arbeitsblatt für einen ruhigen Abend zwischen den Jahren, um zu benennen, wohin du im neuen Jahr willst.",
+      "lead": "Neun Seiten zum Ausdrucken führen dich von leisen Wünschen zu Zielen mit Zahlen und Daten. Am Ende stehen deine drei wichtigsten Ziele für 2027 auf Papier, jedes mit dem Tag, an dem du es erreicht haben willst.",
+      "download": "Kostenlos herunterladen",
+      "print": "Gleich ausdrucken",
+      "printing": "Druck wird geöffnet…",
+      "facts": {
+        "pages": "9 Seiten A4",
+        "time": "60–90 Minuten",
+        "account": "ohne Anmeldung",
+        "free": "kostenlos"
+      },
+      "previewAlt": "Vorschau des Arbeitsblatts Wohin ich will 2027: Titelseite, eine Zielkarte und die Seite mit drei Zielen",
+      "why": {
+        "title": "Wenn du keine Richtung wählst, wählen sie die Umstände",
+        "p1": "Die meisten Jahre beginnen nicht mit einer Entscheidung. Sie kommen einfach. Die Arbeit bringt Aufgaben, das Umfeld Erwartungen, die Nachrichten Sorgen, und die Tage füllen sich mit dem, was gerade am lautesten ist. Ohne eigene Richtung hast du nichts, woran du ein Nein festmachen kannst. Du gehst, wohin es dich gerade treibt, und die meiste Kraft geht dafür drauf, den Kopf über Wasser zu halten.",
+        "p2": "So entsteht ein allgemeines Leben. Kein schlechtes, nur niemandes. Zusammengesetzt aus fremden Wünschen, vernünftigen Kompromissen und Dingen, die man eben so macht. Viele leben es, kaum jemand hat es gewählt.",
+        "p3": "Solange ein Wunsch nur ein Gefühl ist, lässt sich nichts mit ihm anfangen. Erst wenn du ihn aufschreibst, mit Zahl, Ort und Datum, bekommt er eine Form. Und was eine Form hat, lässt sich planen und tun.",
+        "p4": "Und fast jedes Mal passiert noch etwas: Beim Schreiben tauchen Wünsche auf, von denen du nichts geahnt hast. Sie waren die ganze Zeit da. Nur hat nie jemand nach ihnen gefragt.",
+        "quote": "2027 gehört dir. Leb es nicht allgemein."
+      },
+      "ritual": {
+        "title": "Mach ein kleines Fest daraus",
+        "p1": "Zwischen Weihnachten und Neujahr bleibt die Zeit für eine Weile stehen. Niemand will etwas, draußen wird es früh dunkel und die Tage verlieren ihre gewohnte Form. Einen besseren Moment für den Blick nach vorn hat das Jahr nicht.",
+        "p2": "Nimm es wie einen Film an den Feiertagen, nur schaust du diesmal auf deine eigenen Wünsche, Träume und Ziele. Und darauf, was im neuen Jahr aus ihnen werden kann.",
+        "items": {
+          "cozy": {
+            "title": "Koch dir einen Tee",
+            "body": "Eine warme Tasse, eine Decke, eine Kerze. Gemütlichkeit ist hier kein Luxus. In Eile träumt niemand."
+          },
+          "pencil": {
+            "title": "Nimm einen Stift",
+            "body": "Schreiben mit der Hand bremst, und genau darum geht es. Das Handy bleibt in einem anderen Zimmer."
+          },
+          "slow": {
+            "title": "Lass dir Zeit",
+            "body": "Gern an zwei Abenden. Der erste gehört dem Träumen, der zweite der Wirklichkeit und den konkreten Zielen."
+          },
+          "dream": {
+            "title": "Lass dich treiben",
+            "body": "Schreib am Anfang frei. Nichts ist zu groß oder zu albern. Die Genauigkeit kommt gegen Ende von selbst."
+          }
+        }
+      },
+      "inside": {
+        "title": "Was dich auf dem Papier erwartet",
+        "parts": {
+          "p1": {
+            "title": "Was mich anzieht",
+            "body": "Spuren, die verraten, wohin es dich zieht: wobei du die Zeit vergisst und wen du heimlich beneidest. Ein gewöhnlicher Tag in fünf Jahren. Und die Figur, die du im Spiel deines Lebens sein willst."
+          },
+          "p2": {
+            "title": "Von Träumen zur Richtung",
+            "body": "Große Träume für die nächsten Jahre und zu jedem das Stück, das 2027 fertig sein kann. Dazu Herausforderungen, die du einfach aus Freude erleben willst."
+          },
+          "p3": {
+            "title": "Wirklichkeit",
+            "body": "Was sofort geht, was unbequem wird und was noch nicht geht. Und was dir den Weg entscheidend leichter machen würde."
+          },
+          "p4": {
+            "title": "Greifbar machen",
+            "body": "Drei Ziele, die Wirklichkeit werden. Zu jedem eine Karte mit dem Tag des Erreichens, Etappen und einem ersten Schritt innerhalb von sieben Tagen."
+          },
+          "final": {
+            "title": "Eine Seite zum Aufhängen",
+            "body": "Deine drei Ziele, drei Worte und deine Unterschrift. Häng sie dort auf, wo du sie jeden Tag siehst."
+          }
+        }
+      },
+      "closing": {
+        "title": "Mach es zu deinem Jahr",
+        "body": "Das Arbeitsblatt ist kostenlos und gehört nur dir. Nichts wird irgendwohin geschickt und nichts wird von dir verlangt. Druck es ruhig zweimal aus, einmal für dich und einmal für einen lieben Menschen.",
+        "app": "Wenn deine drei Ziele auf dem Papier stehen, macht AlmostThere aus jedem einen Plan nach Monaten und Wochen, bis zu dem, was heute zu tun ist.",
+        "appLink": "So funktioniert es",
+        "otherLanguages": "Weitere Sprachen"
+      }
     }
   },
   "templates": {

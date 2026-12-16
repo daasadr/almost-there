@@ -32,6 +32,9 @@ const PAGES = [
   { path: "/visionboard", priority: 0.9 },
   { path: "/visionboard/download", priority: 0.6 },
   { path: "/guide", priority: 0.7 },
+  // Pracovní list na cíle. Hledá se sezónně („cíle na nový rok“),
+  // a právě tehdy má být k nalezení.
+  { path: "/extras/2027", priority: 0.8 },
   { path: "/terms", priority: 0.3, lastModified: LEGAL_VERSION },
   { path: "/privacy", priority: 0.3, lastModified: LEGAL_VERSION },
 ] as const;
