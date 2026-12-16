@@ -34,7 +34,7 @@ export async function generateMetadata({
   return {
     title: `${t("title")} — AlmostThere`,
     description: t("intro"),
-    ...localeAlternates(locale, "/visionboard/download"),
+    alternates: localeAlternates(locale, "/visionboard/download"),
   };
 }
 

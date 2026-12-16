@@ -29,7 +29,7 @@ export async function generateMetadata({
   return {
     title: `${t("metaTitle")} — AlmostThere`,
     description: t("metaDescription"),
-    ...localeAlternates(locale, "/templates"),
+    alternates: localeAlternates(locale, "/templates"),
     ...pageSocial({
       locale,
       path: "/templates",

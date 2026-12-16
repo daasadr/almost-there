@@ -48,7 +48,7 @@ export async function generateMetadata({
   return {
     title: `${text.title} — AlmostThere`,
     description: text.pitch,
-    ...localeAlternates(locale, `/templates/${id}`),
+    alternates: localeAlternates(locale, `/templates/${id}`),
     // Vlastní obrázek na každou šablonu. Dokud měly všechny ten obecný,
     // vypadal odkaz na maraton v chatu stejně jako odkaz na kreslení —
     // tedy jako reklama na aplikaci, ne jako ta věc, kterou ten člověk

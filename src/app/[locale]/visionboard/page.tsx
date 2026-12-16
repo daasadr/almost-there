@@ -35,7 +35,7 @@ export async function generateMetadata({
   return {
     title: `${t("metaTitle")} — AlmostThere`,
     description: t("subtitle"),
-    ...localeAlternates(locale, "/visionboard"),
+    alternates: localeAlternates(locale, "/visionboard"),
     ...pageSocial({
       locale,
       path: "/visionboard",
