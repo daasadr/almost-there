@@ -1,6 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
+import { db } from "@/lib/db";
 import { env } from "@/lib/env";
 
 /**
@@ -19,13 +20,26 @@ export function isAdminEmail(email: string | null | undefined): boolean {
 
 export type AdminSession = { id: string; email: string };
 
-/** Pro stránky. Vrací `null`, když přihlášený správcem není. */
+/**
+ * Pro stránky. Vrací `null`, když přihlášený správcem není.
+ *
+ * Adresa musí být ověřená. Registrace heslem pustí dovnitř i bez toho,
+ * takže kdo by si jako první založil účet na adresu ze seznamu správců,
+ * dostal by se do správy, aniž by tu schránku kdy viděl.
+ */
 export async function currentAdmin(): Promise<AdminSession | null> {
   const session = await auth();
   const email = session?.user?.email;
 
   if (!session?.user?.id || !isAdminEmail(email)) return null;
-  return { id: session.user.id, email: email! };
+
+  const user = await db.user.findUnique({
+    where: { id: session.user.id },
+    select: { email: true, emailVerified: true },
+  });
+  if (!user?.emailVerified || !isAdminEmail(user.email)) return null;
+
+  return { id: session.user.id, email: user.email };
 }
 
 type AdminGuard =

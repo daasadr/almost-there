@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
+import { isPublicPushEndpoint } from "@/lib/push-endpoint";
 import { DEFAULT_THEME, THEMES } from "@/lib/theme";
 
 export const runtime = "nodejs";
@@ -15,7 +16,7 @@ export const runtime = "nodejs";
  */
 
 const bodySchema = z.object({
-  endpoint: z.string().url().max(1000),
+  endpoint: z.string().url().max(1000).refine(isPublicPushEndpoint),
   keys: z.object({
     p256dh: z.string().min(1).max(200),
     auth: z.string().min(1).max(200),
