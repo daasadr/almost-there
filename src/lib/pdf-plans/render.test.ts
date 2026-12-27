@@ -163,7 +163,9 @@ describe("renderPlanPdf", () => {
     const stran = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? [])
       .length;
     expect(stran).toBeGreaterThan(3);
-  });
+    // Sazba tolika stran trvá i na volném stroji skoro pět vteřin, což je
+    // výchozí limit. Na vytíženém by test padal, aniž by bylo co opravit.
+  }, 30_000);
 });
 
 /**
