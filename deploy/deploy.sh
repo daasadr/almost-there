@@ -259,7 +259,18 @@ echo "==> Sestavuji image"
 # z neaktivních profilů `docker compose build` bez vyjmenování přeskočí.
 # Následné `run` by pak použilo starý image, ve kterém nové migrace ještě
 # nejsou — a nová verze aplikace by běžela nad starým schématem.
-docker compose build app migrate
+#
+# `--pull` se ptá po novější podobě základního obrazu. Bez něj Docker
+# staví pořád nad tím `node:22-alpine`, který si stáhl kdysi poprvé,
+# a bezpečnostní opravy Node se na server nedostanou.
+docker compose build --pull app migrate
+
+echo "==> Stahuji opravy databáze a měření"
+# Totéž pro hotové obrazy: samotné `up` se po novějším neptá. Řady jsou
+# dané v docker-compose.yml, takže Postgres zůstane na své hlavní verzi.
+# Když se stažení nepovede, nasazení nepadá — poběží dosavadní podoba.
+docker compose pull db umami ||
+  echo "VAROVÁNÍ: nové obrazy databáze nebo Umami se nestáhly." >&2
 
 echo "==> Spouštím databázi"
 docker compose up -d --wait db

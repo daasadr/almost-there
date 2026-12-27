@@ -174,7 +174,7 @@ server {
     # blokovač reklam podle jména domény a naměřená čísla jsou pak
     # tiše nižší, než jaká jsou doopravdy.
     #
-    # Lomítko na konci `proxy_pass` je to podstatné: usekne prefix
+    # Celá cesta v `proxy_pass` je to podstatné: nahradí adresu i s prefixem
     # `/stats`, takže Umami dostane `/script.js` a `/api/send`, na
     # kterých poslouchá. Bez něj by mu přišlo `/stats/script.js`
     # a odpovědělo by 404 — `BASE_PATH` u hotového obrazu nefunguje,
@@ -189,8 +189,12 @@ server {
         proxy_set_header Host $host;
     }
 
-    location /stats/api/ {
-        proxy_pass http://almostthere_umami/api/;
+    # Přesně jedna adresa, ne celé `/stats/api/`. Pod ním leží i přihlášení
+    # do správy a výpisy měření, a právě v těch mělo Umami před verzí 3.5.1
+    # kritickou díru, kterou šlo číst databázi a za jistých okolností
+    # spustit na serveru cizí kód. Měření z toho nepotřebuje nic.
+    location = /stats/api/send {
+        proxy_pass http://almostthere_umami/api/send;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
         # Umami počítá návštěvy podle IP. Bez tohohle by viděla

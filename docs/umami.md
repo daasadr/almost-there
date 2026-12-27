@@ -150,6 +150,15 @@ Hotové QR kódy to už mají: `?utm_source=schranka` a `?utm_source=tisk`.
 měsíc se vyplatí jen kouknout jednou týdně a nic podle toho neměnit —
 teprve když je vidět obvyklý stav, pozná se změna.
 
-A hlavně: `umami:postgresql-latest` v `docker-compose.yml` nemá
-připnutou verzi. Při přestavbě se může stáhnout novější a rozbít se.
-Až na to bude čas, dopsat konkrétní verzi.
+## Aktualizace Umami
+
+Verze je připnutá v `docker-compose.yml`. Nová se nasadí tak, že se tam
+zvedne číslo a pustí `./deploy/deploy.sh`. **Pod 3.5.1 se nevracet:**
+starší verze mají kritickou díru v API s výpisy měření.
+
+Umami si při startu samo převede databázi a zpátky to neumí. Denní záloha
+(`backup.sh`) databázi `umami` neobsahuje, takže před větším skokem:
+
+```sh
+(umask 077; docker compose exec -T db pg_dump -U almostthere -d umami | gzip > ~/umami-pred-aktualizaci.sql.gz)
+```

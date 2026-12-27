@@ -176,7 +176,10 @@ services:
   # před ním a řeší HTTPS.
   # ---------------------------------------------------------------------
   umami:
-    image: ghcr.io/umami-software/umami:postgresql-latest
+    # Připnutá verze. `latest` neznamená „vždy nejnovější", ale „ta, která
+    # byla nejnovější při prvním stažení" — a pod 3.5.1 je v Umami kritická
+    # díra (GHSA-vhf9-rcmp-v5fc, GHSA-4c59-5rxv-66rp). Číslo se zvedá tady.
+    image: ghcr.io/umami-software/umami:3.5.1
     restart: unless-stopped
     depends_on:
       db:
@@ -195,7 +198,7 @@ services:
       # které ve skutečnosti posílalo Umami.
       #
       # Měří se proto přes dvě úzké cesty v nginxu, které prefix
-      # `/stats` useknou (`/stats/script.js` a `/stats/api/`). Ty dvě
+      # `/stats` useknou (`/stats/script.js` a `/stats/api/send`). Ty dvě
       # žádné další soubory nenačítají, takže žádnou zapečenou cestu
       # nepotřebují — a skript zůstane na naší doméně, což je celý
       # důvod, proč Umami hostujeme sami.
