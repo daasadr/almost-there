@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
+import { endedLoginPath } from "@/lib/auth/ended";
 import { SettingsForm } from "@/components/plan/SettingsForm";
 import { DailyReminder } from "@/components/native/DailyReminder";
 import { NotifySettings } from "@/components/plan/NotifySettings";
@@ -33,7 +34,7 @@ export default async function SettingsPage({
   const { from } = await searchParams;
   const backToGoal = from === "new-goal";
   const session = await auth();
-  if (!session?.user) redirect(`/${locale}/login`);
+  if (!session?.user) redirect(endedLoginPath(locale));
 
   // Předvolby jsou dostupné i bez předplatného — jsou to údaje o uživateli,
   // ne funkce produktu, a měnit si je má právo kdykoliv.

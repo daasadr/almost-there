@@ -37,6 +37,11 @@ export const authConfig = {
     jwt({ token, user }) {
       if (user) {
         token.id = user.id as string;
+        token.signedInAt = Math.floor(Date.now() / 1000);
+      } else if (typeof token.signedInAt !== "number") {
+        // Tokeny vydané dřív, než tenhle údaj vznikl. Čas vydání se jim
+        // tady zafixuje, takže od teď už neomládnou ani ony.
+        token.signedInAt = typeof token.iat === "number" ? token.iat : 0;
       }
 
       return token;
@@ -44,9 +49,14 @@ export const authConfig = {
     session({ session, token }) {
       if (session.user) {
         session.user.id = token.id as string;
-        // Kdy byl token vydán. Podle toho se pozná, jestli nebyl vydán
-        // dřív, než si uživatel změnil heslo — viz lib/auth/session.ts.
-        session.user.issuedAt = typeof token.iat === "number" ? token.iat : 0;
+        // Kdy se člověk přihlásil. Podle toho se pozná, jestli to nebylo
+        // dřív, než si změnil heslo — viz lib/auth/session.ts.
+        //
+        // Schválně ne `iat`: Auth.js token při každém požadavku podepíše
+        // znovu a `iat` přitom posune na teď. Ukradené přihlášení by tak
+        // po změně hesla omládlo hned první návštěvou stránky.
+        session.user.issuedAt =
+          typeof token.signedInAt === "number" ? token.signedInAt : 0;
       }
       return session;
     },

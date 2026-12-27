@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
+import { endedLoginPath } from "@/lib/auth/ended";
 import { ProfileForm } from "@/components/plan/ProfileForm";
 import { db } from "@/lib/db";
 import { PROFILE_SELECT, profileFromRow } from "@/lib/profile/fields";
@@ -31,7 +32,7 @@ export default async function ProfilePage({
   const backToGoal = from === "new-goal";
 
   const session = await auth();
-  if (!session?.user) redirect(`/${locale}/login`);
+  if (!session?.user) redirect(endedLoginPath(locale));
 
   // Profil jde vyplnit i bez předplatného, stejně jako nastavení: jsou to
   // údaje o uživateli, ne funkce produktu.

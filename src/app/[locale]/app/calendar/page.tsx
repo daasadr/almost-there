@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
+import { endedLoginPath } from "@/lib/auth/ended";
 import { FreeAccountNotice } from "@/components/billing/FreeAccountNotice";
 import { MonthCalendar } from "@/components/plan/MonthCalendar";
 import { ProgressStrip } from "@/components/plan/ProgressStrip";
@@ -43,13 +44,13 @@ export default async function CalendarPage({
 }) {
   const { locale } = await params;
   const session = await auth();
-  if (!session?.user) redirect(`/${locale}/login`);
+  if (!session?.user) redirect(endedLoginPath(locale));
 
   const { hasAccess, revoked } = await getAccess(
     session.user.id,
     session.user.issuedAt,
   );
-  if (revoked) redirect(`/${locale}/login`);
+  if (revoked) redirect(endedLoginPath(locale));
 
   const t = await getTranslations({ locale, namespace: "plan.calendar" });
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/auth";
+import { endedLoginPath } from "@/lib/auth/ended";
 import { db } from "@/lib/db";
 import { PlanProgress } from "@/components/pdf-plans/PlanProgress";
 import { ConvertToGoal } from "@/components/pdf-plans/ConvertToGoal";
@@ -34,7 +35,7 @@ export default async function PdfPlanPage({
   setRequestLocale(locale);
 
   const session = await auth();
-  if (!session?.user?.id) redirect(`/${locale}/login`);
+  if (!session?.user?.id) redirect(endedLoginPath(locale));
 
   // Vlastnictví je součástí dotazu. Cizí plán tak vypadá stejně
   // jako neexistující a nedá se podle odpovědi hádat.

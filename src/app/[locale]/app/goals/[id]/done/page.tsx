@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
+import { endedLoginPath } from "@/lib/auth/ended";
 import { db } from "@/lib/db";
 import { goalHex } from "@/lib/plan/colors";
 import { DeleteGoalButton } from "@/components/plan/DeleteGoalButton";
@@ -27,7 +28,7 @@ export default async function GoalDonePage({
 }) {
   const { locale, id } = await params;
   const session = await auth();
-  if (!session?.user) redirect(`/${locale}/login`);
+  if (!session?.user) redirect(endedLoginPath(locale));
 
   const goal = await db.goal.findFirst({
     where: { id, userId: session.user.id, status: "COMPLETED" },

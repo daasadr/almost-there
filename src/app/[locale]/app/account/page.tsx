@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
+import { endedLoginPath } from "@/lib/auth/ended";
 import { SignOutButton } from "@/components/auth/SignOutButton";
 import { ReportProblem } from "@/components/account/ReportProblem";
 import { CancelSubscription } from "@/components/billing/CancelSubscription";
@@ -47,7 +48,7 @@ export default async function AccountPage({
 }) {
   const { locale } = await params;
   const session = await auth();
-  if (!session?.user) redirect(`/${locale}/login`);
+  if (!session?.user) redirect(endedLoginPath(locale));
 
   const t = await getTranslations({ locale, namespace: "auth.app" });
   const tPlan = await getTranslations({ locale, namespace: "plan.nav" });
@@ -59,7 +60,7 @@ export default async function AccountPage({
     session.user.id,
     session.user.issuedAt,
   );
-  if (revoked) redirect(`/${locale}/login`);
+  if (revoked) redirect(endedLoginPath(locale));
 
   const billing = await db.user.findUnique({
     where: { id: session.user.id },

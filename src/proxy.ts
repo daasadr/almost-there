@@ -1,8 +1,13 @@
-import { NextResponse } from "next/server";
+import {
+  NextResponse,
+  type NextFetchEvent,
+  type NextRequest,
+} from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { hasLocale } from "next-intl";
 import NextAuth from "next-auth";
 import { authConfig } from "@/lib/auth/config";
+import { ENDED_PARAM, isSessionCookie } from "@/lib/auth/ended";
 import { routing } from "@/i18n/routing";
 import {
   REF_COOKIE,
@@ -42,7 +47,7 @@ const PROTECTED_PREFIXES = ["/app"];
 /** Cesty, které nemá smysl ukazovat přihlášenému uživateli. */
 const GUEST_ONLY = ["/login", "/register", "/forgot-password"];
 
-export default auth((request) => {
+const withAuth = auth((request) => {
   const { pathname } = request.nextUrl;
 
   // Z cesty odloupneme jazyk, ať se pravidla píšou jednou, ne pro každý jazyk.
@@ -90,6 +95,32 @@ export default auth((request) => {
 
   return response;
 });
+
+/**
+ * Ukončené přihlášení jde mimo `auth()` schválně: to by k odpovědi
+ * připojilo čerstvě podepsaný token a smazání cookie by přebilo.
+ */
+export default function proxy(request: NextRequest, event: NextFetchEvent) {
+  const { pathname, searchParams } = request.nextUrl;
+
+  if (searchParams.has(ENDED_PARAM) && /^\/[a-z]{2}\/login\/?$/.test(pathname)) {
+    const response = intlMiddleware(request);
+    for (const { name } of request.cookies.getAll()) {
+      if (!isSessionCookie(name)) continue;
+      response.cookies.set(name, "", {
+        httpOnly: true,
+        sameSite: "lax",
+        // Cookie s předponou `__Secure-` prohlížeč bez tohohle nesmaže.
+        secure: name.startsWith("__Secure-"),
+        path: "/",
+        maxAge: 0,
+      });
+    }
+    return response;
+  }
+
+  return withAuth(request, event as never);
+}
 
 export const config = {
   // Vše kromě API, statických souborů Next.js a souborů s příponou.

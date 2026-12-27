@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
 import { auth } from "@/auth";
+import { endedLoginPath } from "@/lib/auth/ended";
 import { GoalList } from "@/components/plan/GoalList";
 import { FreeAccountNotice } from "@/components/billing/FreeAccountNotice";
 import { getAccess } from "@/lib/billing/access";
@@ -41,13 +42,13 @@ export default async function GoalsPage({
 }) {
   const { locale } = await params;
   const session = await auth();
-  if (!session?.user) redirect(`/${locale}/login`);
+  if (!session?.user) redirect(endedLoginPath(locale));
 
   const { hasAccess, revoked } = await getAccess(
     session.user.id,
     session.user.issuedAt,
   );
-  if (revoked) redirect(`/${locale}/login`);
+  if (revoked) redirect(endedLoginPath(locale));
 
   const t = await getTranslations({ locale, namespace: "plan.goals" });
 

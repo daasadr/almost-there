@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/auth";
+import { endedLoginPath } from "@/lib/auth/ended";
 import { DeleteGoalButton } from "@/components/plan/DeleteGoalButton";
 import { GoalImages } from "@/components/plan/GoalImages";
 import { MAX_IMAGES_PER_GOAL } from "@/lib/uploads/images";
@@ -50,13 +51,13 @@ export default async function GoalPage({
 }) {
   const { locale, id } = await params;
   const session = await auth();
-  if (!session?.user) redirect(`/${locale}/login`);
+  if (!session?.user) redirect(endedLoginPath(locale));
 
   const { hasAccess, revoked } = await getAccess(
     session.user.id,
     session.user.issuedAt,
   );
-  if (revoked) redirect(`/${locale}/login`);
+  if (revoked) redirect(endedLoginPath(locale));
   if (!hasAccess) redirect(`/${locale}/app`);
 
   const goal = await getGoalDetail(session.user.id, id);

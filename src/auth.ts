@@ -5,6 +5,7 @@ import { PrismaAdapter } from "@auth/prisma-adapter";
 import { compare } from "bcryptjs";
 import { db } from "@/lib/db";
 import { authConfig } from "@/lib/auth/config";
+import { isSessionLive } from "@/lib/auth/session";
 import { loginSchema } from "@/lib/auth/validation";
 import { checkRateLimit, getClientIp, hashIp } from "@/lib/rate-limit";
 
@@ -87,6 +88,26 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
   callbacks: {
     ...authConfig.callbacks,
+    /**
+     * Platnost přihlášení se ověřuje tady, na jednom místě.
+     *
+     * Dřív si ji měl hlídat každý endpoint sám a většina to nedělala:
+     * po změně hesla šlo ukradeným přihlášením dál číst obrázky, zrušit
+     * předplatné, smazat účet i chodit do správy. Prázdný návrat znamená
+     * nepřihlášeného, a to už řeší každé volání `auth()`.
+     *
+     * Stojí to jeden dotaz podle klíče. Proxy ho nedělá, ta používá
+     * `authConfig` bez databáze.
+     */
+    async jwt(params) {
+      const token = authConfig.callbacks.jwt(params);
+      if (params.user) return token;
+      const live = await isSessionLive(
+        token.id as string,
+        token.signedInAt as number,
+      );
+      return live ? token : null;
+    },
     /**
      * Přihlášení přes Google nevyžaduje potvrzení adresy — Google ji ověřil
      * za nás a posílat vlastní potvrzovací e-mail by uživatele jen zdržovalo.

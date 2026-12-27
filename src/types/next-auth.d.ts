@@ -11,7 +11,7 @@ declare module "next-auth" {
       id: string;
       /** Zda má uživatel ověřenou e-mailovou adresu.
        *  Vlastní název — NextAuth má `emailVerified` jako Date. */
-      /** Kdy byl token vydán, v sekundách. Viz lib/auth/session.ts. */
+      /** Kdy se uživatel přihlásil, v sekundách. Viz lib/auth/session.ts. */
       issuedAt: number;
     } & DefaultSession["user"];
   }
@@ -27,5 +27,7 @@ declare module "next-auth" {
 declare module "next-auth/jwt" {
   interface JWT {
     id: string;
+    /** Kdy se uživatel přihlásil, v sekundách. Na rozdíl od `iat` se nemění. */
+    signedInAt?: number;
   }
 }

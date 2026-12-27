@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { endedLoginPath } from "@/lib/auth/ended";
 import { Paywall } from "@/components/billing/Paywall";
 import { CheckoutPending } from "@/components/billing/CheckoutPending";
 import { BudgetNotice } from "@/components/plan/BudgetNotice";
@@ -64,7 +65,7 @@ export default async function AppPage({
 
   // Proxy sem nepřihlášeného nepustí, tohle je druhá pojistka
   // pro případ, že by se sem někdy sáhlo jinou cestou.
-  if (!session?.user) redirect(`/${locale}/login`);
+  if (!session?.user) redirect(endedLoginPath(locale));
 
   const t = await getTranslations({ locale, namespace: "auth.app" });
   const tb = await getTranslations({ locale, namespace: "billing" });
@@ -76,7 +77,7 @@ export default async function AppPage({
   );
 
   // Přihlášení vydané před změnou hesla už neplatí — ven a znovu.
-  if (revoked) redirect(`/${locale}/login`);
+  if (revoked) redirect(endedLoginPath(locale));
 
   // Návrat od pokladny. Sama o sobě tahle adresa nic neodemyká, jen mění
   // to, co uživatel po návratu uvidí — otevřít si ji může kdokoliv.

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
 import { auth } from "@/auth";
+import { endedLoginPath } from "@/lib/auth/ended";
 import { GoalForm } from "@/components/plan/GoalForm";
 import { FreeAccountNotice } from "@/components/billing/FreeAccountNotice";
 import { getAccess } from "@/lib/billing/access";
@@ -43,13 +44,13 @@ export default async function NewGoalPage({
   const { locale } = await params;
   const { from, template: templateId, redo, labyrinth } = await searchParams;
   const session = await auth();
-  if (!session?.user) redirect(`/${locale}/login`);
+  if (!session?.user) redirect(endedLoginPath(locale));
 
   const { hasAccess, revoked } = await getAccess(
     session.user.id,
     session.user.issuedAt,
   );
-  if (revoked) redirect(`/${locale}/login`);
+  if (revoked) redirect(endedLoginPath(locale));
 
   /**
    * Bez předplatného se formulář nenabízí — vyplnit ho a až pak narazit
