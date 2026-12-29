@@ -261,7 +261,7 @@ echo "==> Sestavuji image"
 # nejsou — a nová verze aplikace by běžela nad starým schématem.
 #
 # `--pull` se ptá po novější podobě základního obrazu. Bez něj Docker
-# staví pořád nad tím `node:22-alpine`, který si stáhl kdysi poprvé,
+# staví pořád nad tím `node:24-alpine`, který si stáhl kdysi poprvé,
 # a bezpečnostní opravy Node se na server nedostanou.
 docker compose build --pull app migrate
 

@@ -2,7 +2,7 @@
 # Next.js je nastavený na `output: "standalone"`, takže poslední fáze nemá
 # node_modules ani zdrojáky — jen server.js a jeho závislosti.
 
-FROM node:22-alpine AS base
+FROM node:24-alpine AS base
 # Alpine potřebuje libc6-compat, aby fungovaly nativní binárky Next.js
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
