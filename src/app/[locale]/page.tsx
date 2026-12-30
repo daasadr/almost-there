@@ -7,6 +7,7 @@ import { TreeBackground } from "@/components/TreeBackground";
 import { ExampleBreakdown } from "@/components/ExampleBreakdown";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { WorksheetBubble } from "@/components/extras/WorksheetBubble";
 import { StoreAppHome } from "@/components/native/StoreAppHome";
 import { localeAlternates } from "@/lib/seo/metadata";
 import {
@@ -17,6 +18,12 @@ import {
   webSiteLd,
 } from "@/lib/seo/jsonLd";
 import type { Locale } from "@/i18n/routing";
+
+/**
+ * Stránka je předgenerovaná a bublina s pracovním listem má datum konce.
+ * Bez obnovy by zůstala viset až do dalšího nasazení.
+ */
+export const revalidate = 3600;
 
 type Step = { step: string; title: string; body: string };
 type Feature = { title: string; body: string };
@@ -90,11 +97,13 @@ function Hero() {
     <section className="relative isolate overflow-hidden">
       <TreeBackground />
 
-      <div className="relative mx-auto max-w-6xl px-5 pb-28 pt-20 sm:px-8 sm:pb-36 sm:pt-28">
+      <div className="relative mx-auto max-w-6xl px-5 pb-28 pt-8 sm:px-8 sm:pb-36 sm:pt-12">
+        {/* Bere si místo z horního okraje, aby nadpis a tlačítka
+            klesly co nejméně. Po sezóně vrátit pt-20 a sm:pt-28. */}
+        <WorksheetBubble className="mb-8 sm:mb-10" />
         <div className="lg:grid lg:grid-cols-[minmax(0,42rem)_minmax(0,22rem)] lg:items-center lg:justify-between lg:gap-12">
         <div className="max-w-2xl">
-          {/* Kovový korálek. První prvek stránky a jediná věc nad
-              nadpisem — na jednom hmotném bodě se dá poznat materiál
+          {/* Kovový korálek. První prvek nadpisu — na jednom hmotném bodě se dá poznat materiál
               celého webu dřív, než se přečte jedno slovo. */}
           <p className="eyebrow">
             <span className="metal-bead inline-block h-2.5 w-2.5" />

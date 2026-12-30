@@ -6,6 +6,7 @@ import { endedLoginPath } from "@/lib/auth/ended";
 import { Paywall } from "@/components/billing/Paywall";
 import { CheckoutPending } from "@/components/billing/CheckoutPending";
 import { BudgetNotice } from "@/components/plan/BudgetNotice";
+import { WorksheetBubble } from "@/components/extras/WorksheetBubble";
 import { DailyMotivation } from "@/components/motivation/DailyMotivation";
 import { GoalFinishable } from "@/components/plan/GoalFinishable";
 import { NotifyInvite } from "@/components/plan/NotifyInvite";
@@ -158,6 +159,8 @@ export default async function AppPage({
 
   return (
     <section className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+      <WorksheetBubble />
+
       <h1 className="display mt-8 text-3xl sm:text-4xl">
         {t("welcome", { name: session.user.name ?? session.user.email ?? "" })}
       </h1>
